@@ -170,6 +170,9 @@ scelerisque, convallis leo varius, porttitor nisi.
 
 ### Gráfica
 
+<img src= "./recursos/ModeloConceptual.png">
+[Link modelo conceptual](https://drive.google.com/file/d/12tJTWAUj4n_V74DwxGXaAy46qfQcjsvY/view?usp=sharing)
+
 ### Descripción Técnica
 
 Lorem ipsum dolor sit amet, consectetur adipiscing elit. Suspendisse sit
