@@ -32,4 +32,32 @@ db.createRole({
 
 // Empleado Sede
 
+db.createRole({
+  role: "empleado_de_sede",
+  privileges: [
+    {
+      resource: { db: "campus_music", collection: "estudiantes" },
+      actions: ["find"]
+    },
+    {
+      resource: { db: "academia", collection: "profesores" },
+      actions: ["find"]
+    },
+    {
+      resource: { db: "campus_music", collection: "cursos" },
+      actions: ["find"]
+    },
+    {
+      resource: { db: "campus_music", collection: "inscripciones" },
+      actions: ["insert"]
+    },
+    {
+      resource: { db: "campus_music", collection: "reservas_instrumentos" },
+      actions: ["insert"]
+    }
+    
+  ],
+  roles: []
+});
+
 // Estudiante
