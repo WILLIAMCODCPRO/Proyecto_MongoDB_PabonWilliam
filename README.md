@@ -1,18 +1,10 @@
 
-<<<<<<< HEAD
-#
-
-**Juan Esteban Velanda Beltran**
-**Rene Villazon Bastidas**
-**William Santiago Pabon Ardila**
-=======
 
 **JUAN ESTEBAN VELANDIA BELTRAN**
 
 **RENE VILLAZON BASTIDAS**
 
 **WILLIAM SANTIAGO PABON ARDILA**
->>>>>>> 5a9f7a875c5410ced50c1a3236e73112688fa4cd
 
 **S2**
 
