@@ -1,10 +1,10 @@
-AUTORENTA
 
-# 
 
-**Juan Esteban Velanda Beltran
-Rene Villazon Bastidas 
-William Santiago Pabon Ardila **
+**JUAN ESTEBAN VELANDIA BELTRAN**
+
+**RENE VILLAZON BASTIDAS**
+
+**WILLIAM SANTIAGO PABON ARDILA**
 
 **S2**
 
@@ -12,107 +12,23 @@ William Santiago Pabon Ardila **
 
 **CAMPUSLANDS**
 
-**ARTEMIS\
-RUTA MONGODB_II**
+**RUTA NODE**
 
-**Bucaramanga**
+**BUCARAMANGA**
 
 **2025**
 
 Tabla de Contenidos
 
-[**Introducción 4**](#introducción)
+[**Introducción**](#introducción)
 
-[**Caso de Estudio 5**](#caso-de-estudio)
+[**Caso de Estudio**](#caso-de-estudio)
 
-[**Planificación 5**](#planificación)
+[**Planificación**](#planificación)
 
-> [Construcción del Modelo Conceptual
-> 5](#construcción-del-modelo-conceptual)
->
-> [Descripción 5](#descripción)
->
-> [Gráfica 5](#gráfica)
->
-> [Descripción Técnica 6](#descripción-técnica)
->
-> [Construcción del Modelo Lógico 6](#construcción-del-modelo-lógico)
->
-> [Descripción 6](#descripción-1)
->
-> [Gráfica 6](#gráfica-1)
->
-> [Descripción Técnica 6](#descripción-técnica-1)
->
-> [Normalización del Modelo Lógico 6](#normalización-del-modelo-lógico)
->
-> [Primera Forma Normal (1FN) 7](#primera-forma-normal-1fn)
->
-> [Descripción 7](#descripción-2)
->
-> [Gráfica 7](#gráfica-2)
->
-> [Descripción Técnica 7](#descripción-técnica-2)
->
-> [Segunda Forma Normal (2FN) 7](#segunda-forma-normal-2fn)
->
-> [Descripción 8](#descripción-3)
->
-> [Gráfica 8](#gráfica-3)
->
-> [Descripción Técnica 8](#descripción-técnica-3)
->
-> [Tercera Forma Normal (3FN) 8](#tercera-forma-normal-3fn)
->
-> [Descripción 8](#descripción-4)
->
-> [Gráfica 8](#gráfica-4)
->
-> [Descripción Técnica 8](#descripción-técnica-4)
->
-> [Construcción del Modelo Físico 9](#construcción-del-modelo-físico)
->
-> [Descripción 9](#descripción-5)
->
-> [Código 9](#código)
->
-> [Descripción Técnica 10](#descripción-técnica-5)
->
-> [Diagrama E-R 10](#diagrama-e-r)
->
-> [Descripción 10](#descripción-6)
->
-> [Gráfica 10](#gráfica-5)
->
-> [Descripción Técnica 10](#descripción-técnica-6)
->
-> [Tablas 11](#tablas)
->
-> [Descripción 11](#descripción-7)
->
-> [Gráfica 11](#gráfica-6)
->
-> [Descripción Técnica 11](#descripción-técnica-7)
->
-> [Relaciones entre Tablas 11](#relaciones-entre-tablas)
->
-> [Descripción 11](#descripción-8)
->
-> [Gráfica 12](#gráfica-7)
->
-> [Descripción Técnica 12](#descripción-técnica-8)
->
-> [Inserción de Datos 12](#inserción-de-datos)
->
-> [Descripción 12](#descripción-9)
->
-> [Gráfica 12](#gráfica-8)
->
-> [Descripción Técnica 12](#descripción-técnica-9)
 
-[**Referencias 13**](#referencias)
 
-# 
+
 
 # Introducción
 
