@@ -104,7 +104,7 @@ El modelo lógico  es una representación detallada que traduce el modelo concep
 
 ### Gráfica
 
-<img src= "./recursos/Modelo.png">
+<img src= "./recursos/modeloLogico.webp">
 
 ### Descripción Técnica
 
