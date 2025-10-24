@@ -20,11 +20,7 @@
 
 **CAMPUSLANDS**
 
-<<<<<<< HEAD
 **NODE.JS**
-=======
-**RUTA NODE**
->>>>>>> 5a9f7a875c5410ced50c1a3236e73112688fa4cd
 
 **BUCARAMANGA**
 
@@ -32,7 +28,6 @@
 
 Tabla de Contenidos
 
-<<<<<<< HEAD
 >[Introducción 4](#introducción)
 >
 >[Caso de Estudio 5](#caso-de-estudio)
@@ -124,17 +119,6 @@ Tabla de Contenidos
 >[Referencias 13](#referencias)
 
 #
-=======
-[**Introducción**](#introducción)
-
-[**Caso de Estudio**](#caso-de-estudio)
-
-[**Planificación**](#planificación)
-
-
-
-
->>>>>>> 5a9f7a875c5410ced50c1a3236e73112688fa4cd
 
 # Introducción
 
