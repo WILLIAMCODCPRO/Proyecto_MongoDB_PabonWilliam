@@ -1,10 +1,10 @@
 AUTORENTA
 
-# 
+#
 
-**Juan Esteban Velanda Beltran
-Rene Villazon Bastidas 
-William Santiago Pabon Ardila **
+**Juan Esteban Velanda Beltran**
+**Rene Villazon Bastidas**
+**William Santiago Pabon Ardila**
 
 **S2**
 
@@ -12,8 +12,7 @@ William Santiago Pabon Ardila **
 
 **CAMPUSLANDS**
 
-**ARTEMIS\
-RUTA MONGODB_II**
+**NODE.JS**
 
 **Bucaramanga**
 
@@ -21,14 +20,13 @@ RUTA MONGODB_II**
 
 Tabla de Contenidos
 
-[**Introducción 4**](#introducción)
-
-[**Caso de Estudio 5**](#caso-de-estudio)
-
-[**Planificación 5**](#planificación)
-
-> [Construcción del Modelo Conceptual
-> 5](#construcción-del-modelo-conceptual)
+>[Introducción 4](#introducción)
+>
+>[Caso de Estudio 5](#caso-de-estudio)
+>
+>[Planificación 5](#planificación)
+>
+> [Construcción del Modelo Conceptual](#construcción-del-modelo-conceptual)
 >
 > [Descripción 5](#descripción)
 >
@@ -109,10 +107,10 @@ Tabla de Contenidos
 > [Gráfica 12](#gráfica-8)
 >
 > [Descripción Técnica 12](#descripción-técnica-9)
+>
+>[Referencias 13](#referencias)
 
-[**Referencias 13**](#referencias)
-
-# 
+#
 
 # Introducción
 
@@ -170,7 +168,7 @@ scelerisque, convallis leo varius, porttitor nisi.
 
 ### Gráfica
 
-<img src= "./recursos/modeloConceptual.png">
+![Modelo Conceptual](./recursos/modeloConceptual.png)
 
 [Link modelo conceptual](https://drive.google.com/file/d/12tJTWAUj4n_V74DwxGXaAy46qfQcjsvY/view?usp=sharing)
 
