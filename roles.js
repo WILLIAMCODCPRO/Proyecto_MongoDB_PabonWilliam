@@ -61,3 +61,31 @@ db.createRole({
 });
 
 // Estudiante
+
+db.createRole({
+  role: "Estudiante",
+  privileges: [
+    {
+      resource: { db: "campus_music", collection: "estudiantes" },
+      actions: ["find"]
+    },
+    {
+      resource: { db: "campus_music", collection: "cursos" },
+      actions: ["find"]
+    },
+    {
+      resource: { db: "campus_music", collection: "inscripciones" },
+      actions: ["find"]
+    },
+    {
+      resource: { db: "campus_music", collection: "reservas_instrumentos" },
+      actions: ["insert", "find"]
+    },
+    {
+      resource: { db: "campus_music", collection: "instrumentos" },
+      actions: ["find"]
+    }
+    
+  ],
+  roles: []
+});
