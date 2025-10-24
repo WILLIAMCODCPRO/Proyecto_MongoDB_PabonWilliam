@@ -146,15 +146,7 @@ scelerisque, convallis leo varius, porttitor nisi.
 
 ## Construcción del Modelo Conceptual
 
-Lorem ipsum dolor sit amet, consectetur adipiscing elit. Suspendisse sit
-amet libero ligula. Sed elementum nulla at lorem commodo bibendum.
-Vestibulum id viverra metus, sed feugiat ipsum. Donec lacinia leo vitae
-magna auctor tincidunt. Etiam vitae purus purus. Fusce porttitor et
-justo a sollicitudin. Nullam eu dolor sed diam tempus pulvinar ac
-ultricies nulla. Sed dapibus blandit sapien. Etiam vitae porttitor
-augue. Phasellus pulvinar enim sed leo hendrerit, vel finibus velit
-gravida. Maecenas mollis nec quam vel consequat. Cras quis magna
-scelerisque, convallis leo varius, porttitor nisi.
+Un modelo conceptual es una representación abstracta que permite comprender la estructura y funcionamiento de un sistema, en este caso la base de datos que se esta contruyendo para Campus Music . Se basa en la identificación de conceptos principales y sus relaciones, con el fin de ilustrar cómo interactúan las distints entidades entre si.
 
 ### Descripción
 
@@ -204,7 +196,7 @@ scelerisque, convallis leo varius, porttitor nisi.
 
 ### Gráfica
 
-<img src= "./>
+<img src= "./recursos/Modelo.png">
 
 ### Descripción Técnica
 
@@ -573,11 +565,7 @@ Cada colección representa un componente clave del sistema y está conectada a l
 ###### Descripción Técnica
 
 
-Perfecto, entendido.
-Quieres que la **Descripción Técnica (Modelo Lógico - MongoDB con schema JSON)** tenga **una estructura tipo ficha técnica**, es decir:
-colección → lista de campos con su significado (tipo, función, relación, etc.), como en tu ejemplo.
 
-Aquí la tienes **totalmente reescrita con ese formato limpio y uniforme**, lista para copiar y pegar en **Visual Studio Code**:
 
 ---
 
@@ -585,12 +573,6 @@ Aquí la tienes **totalmente reescrita con ese formato limpio y uniforme**, list
 
 ---
 
-Perfecto.
-Ya tengo claro lo que necesitas: quieres que la **Descripción Técnica** (con formato tipo ficha) se mantenga igual que antes, pero **incluya los tipos de datos exactamente como aparecen en tu diagrama lógico de MongoDB**, no inventados.
-
-Voy a usar **lo que se muestra en tu imagen** (donde se indican tipos como `string`, `int`, `double`, `date`) para construir la versión correcta.
-
-Aquí la tienes completa y precisa:
 
 ---
 
