@@ -200,15 +200,102 @@ scelerisque, convallis leo varius, porttitor nisi.
 
 ### Descripción Técnica
 
-Lorem ipsum dolor sit amet, consectetur adipiscing elit. Suspendisse sit
-amet libero ligula. Sed elementum nulla at lorem commodo bibendum.
-Vestibulum id viverra metus, sed feugiat ipsum. Donec lacinia leo vitae
-magna auctor tincidunt. Etiam vitae purus purus. Fusce porttitor et
-justo a sollicitudin. Nullam eu dolor sed diam tempus pulvinar ac
-ultricies nulla. Sed dapibus blandit sapien. Etiam vitae porttitor
-augue. Phasellus pulvinar enim sed leo hendrerit, vel finibus velit
-gravida. Maecenas mollis nec quam vel consequat. Cras quis magna
-scelerisque, convallis leo varius, porttitor nisi.
+**PROFESORES**
+
+* **_id (string):** Identificador único del profesor (PK).
+* **nombre (string):** Nombre completo del profesor.
+* **especialidad (string):** Área o instrumento de especialización.
+* **experiencia_anios (int):** Años de experiencia profesional.
+* **contacto (string):** Medio de contacto (correo o teléfono).
+
+---
+
+**CURSOS**
+
+* **_id (string):** Identificador único del curso (PK).
+* **nombre (string):** Nombre del curso.
+* **nivel (string):** Nivel académico del curso (`básico`, `intermedio`, `avanzado`).
+* **duracion_horas (int):** Duración total del curso en horas.
+* **cupos (int):** Cantidad máxima de estudiantes permitidos.
+* **horario (string):** Días y horas en que se dicta el curso.
+* **costo (double):** Valor monetario del curso.
+* **sede_id (string):** Identificador de la sede donde se imparte (FK → SEDES).
+* **profesor_id (string):** Identificador del profesor asignado (FK → PROFESORES).
+* **tipo_instrumento_id (string):** Identificador del tipo de instrumento asociado (FK → TIPOS_INSTRUMENTO).
+
+---
+
+**TIPOS_INSTRUMENTO**
+
+* **_id (string):** Identificador único del tipo de instrumento (PK).
+* **nombre_tipo (string):** Nombre general del instrumento (ejemplo: Guitarra, Piano, Violín).
+* **descripcion (string):** Breve descripción del instrumento.
+* **categoria (string):** Clasificación del instrumento (`cuerda`, `viento`, `percusión`, `teclado`).
+
+---
+
+**SEDES**
+
+* **_id (string):** Identificador único de la sede (PK).
+* **ciudad (string):** Ciudad donde se encuentra la sede.
+* **direccion (string):** Dirección física.
+* **capacidad (int):** Capacidad máxima de estudiantes o instrumentos.
+
+---
+
+**ESTUDIANTES**
+
+* **_id (string):** Identificador único del estudiante (PK).
+* **nombre (string):** Nombre completo del estudiante.
+* **documento (string):** Documento de identificación único.
+* **contacto (string):** Información de contacto (correo o teléfono).
+* **nivel_musical (string):** Nivel musical del estudiante (`básico`, `intermedio`, `avanzado`).
+
+---
+
+**INSTRUMENTOS**
+
+* **_id (string):** Identificador único del instrumento (PK).
+* **codigo_unico (string):** Código interno o serial del instrumento (ejemplo: `GTR-001`).
+* **marca (string):** Marca del instrumento.
+* **modelo (string):** Modelo o referencia.
+* **estado (string):** Estado actual (`disponible`, `reservado`, `en mantenimiento`).
+* **sede_id (string):** Identificador de la sede donde está ubicado (FK → SEDES).
+* **tipo_id (string):** Identificador del tipo de instrumento (FK → TIPOS_INSTRUMENTO).
+
+---
+
+**INSCRIPCIONES**
+
+* **_id (string):** Identificador único de la inscripción (PK).
+* **estudiante_id (string):** Identificador del estudiante (FK → ESTUDIANTES).
+* **curso_id (string):** Identificador del curso (FK → CURSOS).
+* **sede_id (string):** Identificador de la sede (FK → SEDES).
+* **profesor_id (string):** Identificador del profesor responsable (FK → PROFESORES).
+* **fecha_inscripcion (date):** Fecha en la que se realiza la inscripción.
+* **costo (double):** Costo total de la inscripción.
+
+---
+
+**RESERVAS_INSTRUMENTOS**
+
+* **_id (string):** Identificador único de la reserva (PK).
+* **instrumento_id (string):** Identificador del instrumento reservado (FK → INSTRUMENTOS).
+* **estudiante_id (string):** Identificador del estudiante (FK → ESTUDIANTES).
+* **fecha_reserva (date):** Fecha de la reserva del instrumento.
+* **fecha_devolucion (date):** Fecha prevista para la devolución del instrumento.
+
+---
+
+**USUARIOS**
+
+* **_id (string):** Identificador único del usuario (PK).
+* **nombre (string):** Nombre completo del usuario.
+* **correo (string):** Correo electrónico único.
+* **password (string):** Contraseña cifrada del usuario.
+* **rol (string):** Rol del usuario dentro del sistema (`administrador`, `empleado`, `estudiante`).
+* **sede_id (string):** Identificador de la sede a la que pertenece (FK → SEDES, opcional).
+* **estudiante_id (string):** Identificador del estudiante vinculado (FK → ESTUDIANTES, opcional).
 
 ## Normalización del Modelo Lógico
 
@@ -560,122 +647,11 @@ Cada colección representa un componente clave del sistema y está conectada a l
 
 ###### Gráfica
 
-<img src= "./recursos/Modelo.png">
+
 
 ###### Descripción Técnica
 
 
-
-
----
-
-###### Descripción Técnica (Modelo Lógico - MongoDB con Schema JSON)
-
----
-
-
----
-
-###### Descripción Técnica (Modelo Lógico - MongoDB con Schema JSON)
-
----
-
-**PROFESORES**
-
-* **_id (string):** Identificador único del profesor (PK).
-* **nombre (string):** Nombre completo del profesor.
-* **especialidad (string):** Área o instrumento de especialización.
-* **experiencia_anios (int):** Años de experiencia profesional.
-* **contacto (string):** Medio de contacto (correo o teléfono).
-
----
-
-**CURSOS**
-
-* **_id (string):** Identificador único del curso (PK).
-* **nombre (string):** Nombre del curso.
-* **nivel (string):** Nivel académico del curso (`básico`, `intermedio`, `avanzado`).
-* **duracion_horas (int):** Duración total del curso en horas.
-* **cupos (int):** Cantidad máxima de estudiantes permitidos.
-* **horario (string):** Días y horas en que se dicta el curso.
-* **costo (double):** Valor monetario del curso.
-* **sede_id (string):** Identificador de la sede donde se imparte (FK → SEDES).
-* **profesor_id (string):** Identificador del profesor asignado (FK → PROFESORES).
-* **tipo_instrumento_id (string):** Identificador del tipo de instrumento asociado (FK → TIPOS_INSTRUMENTO).
-
----
-
-**TIPOS_INSTRUMENTO**
-
-* **_id (string):** Identificador único del tipo de instrumento (PK).
-* **nombre_tipo (string):** Nombre general del instrumento (ejemplo: Guitarra, Piano, Violín).
-* **descripcion (string):** Breve descripción del instrumento.
-* **categoria (string):** Clasificación del instrumento (`cuerda`, `viento`, `percusión`, `teclado`).
-
----
-
-**SEDES**
-
-* **_id (string):** Identificador único de la sede (PK).
-* **ciudad (string):** Ciudad donde se encuentra la sede.
-* **direccion (string):** Dirección física.
-* **capacidad (int):** Capacidad máxima de estudiantes o instrumentos.
-
----
-
-**ESTUDIANTES**
-
-* **_id (string):** Identificador único del estudiante (PK).
-* **nombre (string):** Nombre completo del estudiante.
-* **documento (string):** Documento de identificación único.
-* **contacto (string):** Información de contacto (correo o teléfono).
-* **nivel_musical (string):** Nivel musical del estudiante (`básico`, `intermedio`, `avanzado`).
-
----
-
-**INSTRUMENTOS**
-
-* **_id (string):** Identificador único del instrumento (PK).
-* **codigo_unico (string):** Código interno o serial del instrumento (ejemplo: `GTR-001`).
-* **marca (string):** Marca del instrumento.
-* **modelo (string):** Modelo o referencia.
-* **estado (string):** Estado actual (`disponible`, `reservado`, `en mantenimiento`).
-* **sede_id (string):** Identificador de la sede donde está ubicado (FK → SEDES).
-* **tipo_id (string):** Identificador del tipo de instrumento (FK → TIPOS_INSTRUMENTO).
-
----
-
-**INSCRIPCIONES**
-
-* **_id (string):** Identificador único de la inscripción (PK).
-* **estudiante_id (string):** Identificador del estudiante (FK → ESTUDIANTES).
-* **curso_id (string):** Identificador del curso (FK → CURSOS).
-* **sede_id (string):** Identificador de la sede (FK → SEDES).
-* **profesor_id (string):** Identificador del profesor responsable (FK → PROFESORES).
-* **fecha_inscripcion (date):** Fecha en la que se realiza la inscripción.
-* **costo (double):** Costo total de la inscripción.
-
----
-
-**RESERVAS_INSTRUMENTOS**
-
-* **_id (string):** Identificador único de la reserva (PK).
-* **instrumento_id (string):** Identificador del instrumento reservado (FK → INSTRUMENTOS).
-* **estudiante_id (string):** Identificador del estudiante (FK → ESTUDIANTES).
-* **fecha_reserva (date):** Fecha de la reserva del instrumento.
-* **fecha_devolucion (date):** Fecha prevista para la devolución del instrumento.
-
----
-
-**USUARIOS**
-
-* **_id (string):** Identificador único del usuario (PK).
-* **nombre (string):** Nombre completo del usuario.
-* **correo (string):** Correo electrónico único.
-* **password (string):** Contraseña cifrada del usuario.
-* **rol (string):** Rol del usuario dentro del sistema (`administrador`, `empleado`, `estudiante`).
-* **sede_id (string):** Identificador de la sede a la que pertenece (FK → SEDES, opcional).
-* **estudiante_id (string):** Identificador del estudiante vinculado (FK → ESTUDIANTES, opcional).
 
 
 
