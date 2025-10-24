@@ -1,10 +1,18 @@
-AUTORENTA
 
+<<<<<<< HEAD
 #
 
 **Juan Esteban Velanda Beltran**
 **Rene Villazon Bastidas**
 **William Santiago Pabon Ardila**
+=======
+
+**JUAN ESTEBAN VELANDIA BELTRAN**
+
+**RENE VILLAZON BASTIDAS**
+
+**WILLIAM SANTIAGO PABON ARDILA**
+>>>>>>> 5a9f7a875c5410ced50c1a3236e73112688fa4cd
 
 **S2**
 
@@ -12,14 +20,19 @@ AUTORENTA
 
 **CAMPUSLANDS**
 
+<<<<<<< HEAD
 **NODE.JS**
+=======
+**RUTA NODE**
+>>>>>>> 5a9f7a875c5410ced50c1a3236e73112688fa4cd
 
-**Bucaramanga**
+**BUCARAMANGA**
 
 **2025**
 
 Tabla de Contenidos
 
+<<<<<<< HEAD
 >[Introducción 4](#introducción)
 >
 >[Caso de Estudio 5](#caso-de-estudio)
@@ -111,6 +124,17 @@ Tabla de Contenidos
 >[Referencias 13](#referencias)
 
 #
+=======
+[**Introducción**](#introducción)
+
+[**Caso de Estudio**](#caso-de-estudio)
+
+[**Planificación**](#planificación)
+
+
+
+
+>>>>>>> 5a9f7a875c5410ced50c1a3236e73112688fa4cd
 
 # Introducción
 
@@ -144,15 +168,7 @@ scelerisque, convallis leo varius, porttitor nisi.
 
 ## Construcción del Modelo Conceptual
 
-Lorem ipsum dolor sit amet, consectetur adipiscing elit. Suspendisse sit
-amet libero ligula. Sed elementum nulla at lorem commodo bibendum.
-Vestibulum id viverra metus, sed feugiat ipsum. Donec lacinia leo vitae
-magna auctor tincidunt. Etiam vitae purus purus. Fusce porttitor et
-justo a sollicitudin. Nullam eu dolor sed diam tempus pulvinar ac
-ultricies nulla. Sed dapibus blandit sapien. Etiam vitae porttitor
-augue. Phasellus pulvinar enim sed leo hendrerit, vel finibus velit
-gravida. Maecenas mollis nec quam vel consequat. Cras quis magna
-scelerisque, convallis leo varius, porttitor nisi.
+Un modelo conceptual es una representación abstracta que permite comprender la estructura y funcionamiento de un sistema, en este caso la base de datos que se esta contruyendo para Campus Music . Se basa en la identificación de conceptos principales y sus relaciones, con el fin de ilustrar cómo interactúan las distints entidades entre si.
 
 ### Descripción
 
@@ -190,31 +206,110 @@ scelerisque, convallis leo varius, porttitor nisi.
 
 ### Descripción
 
-Lorem ipsum dolor sit amet, consectetur adipiscing elit. Suspendisse sit
-amet libero ligula. Sed elementum nulla at lorem commodo bibendum.
-Vestibulum id viverra metus, sed feugiat ipsum. Donec lacinia leo vitae
-magna auctor tincidunt. Etiam vitae purus purus. Fusce porttitor et
-justo a sollicitudin. Nullam eu dolor sed diam tempus pulvinar ac
-ultricies nulla. Sed dapibus blandit sapien. Etiam vitae porttitor
-augue. Phasellus pulvinar enim sed leo hendrerit, vel finibus velit
-gravida. Maecenas mollis nec quam vel consequat. Cras quis magna
-scelerisque, convallis leo varius, porttitor nisi.
+El modelo lógico  es una representación detallada que traduce el modelo conceptual a una estructura orientada a sistemas de gestión de bases de datos. En este nivel se definen las entidades como tablas, los atributos como columnas con tipos de datos específicos y las relaciones mediante claves primarias y claves foráneas. El modelo lógico permite establecer cómo se almacenará y relacionará la información sin depender todavía de un motor de base de datos en particular, constituyendo así un paso intermedio entre el diseño conceptual y la implementación física.
 
 ### Gráfica
 
-<img src= "./>
+<img src= "./recursos/modeloLogico.webp">
 
 ### Descripción Técnica
 
-Lorem ipsum dolor sit amet, consectetur adipiscing elit. Suspendisse sit
-amet libero ligula. Sed elementum nulla at lorem commodo bibendum.
-Vestibulum id viverra metus, sed feugiat ipsum. Donec lacinia leo vitae
-magna auctor tincidunt. Etiam vitae purus purus. Fusce porttitor et
-justo a sollicitudin. Nullam eu dolor sed diam tempus pulvinar ac
-ultricies nulla. Sed dapibus blandit sapien. Etiam vitae porttitor
-augue. Phasellus pulvinar enim sed leo hendrerit, vel finibus velit
-gravida. Maecenas mollis nec quam vel consequat. Cras quis magna
-scelerisque, convallis leo varius, porttitor nisi.
+**PROFESORES**
+
+* **_id (string):** Identificador único del profesor (PK).
+* **nombre (string):** Nombre completo del profesor.
+* **especialidad (string):** Área o instrumento de especialización.
+* **experiencia_anios (int):** Años de experiencia profesional.
+* **contacto (string):** Medio de contacto (correo o teléfono).
+
+---
+
+**CURSOS**
+
+* **_id (string):** Identificador único del curso (PK).
+* **nombre (string):** Nombre del curso.
+* **nivel (string):** Nivel académico del curso (`básico`, `intermedio`, `avanzado`).
+* **duracion_horas (int):** Duración total del curso en horas.
+* **cupos (int):** Cantidad máxima de estudiantes permitidos.
+* **horario (string):** Días y horas en que se dicta el curso.
+* **costo (double):** Valor monetario del curso.
+* **sede_id (string):** Identificador de la sede donde se imparte (FK → SEDES).
+* **profesor_id (string):** Identificador del profesor asignado (FK → PROFESORES).
+* **tipo_instrumento_id (string):** Identificador del tipo de instrumento asociado (FK → TIPOS_INSTRUMENTO).
+
+---
+
+**TIPOS_INSTRUMENTO**
+
+* **_id (string):** Identificador único del tipo de instrumento (PK).
+* **nombre_tipo (string):** Nombre general del instrumento (ejemplo: Guitarra, Piano, Violín).
+* **descripcion (string):** Breve descripción del instrumento.
+* **categoria (string):** Clasificación del instrumento (`cuerda`, `viento`, `percusión`, `teclado`).
+
+---
+
+**SEDES**
+
+* **_id (string):** Identificador único de la sede (PK).
+* **ciudad (string):** Ciudad donde se encuentra la sede.
+* **direccion (string):** Dirección física.
+* **capacidad (int):** Capacidad máxima de estudiantes o instrumentos.
+
+---
+
+**ESTUDIANTES**
+
+* **_id (string):** Identificador único del estudiante (PK).
+* **nombre (string):** Nombre completo del estudiante.
+* **documento (string):** Documento de identificación único.
+* **contacto (string):** Información de contacto (correo o teléfono).
+* **nivel_musical (string):** Nivel musical del estudiante (`básico`, `intermedio`, `avanzado`).
+
+---
+
+**INSTRUMENTOS**
+
+* **_id (string):** Identificador único del instrumento (PK).
+* **codigo_unico (string):** Código interno o serial del instrumento (ejemplo: `GTR-001`).
+* **marca (string):** Marca del instrumento.
+* **modelo (string):** Modelo o referencia.
+* **estado (string):** Estado actual (`disponible`, `reservado`, `en mantenimiento`).
+* **sede_id (string):** Identificador de la sede donde está ubicado (FK → SEDES).
+* **tipo_id (string):** Identificador del tipo de instrumento (FK → TIPOS_INSTRUMENTO).
+
+---
+
+**INSCRIPCIONES**
+
+* **_id (string):** Identificador único de la inscripción (PK).
+* **estudiante_id (string):** Identificador del estudiante (FK → ESTUDIANTES).
+* **curso_id (string):** Identificador del curso (FK → CURSOS).
+* **sede_id (string):** Identificador de la sede (FK → SEDES).
+* **profesor_id (string):** Identificador del profesor responsable (FK → PROFESORES).
+* **fecha_inscripcion (date):** Fecha en la que se realiza la inscripción.
+* **costo (double):** Costo total de la inscripción.
+
+---
+
+**RESERVAS_INSTRUMENTOS**
+
+* **_id (string):** Identificador único de la reserva (PK).
+* **instrumento_id (string):** Identificador del instrumento reservado (FK → INSTRUMENTOS).
+* **estudiante_id (string):** Identificador del estudiante (FK → ESTUDIANTES).
+* **fecha_reserva (date):** Fecha de la reserva del instrumento.
+* **fecha_devolucion (date):** Fecha prevista para la devolución del instrumento.
+
+---
+
+**USUARIOS**
+
+* **_id (string):** Identificador único del usuario (PK).
+* **nombre (string):** Nombre completo del usuario.
+* **correo (string):** Correo electrónico único.
+* **password (string):** Contraseña cifrada del usuario.
+* **rol (string):** Rol del usuario dentro del sistema (`administrador`, `empleado`, `estudiante`).
+* **sede_id (string):** Identificador de la sede a la que pertenece (FK → SEDES, opcional).
+* **estudiante_id (string):** Identificador del estudiante vinculado (FK → ESTUDIANTES, opcional).
 
 ## Normalización del Modelo Lógico
 
@@ -566,132 +661,11 @@ Cada colección representa un componente clave del sistema y está conectada a l
 
 ###### Gráfica
 
-<img src= "./recursos/Modelo.png">
+
 
 ###### Descripción Técnica
 
 
-Perfecto, entendido.
-Quieres que la **Descripción Técnica (Modelo Lógico - MongoDB con schema JSON)** tenga **una estructura tipo ficha técnica**, es decir:
-colección → lista de campos con su significado (tipo, función, relación, etc.), como en tu ejemplo.
-
-Aquí la tienes **totalmente reescrita con ese formato limpio y uniforme**, lista para copiar y pegar en **Visual Studio Code**:
-
----
-
-###### Descripción Técnica (Modelo Lógico - MongoDB con Schema JSON)
-
----
-
-Perfecto.
-Ya tengo claro lo que necesitas: quieres que la **Descripción Técnica** (con formato tipo ficha) se mantenga igual que antes, pero **incluya los tipos de datos exactamente como aparecen en tu diagrama lógico de MongoDB**, no inventados.
-
-Voy a usar **lo que se muestra en tu imagen** (donde se indican tipos como `string`, `int`, `double`, `date`) para construir la versión correcta.
-
-Aquí la tienes completa y precisa:
-
----
-
-###### Descripción Técnica (Modelo Lógico - MongoDB con Schema JSON)
-
----
-
-**PROFESORES**
-
-* **_id (string):** Identificador único del profesor (PK).
-* **nombre (string):** Nombre completo del profesor.
-* **especialidad (string):** Área o instrumento de especialización.
-* **experiencia_anios (int):** Años de experiencia profesional.
-* **contacto (string):** Medio de contacto (correo o teléfono).
-
----
-
-**CURSOS**
-
-* **_id (string):** Identificador único del curso (PK).
-* **nombre (string):** Nombre del curso.
-* **nivel (string):** Nivel académico del curso (`básico`, `intermedio`, `avanzado`).
-* **duracion_horas (int):** Duración total del curso en horas.
-* **cupos (int):** Cantidad máxima de estudiantes permitidos.
-* **horario (string):** Días y horas en que se dicta el curso.
-* **costo (double):** Valor monetario del curso.
-* **sede_id (string):** Identificador de la sede donde se imparte (FK → SEDES).
-* **profesor_id (string):** Identificador del profesor asignado (FK → PROFESORES).
-* **tipo_instrumento_id (string):** Identificador del tipo de instrumento asociado (FK → TIPOS_INSTRUMENTO).
-
----
-
-**TIPOS_INSTRUMENTO**
-
-* **_id (string):** Identificador único del tipo de instrumento (PK).
-* **nombre_tipo (string):** Nombre general del instrumento (ejemplo: Guitarra, Piano, Violín).
-* **descripcion (string):** Breve descripción del instrumento.
-* **categoria (string):** Clasificación del instrumento (`cuerda`, `viento`, `percusión`, `teclado`).
-
----
-
-**SEDES**
-
-* **_id (string):** Identificador único de la sede (PK).
-* **ciudad (string):** Ciudad donde se encuentra la sede.
-* **direccion (string):** Dirección física.
-* **capacidad (int):** Capacidad máxima de estudiantes o instrumentos.
-
----
-
-**ESTUDIANTES**
-
-* **_id (string):** Identificador único del estudiante (PK).
-* **nombre (string):** Nombre completo del estudiante.
-* **documento (string):** Documento de identificación único.
-* **contacto (string):** Información de contacto (correo o teléfono).
-* **nivel_musical (string):** Nivel musical del estudiante (`básico`, `intermedio`, `avanzado`).
-
----
-
-**INSTRUMENTOS**
-
-* **_id (string):** Identificador único del instrumento (PK).
-* **codigo_unico (string):** Código interno o serial del instrumento (ejemplo: `GTR-001`).
-* **marca (string):** Marca del instrumento.
-* **modelo (string):** Modelo o referencia.
-* **estado (string):** Estado actual (`disponible`, `reservado`, `en mantenimiento`).
-* **sede_id (string):** Identificador de la sede donde está ubicado (FK → SEDES).
-* **tipo_id (string):** Identificador del tipo de instrumento (FK → TIPOS_INSTRUMENTO).
-
----
-
-**INSCRIPCIONES**
-
-* **_id (string):** Identificador único de la inscripción (PK).
-* **estudiante_id (string):** Identificador del estudiante (FK → ESTUDIANTES).
-* **curso_id (string):** Identificador del curso (FK → CURSOS).
-* **sede_id (string):** Identificador de la sede (FK → SEDES).
-* **profesor_id (string):** Identificador del profesor responsable (FK → PROFESORES).
-* **fecha_inscripcion (date):** Fecha en la que se realiza la inscripción.
-* **costo (double):** Costo total de la inscripción.
-
----
-
-**RESERVAS_INSTRUMENTOS**
-
-* **_id (string):** Identificador único de la reserva (PK).
-* **instrumento_id (string):** Identificador del instrumento reservado (FK → INSTRUMENTOS).
-* **estudiante_id (string):** Identificador del estudiante (FK → ESTUDIANTES).
-* **fecha_reserva (date):** Fecha de la reserva del instrumento.
-* **fecha_devolucion (date):** Fecha prevista para la devolución del instrumento.
-
----
-
-**USUARIOS**
-
-* **_id (string):** Identificador único del usuario (PK).
-* **nombre (string):** Nombre completo del usuario.
-* **correo (string):** Correo electrónico único.
-* **password (string):** Contraseña cifrada del usuario.
-* **rol (string):** Rol del usuario dentro del sistema (`administrador`, `empleado`, `estudiante`).
-* **sede_id (string):** Identificador de la sede a la que pertenece (FK → SEDES, opcional).
-* **estudiante_id (string):** Identificador del estudiante vinculado (FK → ESTUDIANTES, opcional).
 
 
 
