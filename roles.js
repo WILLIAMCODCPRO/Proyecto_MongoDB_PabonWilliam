@@ -79,7 +79,7 @@ db.createRole({
     },
     {
       resource: { db: "campus_music", collection: "reservas_instrumentos" },
-      actions: ["insert", "find"]
+      actions: ["find"]
     },
     {
       resource: { db: "campus_music", collection: "instrumentos" },
