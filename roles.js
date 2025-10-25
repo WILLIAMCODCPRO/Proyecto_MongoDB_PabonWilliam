@@ -1,5 +1,8 @@
 use("campus_music");
 
+
+//Creacion de roles
+
 // Administrador
 
 db.createRole({
@@ -89,3 +92,29 @@ db.createRole({
   ],
   roles: []
 });
+
+// creacion de usuarios
+
+// Administrador
+
+db.createUser({
+  user: "WilliamAdmin",
+  pwd: "kfk49",
+  roles: [ { role: "Administrador", db: "campus_music" } ]
+});
+
+// Empleado Sede
+
+db.createUser({
+  user: "WilliamEmpleado",
+  pwd: "49gjghjr",
+  roles: [ { role: "empleado_de_sede", db: "campus_music" } ]
+});
+
+// Estudiante
+
+db.createUser({
+  user: "WilliamEstudiante",
+  pwd: "jgo5409t",
+  roles: [ { role: "Estudiante", db: "campus_music" } ]
+})
