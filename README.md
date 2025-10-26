@@ -122,15 +122,13 @@ El presente documento tiene como propósito describir el proceso de análisis, d
 
 # Caso de Estudio
 
-Lorem ipsum dolor sit amet, consectetur adipiscing elit. Suspendisse sit
-amet libero ligula. Sed elementum nulla at lorem commodo bibendum.
-Vestibulum id viverra metus, sed feugiat ipsum. Donec lacinia leo vitae
-magna auctor tincidunt. Etiam vitae purus purus. Fusce porttitor et
-justo a sollicitudin. Nullam eu dolor sed diam tempus pulvinar ac
-ultricies nulla. Sed dapibus blandit sapien. Etiam vitae porttitor
-augue. Phasellus pulvinar enim sed leo hendrerit, vel finibus velit
-gravida. Maecenas mollis nec quam vel consequat. Cras quis magna
-scelerisque, convallis leo varius, porttitor nisi.
+---
+
+Actualmente, se utilizan **hojas de cálculo** para registrar la información relacionada con estudiantes, profesores, cursos e inscripciones.  
+Este método manual ha generado **duplicación de datos**, **errores frecuentes en los registros** y **dificultades para mantener la información actualizada**.  
+
+Con el fin de resolver esta problemática, se propone el desarrollo de una **base de datos implementada en MongoDB**, que permita centralizar la información y garantizar la coherencia de los datos.  
+El modelo busca optimizar la gestión académica y administrativa mediante una estructura organizada y escalable, reduciendo la redundancia y los errores derivados del registro manual.  
 
 # Planificación
 
@@ -140,15 +138,20 @@ Un modelo conceptual es una representación abstracta que permite comprender la 
 
 ### Descripción
 
-Lorem ipsum dolor sit amet, consectetur adipiscing elit. Suspendisse sit
-amet libero ligula. Sed elementum nulla at lorem commodo bibendum.
-Vestibulum id viverra metus, sed feugiat ipsum. Donec lacinia leo vitae
-magna auctor tincidunt. Etiam vitae purus purus. Fusce porttitor et
-justo a sollicitudin. Nullam eu dolor sed diam tempus pulvinar ac
-ultricies nulla. Sed dapibus blandit sapien. Etiam vitae porttitor
-augue. Phasellus pulvinar enim sed leo hendrerit, vel finibus velit
-gravida. Maecenas mollis nec quam vel consequat. Cras quis magna
-scelerisque, convallis leo varius, porttitor nisi.
+
+El **modelo conceptual** del sistema de gestión musical representa la estructura general de la información y las relaciones que existen dentro de la institución educativa.  
+Su objetivo es mostrar de manera clara y comprensible cómo interactúan los distintos elementos del entorno académico y administrativo sin considerar aún aspectos técnicos o de implementación.  
+
+En este nivel de diseño, el sistema se compone de entidades que reflejan los componentes reales del proceso educativo, tales como **estudiantes**, **profesores**, **cursos**, **sedes** e **instrumentos**.  
+Cada una de estas entidades contiene atributos que describen sus características principales, mientras que las relaciones permiten entender cómo se conecta la información entre sí.  
+
+Por ejemplo, los **estudiantes** pueden **matricularse** en diferentes cursos y **rentar** instrumentos; los **profesores** son quienes **dictan** dichos cursos; las **sedes** representan los espacios físicos donde se desarrollan las clases y donde se **poseen** instrumentos disponibles para uso académico.  
+
+De esta manera, el modelo conceptual permite visualizar el funcionamiento general del sistema y las dependencias entre las entidades principales.  
+Su función es servir como base para la creación del **modelo lógico**, donde las relaciones, atributos y restricciones se formalizan con mayor precisión.  
+
+En conjunto, este modelo garantiza una comprensión global del dominio del sistema, facilitando la comunicación entre los diseñadores, desarrolladores y demás involucrados en la construcción de la base de datos musical.  
+
 
 ### Gráfica
 
@@ -158,15 +161,87 @@ scelerisque, convallis leo varius, porttitor nisi.
 
 ### Descripción Técnica
 
-Lorem ipsum dolor sit amet, consectetur adipiscing elit. Suspendisse sit
-amet libero ligula. Sed elementum nulla at lorem commodo bibendum.
-Vestibulum id viverra metus, sed feugiat ipsum. Donec lacinia leo vitae
-magna auctor tincidunt. Etiam vitae purus purus. Fusce porttitor et
-justo a sollicitudin. Nullam eu dolor sed diam tempus pulvinar ac
-ultricies nulla. Sed dapibus blandit sapien. Etiam vitae porttitor
-augue. Phasellus pulvinar enim sed leo hendrerit, vel finibus velit
-gravida. Maecenas mollis nec quam vel consequat. Cras quis magna
-scelerisque, convallis leo varius, porttitor nisi.
+
+El **modelo conceptual** del sistema de gestión musical representa de forma abstracta la estructura de información y las relaciones existentes entre los distintos componentes académicos, administrativos y operativos de la institución.  
+
+En este modelo se identifican las **entidades principales**, sus **atributos más relevantes** y las **relaciones** que definen la interacción entre ellas, sirviendo como base para el diseño lógico posterior.  
+
+---
+
+### ESTUDIANTE  
+Representa a los alumnos registrados en la escuela de música.  
+Incluye atributos como:  
+- **idEstudiante:** Identificador único del estudiante.  
+- **nombreEstudiante:** Nombre completo.  
+- **documento:** Número de identificación personal.  
+- **nivelMusical:** Nivel de formación musical (básico, intermedio, avanzado).  
+
+Los estudiantes pueden **matricularse** en uno o varios cursos y también **rentar** instrumentos musicales.  
+
+---
+
+### CURSO  
+Define los programas académicos ofrecidos por la institución.  
+Atributos principales:  
+- **idCurso:** Identificador único del curso.  
+- **nivel:** Nivel de enseñanza (básico, intermedio, avanzado).  
+- **duración:** Tiempo total del curso.  
+- cupos: Número de estudiantes permitidos.  
+- **costo:** Valor del curso.  
+- **horario:** Días y horas de dictado.  
+
+Cada curso está **dictado** por uno o varios profesores, **tiene** lugar en una sede específica y puede estar **asociado** a un tipo de instrumento
+
+---
+
+### PROFESOR  
+Representa al personal docente encargado de dictar los cursos.  
+Atributos:  
+- **idProfesor:** Identificador único del profesor.  
+- **nombreProfesor:** Nombre completo.  
+- **especialidad:** Instrumento o área en la que se especializa.  
+- **experiencia:** Años de experiencia profesional.  
+- **cursosAsignados:** Cursos a su cargo.  
+
+Se relaciona con los cursos mediante la relación **Dictar (N:M)**.  
+
+---
+
+### SEDE  
+Describe los espacios físicos donde se imparten los cursos y se almacenan los instrumentos.  
+Atributos:  
+- **idSede:** Identificador único de la sede.  
+- **nombreSede:** Nombre del centro o ubicación.  
+- **ciudad:** Ciudad donde se encuentra.  
+- **dirección:** Ubicación física.  
+- **capacidad:** Cantidad de estudiantes que puede albergar.  
+- **cursoDisponible:** Cursos que se ofrecen en esa sede.  
+
+Cada sede **tiene** varios cursos y **posee** instrumentos disponibles para préstamo o uso académico.  
+
+---
+
+### INSTRUMENTO  
+Representa los instrumentos musicales administrados por la institución.  
+Atributos:  
+- **idInstrumento:** Identificador único del instrumento.  
+- **nombreInstrumento:** Nombre o tipo del instrumento.  
+- **tipoInstrumento:** Clasificación general (cuerda, viento, percusión, teclado).  
+
+Los instrumentos pueden ser **rentados** por los estudiantes y se encuentran **asociados** a una sede.  
+
+---
+
+### RELACIONES PRINCIPALES
+
+- **Matricular (N:M):** Conecta *Estudiante* con *Curso*. Un estudiante puede matricularse en varios cursos, y un curso puede tener múltiples estudiantes.  
+- **Dictar (N:M):** Relaciona *Profesor* con *Curso*. Un profesor puede dictar varios cursos, y un curso puede ser dictado por distintos profesores.  
+- **Tener (N:M):** Asocia *Curso* con *Sede*, indicando que una sede puede ofrecer múltiples cursos.  
+- **Rentar (N:M):** Conecta *Estudiante* con *Instrumento*, representando el préstamo o alquiler de instrumentos.  
+- **Poseer (1:N):** Define que una sede puede disponer de varios instrumentos.  
+
+---
+
 
 ## Construcción del Modelo Lógico
 
