@@ -608,8 +608,6 @@ A continuación explicaremos el código utilizado para la creación de roles en 
 
 ### Rol Administrador
 
-El rol Administrador permite gestionar toda la información de la base de datos de manera completa, incluyendo estudiantes, usuarios, sedes, instrumentos y profesores. En MongoDB creamos un rol personalizado que otorga permisos de lectura y escritura (find, insert y update) sobre las colecciones mencionadas. Esto significa que cualquier usuario asignado a este rol puede consultar, agregar y modificar datos en estas colecciones, consolidando así todas las funciones de administración de manera segura y centralizada.
-
 ```js
 db.createRole({
   role: "Administrador",
@@ -639,6 +637,18 @@ db.createRole({
   roles: []
 });
 ```
+El antrior codigo crea el rol Administrador el cual permite gestionar toda la información de la base de datos de manera completa, incluyendo estudiantes, usuarios, sedes, instrumentos y profesores. En MongoDB creamos un rol personalizado que otorga permisos de lectura y escritura (find, insert y update) sobre las colecciones mencionadas. Esto significa que cualquier usuario asignado a este rol puede consultar, agregar y modificar datos en estas colecciones.
+
+```js
+db.createUser({
+  user: "WilliamAdmin",
+  pwd: "kfk49",
+  roles: [ { role: "Administrador", db: "campus_music" } ]
+});
+```
+Este código crea un usuario llamado "WilliamAdmin" con la contraseña "kfk49". 
+Al usuario se le asigna el rol "Administrador" previamente definido en la base de datos "campus_music", 
+lo que le otorga los permisos correspondientes dentro de esa base de datos.
 
 
 
