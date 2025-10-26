@@ -576,12 +576,35 @@ Cada colección representa un componente clave del sistema y está conectada a l
 
 
 
-###### Descripción Técnica
+### Descripción Técnica
 
-### Creacion de roles
+## Creacion de roles
 
 La creación de roles en MongoDB es el proceso mediante el cual se definen conjuntos personalizados de permisos que determinan las acciones que un usuario puede realizar dentro de la base de datos. Cada rol agrupa privilegios específicos, los cuales se aplican a recursos concretos como bases de datos, colecciones o incluso comandos administrativos. Esto permite implementar un control de acceso más preciso y seguro, garantizando que cada usuario tenga únicamente los permisos necesarios para cumplir con sus funciones. Además de los roles predeterminados que ofrece MongoDB, como read, readWrite o dbAdmin, los administradores pueden crear roles personalizados para adaptarse a las necesidades particulares de una aplicación o entorno. Estos roles pueden luego asignarse a uno o varios usuarios mediante comandos como createUser o grantRolesToUser, facilitando la gestión de permisos de forma centralizada y escalable dentro del sistema.
 
+### Descripción
+
+En nuestra base de datos en MongoDB, se definieron tres roles principales: **Administrador**, **Empleado de sede** y **Estudiante**.
+
+**Administrador:**
+
+Tiene permisos de lectura y escritura total en usuarios, sedes, cursos e instrumentos.
+
+Puede crear usuarios, sedes, cursos e instrumentos.
+
+**Empleado de sede:**
+
+Puede consultar información de estudiantes, profesores y cursos pertenecientes solo a su sede.
+
+Tiene permisos para registrar inscripciones y reservas.
+
+**Estudiante:**
+
+Puede consultar su propia información, ver los cursos disponibles, revisar su historial de inscripciones y realizar reservas de instrumentos.
+
+### Descripción Técnica
+
+### Rol Administrador
 
 
 
