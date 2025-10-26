@@ -359,6 +359,12 @@ El modelo lógico  es una representación detallada que traduce el modelo concep
 * **sede_id (string):** Identificador de la sede a la que pertenece (FK → SEDES, opcional).
 * **estudiante_id (string):** Identificador del estudiante vinculado (FK → ESTUDIANTES, opcional).
 
+**CATEGORIAS_INSTRUMENTOS**
+
+* **_id (string):** Identificador único de la categoria del instrumento (PK).
+* **nombre (string):** Nombre completo de la categoria del instrumento.
+
+
 ## Normalización del Modelo Lógico
 
 
