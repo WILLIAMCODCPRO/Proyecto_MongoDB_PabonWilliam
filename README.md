@@ -356,91 +356,81 @@ El modelo lógico  es una representación detallada que traduce el modelo concep
 
 ## Normalización del Modelo Lógico
 
-Lorem ipsum dolor sit amet, consectetur adipiscing elit. Suspendisse sit
-amet libero ligula. Sed elementum nulla at lorem commodo bibendum.
-Vestibulum id viverra metus, sed feugiat ipsum. Donec lacinia leo vitae
-magna auctor tincidunt. Etiam vitae purus purus. Fusce porttitor et
-justo a sollicitudin. Nullam eu dolor sed diam tempus pulvinar ac
-ultricies nulla. Sed dapibus blandit sapien. Etiam vitae porttitor
-augue. Phasellus pulvinar enim sed leo hendrerit, vel finibus velit
-gravida. Maecenas mollis nec quam vel consequat. Cras quis magna
-scelerisque, convallis leo varius, porttitor nisi.
+
+
+El proceso de **normalización** aplicado al modelo lógico tiene como objetivo **organizar los datos** de manera que se reduzca la redundancia, se eliminen las dependencias innecesarias y se garantice la coherencia entre las colecciones.  
+
+Aunque el sistema está implementado en **MongoDB**, que utiliza una estructura NoSQL basada en documentos, el modelo fue diseñado siguiendo los principios de normalización propios de los sistemas relacionales.  
+De esta forma, cada colección representa una entidad independiente, con relaciones claramente definidas mediante referencias (`ObjectId`), evitando la duplicación de información.  
+
+La normalización del modelo lógico permite:
+- Mantener una estructura **clara y modular**, separando las entidades principales en colecciones específicas.  
+- Reducir los **errores y la redundancia** de datos al evitar almacenar información repetida en diferentes documentos.  
+- Garantizar una **mayor integridad y consistencia** en los registros a través de relaciones bien establecidas.  
+
+A continuación, se describe cómo el modelo cumple con las tres primeras formas normales (1FN, 2FN y 3FN), aplicadas a nivel lógico dentro del esquema de MongoDB.
+
 
 ### Primera Forma Normal (1FN)
 
-Lorem ipsum dolor sit amet, consectetur adipiscing elit. Suspendisse sit
-amet libero ligula. Sed elementum nulla at lorem commodo bibendum.
-Vestibulum id viverra metus, sed feugiat ipsum. Donec lacinia leo vitae
-magna auctor tincidunt. Etiam vitae purus purus. Fusce porttitor et
-justo a sollicitudin. Nullam eu dolor sed diam tempus pulvinar ac
-ultricies nulla. Sed dapibus blandit sapien. Etiam vitae porttitor
-augue. Phasellus pulvinar enim sed leo hendrerit, vel finibus velit
-gravida. Maecenas mollis nec quam vel consequat. Cras quis magna
-scelerisque, convallis leo varius, porttitor nisi.
 
 #### Descripción
 
-Lorem ipsum dolor sit amet, consectetur adipiscing elit. Suspendisse sit
-amet libero ligula. Sed elementum nulla at lorem commodo bibendum.
-Vestibulum id viverra metus, sed feugiat ipsum. Donec lacinia leo vitae
-magna auctor tincidunt. Etiam vitae purus purus. Fusce porttitor et
-justo a sollicitudin. Nullam eu dolor sed diam tempus pulvinar ac
-ultricies nulla. Sed dapibus blandit sapien. Etiam vitae porttitor
-augue. Phasellus pulvinar enim sed leo hendrerit, vel finibus velit
-gravida. Maecenas mollis nec quam vel consequat. Cras quis magna
-scelerisque, convallis leo varius, porttitor nisi.
+
+La **Primera Forma Normal (1FN)** establece que todos los campos deben contener **valores atómicos**, es decir, sin listas ni grupos repetitivos dentro de un mismo registro.  
+En el modelo lógico, cada colección fue estructurada para que sus atributos almacenen **un único valor por campo** y cada documento cuente con un **identificador único (_id)**, garantizando la integridad y evitando duplicaciones de datos.
+
 
 #### Gráfica
 
 #### Descripción Técnica
 
-Lorem ipsum dolor sit amet, consectetur adipiscing elit. Suspendisse sit
-amet libero ligula. Sed elementum nulla at lorem commodo bibendum.
-Vestibulum id viverra metus, sed feugiat ipsum. Donec lacinia leo vitae
-magna auctor tincidunt. Etiam vitae purus purus. Fusce porttitor et
-justo a sollicitudin. Nullam eu dolor sed diam tempus pulvinar ac
-ultricies nulla. Sed dapibus blandit sapien. Etiam vitae porttitor
-augue. Phasellus pulvinar enim sed leo hendrerit, vel finibus velit
-gravida. Maecenas mollis nec quam vel consequat. Cras quis magna
-scelerisque, convallis leo varius, porttitor nisi.
+La **Primera Forma Normal (1FN)** se cumple al garantizar que cada campo de las colecciones contiene valores atómicos, sin grupos repetitivos ni listas dentro de un mismo documento.  
+Cada registro es identificado de manera única mediante el campo `_id`, asegurando la independencia de los documentos.
+
+En el modelo diseñado, se eliminaron posibles repeticiones de información mediante la separación de entidades en colecciones individuales:
+
+- **Colección `Estudiantes`:**  
+  Cada documento almacena datos únicos del estudiante (`nombre`, `documento`, `nivel_musical`), sin campos que contengan múltiples valores.  
+
+- **Colección `Profesores`:**  
+  Se almacena un registro por profesor, sin listas de cursos o sedes dentro del mismo documento.  
+  Las relaciones con los cursos se manejan mediante referencias (`profesor_id`), evitando datos repetidos.  
+
+- **Colección `Cursos`:**  
+  Cada curso tiene sus propios atributos (`nombre`, `nivel`, `duracion_horas`, `costo`, etc.), y se relaciona con otras entidades por medio de identificadores (`sede_id`, `profesor_id`, `tipo_instrumento_id`).  
+
+- **Colección `Instrumentos`:**  
+  Los instrumentos se almacenan individualmente, sin repetir información sobre su tipo o sede dentro del mismo documento.  
+
+Gracias a esta estructura, todos los valores son **atómicos**, cada registro tiene un identificador único y no existen grupos repetitivos dentro de los documentos.  
+Por tanto, el modelo se encuentra **en Primera Forma Normal (1FN)**.
+
 
 ### Segunda Forma Normal (2FN)
 
-Lorem ipsum dolor sit amet, consectetur adipiscing elit. Suspendisse sit
-amet libero ligula. Sed elementum nulla at lorem commodo bibendum.
-Vestibulum id viverra metus, sed feugiat ipsum. Donec lacinia leo vitae
-magna auctor tincidunt. Etiam vitae purus purus. Fusce porttitor et
-justo a sollicitudin. Nullam eu dolor sed diam tempus pulvinar ac
-ultricies nulla. Sed dapibus blandit sapien. Etiam vitae porttitor
-augue. Phasellus pulvinar enim sed leo hendrerit, vel finibus velit
-gravida. Maecenas mollis nec quam vel consequat. Cras quis magna
-scelerisque, convallis leo varius, porttitor nisi.
+
 
 #### Descripción
 
-Lorem ipsum dolor sit amet, consectetur adipiscing elit. Suspendisse sit
-amet libero ligula. Sed elementum nulla at lorem commodo bibendum.
-Vestibulum id viverra metus, sed feugiat ipsum. Donec lacinia leo vitae
-magna auctor tincidunt. Etiam vitae purus purus. Fusce porttitor et
-justo a sollicitudin. Nullam eu dolor sed diam tempus pulvinar ac
-ultricies nulla. Sed dapibus blandit sapien. Etiam vitae porttitor
-augue. Phasellus pulvinar enim sed leo hendrerit, vel finibus velit
-gravida. Maecenas mollis nec quam vel consequat. Cras quis magna
-scelerisque, convallis leo varius, porttitor nisi.
+La **Segunda Forma Normal (2FN)** se centra en eliminar las **dependencias parciales**, es decir, cuando un atributo depende solo de una parte de la clave principal y no de toda ella.  
+Este principio se aplica en estructuras con **claves compuestas**, garantizando que cada atributo dependa únicamente del identificador completo del registro o documento principal.
+
 
 #### Gráfica
 
 #### Descripción Técnica
 
-Lorem ipsum dolor sit amet, consectetur adipiscing elit. Suspendisse sit
-amet libero ligula. Sed elementum nulla at lorem commodo bibendum.
-Vestibulum id viverra metus, sed feugiat ipsum. Donec lacinia leo vitae
-magna auctor tincidunt. Etiam vitae purus purus. Fusce porttitor et
-justo a sollicitudin. Nullam eu dolor sed diam tempus pulvinar ac
-ultricies nulla. Sed dapibus blandit sapien. Etiam vitae porttitor
-augue. Phasellus pulvinar enim sed leo hendrerit, vel finibus velit
-gravida. Maecenas mollis nec quam vel consequat. Cras quis magna
-scelerisque, convallis leo varius, porttitor nisi.
+En el modelo lógico, la 2FN se cumple al separar las entidades que podrían generar dependencias parciales.  
+Cada colección posee su propio identificador único (`_id`), lo que evita el uso de claves compuestas y elimina dependencias entre atributos no relacionados directamente.
+
+Por ejemplo:
+
+- En la colección **Inscripciones**, los campos `estudiante_id`, `curso_id`, `profesor_id` y `sede_id` se almacenan como **referencias externas** (FK) hacia sus respectivas colecciones.  
+  Esto evita que información como el nombre del curso o el nombre del estudiante se repita dentro del mismo documento.  
+- En la colección **Cursos**, los atributos (`nombre`, `nivel`, `duracion_horas`, `costo`) dependen completamente del identificador único del curso, sin depender de otros campos externos.  
+
+Gracias a esta estructura, el modelo elimina las dependencias parciales y mantiene la integridad de los datos en cada colección, cumpliendo con los principios de la **Segunda Forma Normal (2FN)**.
 
 ### Tercera Forma Normal (3FN)
 
