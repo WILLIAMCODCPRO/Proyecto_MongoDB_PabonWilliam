@@ -13,7 +13,7 @@ db.createRole({
       actions: ["find", "insert", "update"]
     },
     {
-      resource: { db: "academia", collection: "usuarios" },
+      resource: { db: "campus_music", collection: "usuarios" },
       actions: ["find", "insert", "update"]
     },
     {
@@ -43,7 +43,7 @@ db.createRole({
       actions: ["find"]
     },
     {
-      resource: { db: "academia", collection: "profesores" },
+      resource: { db: "campus_music", collection: "profesores" },
       actions: ["find"]
     },
     {
