@@ -617,7 +617,7 @@ db.createRole({
       actions: ["find", "insert", "update"]
     },
     {
-      resource: { db: "academia", collection: "usuarios" },
+      resource: { db: "campus_music", collection: "usuarios" },
       actions: ["find", "insert", "update"]
     },
     {
@@ -650,6 +650,49 @@ Este código crea un usuario llamado "WilliamAdmin" con la contraseña "kfk49".
 Al usuario se le asigna el rol "Administrador" previamente definido en la base de datos "campus_music", 
 lo que le otorga los permisos correspondientes dentro de esa base de datos.
 
+### Rol Empleado Sede
+
+```js
+db.createRole({
+  role: "empleado_de_sede",
+  privileges: [
+    {
+      resource: { db: "campus_music", collection: "estudiantes" },
+      actions: ["find"]
+    },
+    {
+      resource: { db: "campus_music", collection: "profesores"},
+      actions: ["find"]
+    },
+    {
+      resource: { db: "campus_music", collection: "cursos" },
+      actions: ["find"]
+    },
+    {
+      resource: { db: "campus_music", collection: "inscripciones" },
+      actions: ["insert"]
+    },
+    {
+      resource: { db: "campus_music", collection: "reservas_instrumentos" },
+      actions: ["insert"]
+    }
+    
+  ],
+  roles: []
+});
+```
+El anterior codigo crea el rol Empleado de Sede que permite a los trabajadores  acceder a cierta información y realizar algunas acciones dentro del sistema. Con este rol, los empleados pueden consultar los datos de los estudiantes, los profesores y los cursos. Además, tienen permiso para registrar nuevas inscripciones de estudiantes y hacer reservas de instrumentos cuando sea necesario. Sin embargo, este rol no les permite modificar ni eliminar la información existente.
+
+```js
+db.createUser({
+  user: "WilliamEmpleado",
+  pwd: "49gjghjr",
+  roles: [ { role: "empleado_de_sede", db: "campus_music" } ]
+});
+```
+Este código crea un usuario llamado "WilliamEmpleado" con la contraseña "49gjghjr". 
+Al usuario se le asigna el rol "empleado_de_sede" previamente definido en la base de datos "campus_music", 
+lo que le otorga los permisos correspondientes dentro de esa base de datos.
 
 
 
