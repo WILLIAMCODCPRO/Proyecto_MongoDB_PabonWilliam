@@ -128,6 +128,7 @@ Actualmente, se utilizan **hojas de cálculo** para registrar la información re
 Este método manual ha generado **duplicación de datos**, **errores frecuentes en los registros** y **dificultades para mantener la información actualizada**.  
 
 Con el fin de resolver esta problemática, se propone el desarrollo de una **base de datos implementada en MongoDB**, que permita centralizar la información y garantizar la coherencia de los datos.  
+
 El modelo busca optimizar la gestión académica y administrativa mediante una estructura organizada y escalable, reduciendo la redundancia y los errores derivados del registro manual.  
 
 # Planificación
@@ -472,15 +473,7 @@ scelerisque, convallis leo varius, porttitor nisi.
 
 ## Construcción del Modelo Físico
 
-Lorem ipsum dolor sit amet, consectetur adipiscing elit. Suspendisse sit
-amet libero ligula. Sed elementum nulla at lorem commodo bibendum.
-Vestibulum id viverra metus, sed feugiat ipsum. Donec lacinia leo vitae
-magna auctor tincidunt. Etiam vitae purus purus. Fusce porttitor et
-justo a sollicitudin. Nullam eu dolor sed diam tempus pulvinar ac
-ultricies nulla. Sed dapibus blandit sapien. Etiam vitae porttitor
-augue. Phasellus pulvinar enim sed leo hendrerit, vel finibus velit
-gravida. Maecenas mollis nec quam vel consequat. Cras quis magna
-scelerisque, convallis leo varius, porttitor nisi.
+El modelo físico es la última fase del proceso de diseño de una base de datos y representa la forma en que la información será almacenada y gestionada de manera concreta dentro de un sistema de administración de bases de datos específico (En este caso MongoDB). A diferencia del modelo conceptual, que trabaja en un nivel abstracto de entidades y relaciones, y del modelo lógico, que organiza los datos en tablas, el modelo físico define cómo se materializan realmente esos datos en el motor elegido.
 
 ### Descripción
 
