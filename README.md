@@ -694,7 +694,7 @@ Este código crea un usuario llamado "WilliamEmpleado" con la contraseña "49gjg
 Al usuario se le asigna el rol "empleado_de_sede" previamente definido en la base de datos "campus_music", 
 lo que le otorga los permisos correspondientes dentro de esa base de datos.
 
-### Rol Empleado Estudiante
+### Rol Estudiante
 
 ```js
 db.createRole({
