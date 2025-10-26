@@ -117,4 +117,4 @@ db.createUser({
   user: "WilliamEstudiante",
   pwd: "jgo5409t",
   roles: [ { role: "Estudiante", db: "campus_music" } ]
-})
+});

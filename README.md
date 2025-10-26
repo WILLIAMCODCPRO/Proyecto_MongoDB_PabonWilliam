@@ -681,7 +681,7 @@ db.createRole({
   roles: []
 });
 ```
-El anterior codigo crea el rol Empleado de Sede que permite a los trabajadores  acceder a cierta información y realizar algunas acciones dentro del sistema. Con este rol, los empleados pueden consultar los datos de los estudiantes, los profesores y los cursos. Además, tienen permiso para registrar nuevas inscripciones de estudiantes y hacer reservas de instrumentos cuando sea necesario. Sin embargo, este rol no les permite modificar ni eliminar la información existente.
+El anterior codigo crea el rol Empleado de Sede que permite a los trabajadores  acceder a cierta información y realizar algunas acciones dentro de la base de datos. Con este rol, los empleados pueden consultar los datos de los estudiantes, los profesores y los cursos. Además, tienen permiso para registrar nuevas inscripciones de estudiantes y hacer reservas de instrumentos cuando sea necesario. Sin embargo, este rol no les permite modificar ni eliminar la información existente.
 
 ```js
 db.createUser({
@@ -694,6 +694,48 @@ Este código crea un usuario llamado "WilliamEmpleado" con la contraseña "49gjg
 Al usuario se le asigna el rol "empleado_de_sede" previamente definido en la base de datos "campus_music", 
 lo que le otorga los permisos correspondientes dentro de esa base de datos.
 
+### Rol Empleado Estudiante
 
+```js
+db.createRole({
+  role: "Estudiante",
+  privileges: [
+    {
+      resource: { db: "campus_music", collection: "estudiantes" },
+      actions: ["find"]
+    },
+    {
+      resource: { db: "campus_music", collection: "cursos" },
+      actions: ["find"]
+    },
+    {
+      resource: { db: "campus_music", collection: "inscripciones" },
+      actions: ["find"]
+    },
+    {
+      resource: { db: "campus_music", collection: "reservas_instrumentos" },
+      actions: ["find"]
+    },
+    {
+      resource: { db: "campus_music", collection: "instrumentos" },
+      actions: ["find"]
+    }
+    
+  ],
+  roles: []
+});
+```
+El rol Estudiante permite a los alumnos acceder a cierta información dentro de la base de datos, pero no les permite agregar ni modificar datos. Con este rol, los estudiantes pueden consultar su propia información, ver los cursos disponibles, revisar las inscripciones que han realizado, consultar las reservas de instrumentos que tengan registradas y también conocer los instrumentos disponibles para rentar. De esta forma, los estudiantes solo tienen acceso de lectura a la información que les corresponde.
+
+```js
+db.createUser({
+  user: "WilliamEstudiante",
+  pwd: "jgo5409t",
+  roles: [ { role: "Estudiante", db: "campus_music" } ]
+});
+```
+Este código crea un usuario llamado "WilliamEstudiante" con la contraseña "jgo5409t". 
+Al usuario se le asigna el rol "Estudiante" previamente definido en la base de datos "campus_music", 
+lo que le otorga los permisos correspondientes dentro de esa base de datos.
 
 # Referencias
