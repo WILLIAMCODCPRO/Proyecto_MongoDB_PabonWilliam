@@ -564,7 +564,8 @@ scelerisque, convallis leo varius, porttitor nisi.
 
 ### Inserción de Datos
 
-A continuación, se presentan los datos de prueba que insertamos  en la base de datos, los cuales se utilizaron para verificar el correcto funcionamiento de las colecciones.
+A continuación, se presentan los datos de prueba que insertamos en la base de datos, los cuales se utilizaron para verificar el correcto funcionamiento de las colecciones. Utilizaremos insertedIds para poder relacionar colecciones con otras, ya que este objeto devuelve los identificadores (id) generados automáticamente al realizar una inserción múltiple con insertMany().
+De esta manera, podremos usar esos id como referencias al momento de establecer relaciones entre documentos, por ejemplo, asignando un profesor a una sede o vinculando un estudiante con un curso.
 
 ### Inserción de Datos en sedes
 
@@ -623,7 +624,31 @@ const tipos = db.tipos_instrumento.insertMany([
   { nombre_tipo: "Canto", descripcion: "Uso de la voz como instrumento", categoria_id: categorias[4] },
 ]).insertedIds;
 ```
+### Inserción de Datos en profesores
 
+El siguiente fragmento de código inserta varios registros en la colección profesores de la base de datos Campus Music.
+Cada documento representa a un profesor e incluye información relevante como su nombre, especialidad musical, años de experiencia y correo de contacto.
+
+Para realizar esta operación se utiliza el método insertMany(), que permite insertar múltiples documentos al mismo tiempo.
+El resultado se almacena en la constante profesores, la cual contiene los identificadores generados automáticamente (insertedIds) de cada profesor registrado.
+
+Esta información servirá para asociar a los profesores con los cursos que imparten, lo que facilita la gestion de la base de datos de Campus Music.
+
+```js
+// ====================== PROFESORES ======================
+const profesores = db.profesores.insertMany([
+  { nombre: "Carlos Gómez", especialidad: "Guitarra", experiencia_anios: 5, contacto: "carlos@mail.com" },
+  { nombre: "María López", especialidad: "Piano", experiencia_anios: 8, contacto: "maria@mail.com" },
+  { nombre: "Jorge Ramírez", especialidad: "Violín", experiencia_anios: 6, contacto: "jorge@mail.com" },
+  { nombre: "Laura Torres", especialidad: "Canto", experiencia_anios: 4, contacto: "laura@mail.com" },
+  { nombre: "Andrés Pérez", especialidad: "Batería", experiencia_anios: 7, contacto: "andres@mail.com" },
+  { nombre: "Sofía Morales", especialidad: "Flauta", experiencia_anios: 5, contacto: "sofia@mail.com" },
+  { nombre: "Ricardo Díaz", especialidad: "Guitarra", experiencia_anios: 9, contacto: "ricardo@mail.com" },
+  { nombre: "Paula Fernández", especialidad: "Piano", experiencia_anios: 3, contacto: "paula@mail.com" },
+  { nombre: "Miguel Castro", especialidad: "Canto", experiencia_anios: 10, contacto: "miguel@mail.com" },
+  { nombre: "Natalia Ruiz", especialidad: "Teoría Musical", experiencia_anios: 6, contacto: "natalia@mail.com" },
+]).insertedIds;
+```
 
 ###### Descripción
 
