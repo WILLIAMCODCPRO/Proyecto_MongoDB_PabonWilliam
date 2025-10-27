@@ -616,85 +616,640 @@ En Instrumentos, el atributo tipo_id hace referencia a la colección Tipos_Instr
 En Inscripciones y Reservas_Instrumentos, cada documento se limita a enlazar entidades por medio de sus identificadores (estudiante_id, curso_id, instrumento_id), sin almacenar información redundante de dichas colecciones.
 
 Gracias a este diseño, los datos se mantienen sin redundancia, sin dependencias transitivas y con una estructura coherente, garantizando la Tercera Forma Normal (3FN) dentro del modelo lógico basado en MongoDB.
+
 ## Construcción del Modelo Físico
 
 El modelo físico es la última fase del proceso de diseño de una base de datos y representa la forma en que la información será almacenada y gestionada de manera concreta dentro de un sistema de administración de bases de datos específico (En este caso MongoDB). A diferencia del modelo conceptual, que trabaja en un nivel abstracto de entidades y relaciones, y del modelo lógico, que organiza los datos en tablas, el modelo físico define cómo se materializan realmente esos datos en el motor elegido.
 
 ### Descripción
 
-Lorem ipsum dolor sit amet, consectetur adipiscing elit. Suspendisse sit
-amet libero ligula. Sed elementum nulla at lorem commodo bibendum.
-Vestibulum id viverra metus, sed feugiat ipsum. Donec lacinia leo vitae
-magna auctor tincidunt. Etiam vitae purus purus. Fusce porttitor et
-justo a sollicitudin. Nullam eu dolor sed diam tempus pulvinar ac
-ultricies nulla. Sed dapibus blandit sapien. Etiam vitae porttitor
-augue. Phasellus pulvinar enim sed leo hendrerit, vel finibus velit
-gravida. Maecenas mollis nec quam vel consequat. Cras quis magna
-scelerisque, convallis leo varius, porttitor nisi.
+El presente script implementa el **modelo físico** de la base de datos **Campus Music**, utilizando el sistema de gestión de bases de datos **MongoDB**.  
+En esta etapa, el diseño lógico previamente definido se materializa mediante la creación de colecciones, validaciones, relaciones y reglas de integridad.
+
+Cada colección es creada utilizando el comando **`db.createCollection()`**, acompañado de un **validador `$jsonSchema`**, el cual define la estructura de los documentos, los tipos de datos permitidos, los campos requeridos y las restricciones específicas de cada entidad.  
+Además, se implementan **índices (`createIndex`)** para garantizar la unicidad de registros clave y optimizar la eficiencia en las consultas.
+
+La base de datos se denomina **`campus_music`**, y centraliza toda la información relacionada con usuarios, profesores, estudiantes, sedes, cursos, instrumentos, reservas, categorías y tipos de instrumento, así como las inscripciones a los cursos.
+
 
 ### Código
 
-\[
 
-{
+use("campus_music");
+//
+// Colección: usuarios
+//
+db.createCollection("usuarios", {
+  validator: {
+    $jsonSchema: {
+      bsonType: "object",
+      required: ["nombre", "correo", "password", "rol"],
+      properties: {
+        _id: { bsonType: "objectId" },
+        nombre: { bsonType: "string", description: "Nombre completo del usuario" },
+        correo: {
+          bsonType: "string",
+          pattern: "^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$",
+          description: "Email válido"
+        },
+        password: { bsonType: "string", description: "Hash de la contraseña" },
+        rol: {
+          enum: ["administrador", "empleado", "estudiante"],
+          description: "Rol del usuario"
+        },
+        sede_id: { bsonType: ["objectId", "null"], description: "FK -> SEDES (solo empleados)" },
+        estudiante_id: { bsonType: ["objectId", "null"], description: "FK -> ESTUDIANTES (solo estudiantes)" },
+        creado_en: { bsonType: "date", description: "Fecha de creación" },
+        activo: { bsonType: "bool", description: "Estado del usuario" }
+      }
+    }
+  },
+  validationLevel: "strict"
+});
 
-\"name_full\": \"Vernon Lucas\",
+// Índices para usuarios
+db.usuarios.createIndex({ correo: 1 }, { unique: true, name: "u_correo" });
+db.usuarios.createIndex({ nombre: 1 }, { name: "i_nombre" });
+db.usuarios.createIndex({ sede_id: 1 }, { name: "i_sede" });
 
-\"description\": \"Soy una buena persona\",
 
-\"avatar\": \"https://randomuser.me/api/portraits/men/1.jpg\",
+//
+// Colección: profesores
+//
+db.createCollection("profesores", {
+  validator: {
+    $jsonSchema: {
+      bsonType: "object",
+      required: ["nombre", "especialidad", "contacto"],
+      properties: {
+        _id: { bsonType: "objectId" },
+        nombre: { bsonType: "string" },
+        especialidad: { bsonType: "string" },
+        experiencia_anios: { bsonType: "int", minimum: 0 },
+        contacto: { bsonType: "string" },
+        documento: { bsonType: ["string", "null"], description: "Opcional: documento de identidad" },
+        activo: { bsonType: "bool" }
+      }
+    }
+  },
+  validationLevel: "strict"
+});
 
-\"id\": \"1\"
+db.profesores.createIndex({ nombre: 1 }, { name: "i_prof_nombre" });
+db.profesores.createIndex({ documento: 1 }, { unique: false, sparse: true, name: "i_prof_documento" });
 
-},
 
-{
+//
+// Colección: estudiantes
+//
+db.createCollection("estudiantes", {
+  validator: {
+    $jsonSchema: {
+      bsonType: "object",
+      required: ["nombre", "documento", "contacto", "nivel_musical"],
+      properties: {
+        _id: { bsonType: "objectId" },
+        nombre: { bsonType: "string" },
+        documento: { bsonType: "string", description: "Documento de identidad" },
+        contacto: { bsonType: "string" },
+        nivel_musical: { enum: ["básico", "intermedio", "avanzado"] },
+        fecha_nacimiento: { bsonType: ["date", "null"] },
+        activo: { bsonType: "bool" }
+      }
+    }
+  },
+  validationLevel: "strict"
+});
 
-\"name_full\": \"Zhadana Bilanyuk\",
+db.estudiantes.createIndex({ documento: 1 }, { unique: true, name: "u_est_documento" });
+db.estudiantes.createIndex({ nombre: 1 }, { name: "i_est_nombre" });
 
-\"description\": \"Soy inteligente\",
 
-\"avatar\": \"https://randomuser.me/api/portraits/women/1.jpg\",
+//
+// Colección: sedes
+//
+db.createCollection("sedes", {
+  validator: {
+    $jsonSchema: {
+      bsonType: "object",
+      required: ["ciudad", "direccion", "capacidad"],
+      properties: {
+        _id: { bsonType: "objectId" },
+        ciudad: { bsonType: "string" },
+        direccion: { bsonType: "string" },
+        capacidad: { bsonType: "int", minimum: 0 },
+        telefono: { bsonType: ["string", "null"] },
+        responsable: { bsonType: ["string", "null"] }
+      }
+    }
+  },
+  validationLevel: "strict"
+});
 
-\"id\": \"2\"
+db.sedes.createIndex({ ciudad: 1, direccion: 1 }, { unique: true, name: "u_sede_ciudad_direccion" });
+db.sedes.createIndex({ ciudad: 1 }, { name: "i_sede_ciudad" });
 
-},
 
-{
+//
+// Colección: cursos
+// (nota: la relación N:M con sedes la representamos con SEDE_CURSO)
+//
+db.createCollection("cursos", {
+  validator: {
+    $jsonSchema: {
+      bsonType: "object",
+      required: ["nombre", "nivel", "duracion_horas"],
+      properties: {
+        _id: { bsonType: "objectId" },
+        nombre: { bsonType: "string" },
+        nivel: { enum: ["básico", "intermedio", "avanzado"] },
+        duracion_horas: { bsonType: "int", minimum: 1 },
+        tipo_instrumento_id: { bsonType: ["objectId", "null"] },
+        profesor_id: { bsonType: ["objectId", "null"] },
+        descripcion: { bsonType: ["string", "null"] }
+      }
+    }
+  },
+  validationLevel: "strict"
+});
 
-\"name_full\": \"Julia MartÃ­nez\",
+db.cursos.createIndex({ nombre: 1, nivel: 1 }, { name: "i_curso_nombre_nivel" });
+db.cursos.createIndex({ profesor_id: 1 }, { name: "i_curso_profesor" });
 
-\"description\": \"Amante de los animales\",
 
-\"avatar\": \"https://randomuser.me/api/portraits/women/2.jpg\",
+//
+// Colección: SEDE_CURSO (entidad intermedia para modelar N:M entre sedes y cursos)
+//
+db.createCollection("sede_curso", {
+  validator: {
+    $jsonSchema: {
+      bsonType: "object",
+      required: ["sede_id", "curso_id", "horario", "costo", "cupos_totales", "cupos_disponibles"],
+      properties: {
+        _id: { bsonType: "objectId" },
+        sede_id: { bsonType: "objectId", description: "FK -> SEDES._id" },
+        curso_id: { bsonType: "objectId", description: "FK -> CURSOS._id" },
+        horario: { bsonType: "string", description: "Horario (texto) o referencia a horario estándar" },
+        costo: { bsonType: "double", minimum: 0 },
+        cupos_totales: { bsonType: "int", minimum: 0 },
+        cupos_disponibles: { bsonType: "int", minimum: 0 },
+        activo: { bsonType: "bool" }
+      }
+    }
+  },
+  validationLevel: "strict"
+});
 
-\"id\": \"3\"
+// Índice compuesto para evitar duplicados sede+curso
+db.sede_curso.createIndex({ sede_id: 1, curso_id: 1 }, { unique: true, name: "u_sede_curso" });
+db.sede_curso.createIndex({ curso_id: 1 }, { name: "i_sedecurso_curso" });
+db.sede_curso.createIndex({ sede_id: 1 }, { name: "i_sedecurso_sede" });
 
-},
 
-{
+//
+// Colección: inscripciones
+//
+db.createCollection("inscripciones", {
+  validator: {
+    $jsonSchema: {
+      bsonType: "object",
+      required: ["estudiante_id", "sede_curso_id", "fecha_inscripcion", "costo"],
+      properties: {
+        _id: { bsonType: "objectId" },
+        estudiante_id: { bsonType: "objectId", description: "FK -> ESTUDIANTES._id" },
+        sede_curso_id: { bsonType: "objectId", description: "FK -> SEDE_CURSO._id" },
+        fecha_inscripcion: { bsonType: "date" },
+        costo: { bsonType: "double", minimum: 0 },
+        forma_pago: { bsonType: ["string", "null"] },
+        estado: { enum: ["activa", "anulada", "finalizada"], description: "Estado de la inscripción" }
+      }
+    }
+  },
+  validationLevel: "strict"
+});
 
-\"name_full\": \"Carlos MÃ©ndez\",
+// Índices importantes en inscripciones
+db.inscripciones.createIndex({ estudiante_id: 1 }, { name: "i_insc_estudiante" });
+db.inscripciones.createIndex({ sede_curso_id: 1 }, { name: "i_insc_sedecurso" });
+// Evitar doble inscripción del mismo estudiante en el mismo SEDE_CURSO
+db.inscripciones.createIndex({ estudiante_id: 1, sede_curso_id: 1 }, { unique: true, name: "u_insc_est_sedecurso" });
+db.inscripciones.createIndex({ fecha_inscripcion: -1 }, { name: "i_insc_fecha" });
 
-\"description\": \"Aficionado al deporte\",
 
-\"avatar\": \"https://randomuser.me/api/portraits/men/2.jpg\",
+//
+// Colección: instrumentos
+//
+db.createCollection("instrumentos", {
+  validator: {
+    $jsonSchema: {
+      bsonType: "object",
+      required: ["codigo_unico", "marca", "modelo", "estado", "sede_id", "tipo_id"],
+      properties: {
+        _id: { bsonType: "objectId" },
+        codigo_unico: { bsonType: "string", description: "Código único del instrumento" },
+        marca: { bsonType: "string" },
+        modelo: { bsonType: "string" },
+        estado: { enum: ["disponible", "reservado", "en mantenimiento"] },
+        sede_id: { bsonType: "objectId", description: "FK -> SEDES._id" },
+        tipo_id: { bsonType: "objectId", description: "FK -> TIPOS_INSTRUMENTO._id (opcional si modelas tipos)" },
+        ubicacion: { bsonType: ["string", "null"] },
+        fecha_ingreso: { bsonType: ["date", "null"] }
+      }
+    }
+  },
+  validationLevel: "strict"
+});
 
-\"id\": \"4\"
+db.instrumentos.createIndex({ codigo_unico: 1 }, { unique: true, name: "u_instr_codigo" });
+db.instrumentos.createIndex({ sede_id: 1 }, { name: "i_instr_sede" });
+db.instrumentos.createIndex({ estado: 1 }, { name: "i_instr_estado" });
 
-}
+
+//
+// Colección: reservas_instrumentos
+//
+db.createCollection("reservas_instrumentos", {
+  validator: {
+    $jsonSchema: {
+      bsonType: "object",
+      required: ["instrumento_id", "estudiante_id", "fecha_reserva"],
+      properties: {
+        _id: { bsonType: "objectId" },
+        instrumento_id: { bsonType: "objectId", description: "FK -> INSTRUMENTOS._id" },
+        estudiante_id: { bsonType: "objectId", description: "FK -> ESTUDIANTES._id" },
+        fecha_reserva: { bsonType: "date" },
+        fecha_devolucion: { bsonType: ["date", "null"] },
+        observaciones: { bsonType: ["string", "null"] },
+        estado: { enum: ["activa", "finalizada", "cancelada"], description: "Estado de la reserva" }
+      }
+    }
+  },
+  validationLevel: "strict"
+});
+
+// Índices en reservas
+db.reservas_instrumentos.createIndex({ instrumento_id: 1 }, { name: "i_res_instr" });
+db.reservas_instrumentos.createIndex({ estudiante_id: 1 }, { name: "i_res_est" });
+db.reservas_instrumentos.createIndex({ fecha_reserva: -1 }, { name: "i_res_fecha" });
+
+//categorias_instrumento
+db.createCollection("categorias_instrumento", {
+  validator: {
+    $jsonSchema: {
+      bsonType: "object",
+      required: ["nombre"],
+      properties: {
+        _id: { bsonType: "objectId" },
+        nombre: { bsonType: "string" },
+        descripcion: { bsonType: ["string", "null"] }
+      }
+    }
+  }
+});
+db.categorias_instrumento.createIndex({ nombre: 1 }, { unique: true, name: "u_cat_nombre" });
+
+//tipos_instrumento
+db.createCollection("tipos_instrumento", {
+  validator: {
+    $jsonSchema: {
+      bsonType: "object",
+      required: ["nombre_tipo", "categoria_id"],
+      properties: {
+        _id: { bsonType: "objectId" },
+        nombre_tipo: { bsonType: "string" },
+        descripcion: { bsonType: ["string", "null"] },
+        categoria_id: { bsonType: "objectId", description: "FK -> CATEGORIAS_INSTRUMENTO._id" }
+      }
+    }
+  }
+});
+db.tipos_instrumento.createIndex({ nombre_tipo: 1, categoria_id: 1 }, { unique: true, name: "u_tipo_categoria" });
+
 
 ### Descripción Técnica
 
-Lorem ipsum dolor sit amet, consectetur adipiscing elit. Suspendisse sit
-amet libero ligula. Sed elementum nulla at lorem commodo bibendum.
-Vestibulum id viverra metus, sed feugiat ipsum. Donec lacinia leo vitae
-magna auctor tincidunt. Etiam vitae purus purus. Fusce porttitor et
-justo a sollicitudin. Nullam eu dolor sed diam tempus pulvinar ac
-ultricies nulla. Sed dapibus blandit sapien. Etiam vitae porttitor
-augue. Phasellus pulvinar enim sed leo hendrerit, vel finibus velit
-gravida. Maecenas mollis nec quam vel consequat. Cras quis magna
-scelerisque, convallis leo varius, porttitor nisi.
+El código se estructura en bloques organizados por colección, y cada uno cumple funciones específicas dentro del sistema.  
+A continuación, se describen sus principales características y propósitos:
+
+## Modelo Físico - Campus Music (MongoDB)
+
+---
+
+### Colección: USUARIOS
+
+#### Descripción General
+Crea la colección **`usuarios`**, que almacena los datos de todas las personas con acceso al sistema, incluyendo **administradores**, **empleados** y **estudiantes**.  
+Centraliza la gestión de credenciales, roles y relaciones con otras entidades.
+
+#### Descripción Técnica
+- **Base de datos:** `campus_music`  
+- **Colección:** `usuarios`  
+- **Tipo de documento:** `object`
+
+**Campos y restricciones:**
+- **_id:** `objectId`. Identificador único del usuario.  
+- **nombre:** `string`. Nombre completo del usuario.  
+- **correo:** `string`. Validado mediante expresión regular para formato de correo electrónico.  
+- **password:** `string`. Hash o contraseña con longitud mínima de 6 caracteres.  
+- **rol:** `enum`. Valores permitidos: `administrador`, `empleado`, `estudiante`.  
+- **sede_id:** `objectId | null`. Referencia a **SEDES** (solo empleados).  
+- **estudiante_id:** `objectId | null`. Referencia a **ESTUDIANTES** (solo estudiantes).  
+- **creado_en:** `date`. Fecha de creación del usuario.  
+- **activo:** `bool`. Indica si el usuario está activo en el sistema.  
+
+**Índices:**
+- `correo` → Único.  
+- `nombre`, `sede_id` → Búsqueda rápida.
+
+#### Propósito
+- Gestionar roles, accesos y vínculos con estudiantes o sedes.  
+- Validar formato y unicidad de correos electrónicos.  
+- Asegurar integridad en los registros de usuarios.
+
+---
+
+### Colección: PROFESORES
+
+#### Descripción General
+Registra la información del personal docente que imparte cursos dentro de la institución.
+
+#### Descripción Técnica
+- **Colección:** `profesores`  
+- **Tipo de documento:** `object`
+
+**Campos y restricciones:**
+- **_id:** `objectId`. Identificador único del profesor.  
+- **nombre:** `string`. Nombre completo del profesor.  
+- **especialidad:** `string`. Área o instrumento de especialización.  
+- **experiencia_anios:** `int`. Años de experiencia profesional (≥ 0).  
+- **contacto:** `string`. Medio de contacto (teléfono o correo).  
+- **documento:** `string | null`. Documento de identidad (opcional).  
+- **activo:** `bool`. Estado del profesor.  
+
+**Índices:**
+- `nombre` → Búsqueda rápida.  
+- `documento` → Permite búsqueda por documento (no único).
+
+#### Propósito
+- Mantener la información profesional y de contacto del personal docente.  
+- Facilitar la asignación de profesores a cursos.  
+- Garantizar consistencia mediante validaciones y tipos definidos.
+
+---
+
+### Colección: ESTUDIANTES
+
+#### Descripción General
+Contiene los datos personales y académicos de los estudiantes registrados en Campus Music.
+
+#### Descripción Técnica
+- **Colección:** `estudiantes`  
+- **Tipo de documento:** `object`
+
+**Campos y restricciones:**
+- **_id:** `objectId`. Identificador único del estudiante.  
+- **nombre:** `string`. Nombre completo del estudiante.  
+- **documento:** `string`. Documento de identidad.  
+- **contacto:** `string`. Información de contacto.  
+- **nivel_musical:** `enum`. Valores: `básico`, `intermedio`, `avanzado`.  
+- **fecha_nacimiento:** `date | null`. Fecha de nacimiento (opcional).  
+- **activo:** `bool`. Estado del estudiante.  
+
+**Índices:**
+- `documento` → Único.  
+- `nombre` → Búsqueda rápida.  
+
+#### Propósito
+- Registrar la información académica y personal de los estudiantes.  
+- Evitar duplicados mediante índice único en documento.  
+- Mantener control del estado de los alumnos activos.
+
+---
+
+### Colección: SEDES
+
+#### Descripción General
+Representa las diferentes sedes donde la institución ofrece sus servicios y cursos.
+
+#### Descripción Técnica
+- **Colección:** `sedes`  
+- **Tipo de documento:** `object`
+
+**Campos y restricciones:**
+- **_id:** `objectId`. Identificador único de la sede.  
+- **ciudad:** `string`. Ciudad donde se ubica la sede.  
+- **direccion:** `string`. Dirección exacta.  
+- **capacidad:** `int`. Capacidad máxima de estudiantes o instrumentos (≥ 0).  
+- **telefono:** `string | null`. Teléfono de contacto (opcional).  
+- **responsable:** `string | null`. Persona encargada de la sede.  
+
+**Índices:**
+- `(ciudad, direccion)` → Único.  
+- `ciudad` → Búsqueda rápida.  
+
+#### Propósito
+- Gestionar las sedes físicas de la institución.  
+- Evitar duplicación de sedes por ciudad y dirección.  
+- Relacionarse con cursos, usuarios e instrumentos.
+
+---
+
+### Colección: CURSOS
+
+#### Descripción General
+Define los programas académicos y clases musicales ofrecidos.
+
+#### Descripción Técnica
+- **Colección:** `cursos`  
+- **Tipo de documento:** `object`
+
+**Campos y restricciones:**
+- **_id:** `objectId`. Identificador único del curso.  
+- **nombre:** `string`. Nombre del curso.  
+- **nivel:** `enum`. Nivel de enseñanza (`básico`, `intermedio`, `avanzado`).  
+- **duracion_horas:** `int`. Total de horas (≥ 1).  
+- **tipo_instrumento_id:** `objectId | null`. Relación con **TIPOS_INSTRUMENTO**.  
+- **profesor_id:** `objectId | null`. Relación con **PROFESORES**.  
+- **descripcion:** `string | null`. Descripción opcional.  
+
+**Índices:**
+- `(nombre, nivel)` → Búsqueda combinada.  
+- `profesor_id` → Filtrado rápido por docente.  
+
+#### Propósito
+- Gestionar los cursos ofrecidos por la institución.  
+- Permitir la asociación con profesores y tipos de instrumentos.  
+- Facilitar búsquedas por nombre o nivel académico.
+
+---
+
+### Colección: SEDE_CURSO
+
+#### Descripción General
+Entidad intermedia que modela la relación **N:M entre sedes y cursos**.  
+Permite ofrecer un mismo curso en diferentes sedes con horarios y costos distintos.
+
+#### Descripción Técnica
+- **Colección:** `sede_curso`  
+- **Tipo de documento:** `object`
+
+**Campos y restricciones:**
+- **_id:** `objectId`. Identificador único.  
+- **sede_id:** `objectId`. Referencia a **SEDES**.  
+- **curso_id:** `objectId`. Referencia a **CURSOS**.  
+- **horario:** `string`. Horario de dictado.  
+- **costo:** `double`. Valor económico (≥ 0).  
+- **cupos_totales:** `int`. Cupos máximos (≥ 0).  
+- **cupos_disponibles:** `int`. Cupos restantes (≥ 0).  
+- **activo:** `bool`. Estado del curso en la sede.  
+
+**Índices:**
+- `(sede_id, curso_id)` → Único.  
+- `curso_id`, `sede_id` → Búsquedas y relaciones rápidas.  
+
+#### Propósito
+- Controlar la disponibilidad y costos de cursos por sede.  
+- Evitar duplicación de combinaciones sede–curso.  
+- Facilitar gestión de cupos en tiempo real.
+
+---
+
+### Colección: INSCRIPCIONES
+
+#### Descripción General
+Administra las matrículas de los estudiantes a los cursos ofertados.
+
+#### Descripción Técnica
+- **Colección:** `inscripciones`  
+- **Tipo de documento:** `object`
+
+**Campos y restricciones:**
+- **_id:** `objectId`. Identificador único.  
+- **estudiante_id:** `objectId`. Referencia a **ESTUDIANTES**.  
+- **sede_curso_id:** `objectId`. Referencia a **SEDE_CURSO**.  
+- **fecha_inscripcion:** `date`. Fecha de matrícula.  
+- **costo:** `double`. Valor pagado (≥ 0).  
+- **forma_pago:** `string | null`. Método de pago.  
+- **estado:** `enum`. Valores: `activa`, `anulada`, `finalizada`.  
+
+**Índices:**
+- `(estudiante_id, sede_curso_id)` → Único.  
+- `fecha_inscripcion` → Orden cronológico.  
+
+#### Propósito
+- Registrar las inscripciones de los estudiantes.  
+- Controlar duplicados mediante índice compuesto.  
+- Mantener trazabilidad de pagos y estados.
+
+---
+
+### Colección: INSTRUMENTOS
+
+#### Descripción General
+Contiene los instrumentos musicales administrados por la institución.
+
+#### Descripción Técnica
+- **Colección:** `instrumentos`  
+- **Tipo de documento:** `object`
+
+**Campos y restricciones:**
+- **_id:** `objectId`. Identificador único.  
+- **codigo_unico:** `string`. Código interno o serial del instrumento.  
+- **marca:** `string`. Marca del instrumento.  
+- **modelo:** `string`. Modelo o referencia.  
+- **estado:** `enum`. Valores: `disponible`, `reservado`, `en mantenimiento`.  
+- **sede_id:** `objectId`. Relación con **SEDES**.  
+- **tipo_id:** `objectId`. Relación con **TIPOS_INSTRUMENTO**.  
+- **ubicacion:** `string | null`. Lugar exacto dentro de la sede.  
+- **fecha_ingreso:** `date | null`. Fecha de incorporación.  
+
+**Índices:**
+- `codigo_unico` → Único.  
+- `sede_id`, `estado` → Filtrado rápido.  
+
+#### Propósito
+- Controlar el inventario de instrumentos.  
+- Asociar cada instrumento a una sede y tipo.  
+- Mantener trazabilidad de estado y disponibilidad.
+
+---
+
+### Colección: RESERVAS_INSTRUMENTOS
+
+#### Descripción General
+Gestiona las reservas y préstamos de instrumentos a estudiantes.
+
+#### Descripción Técnica
+- **Colección:** `reservas_instrumentos`  
+- **Tipo de documento:** `object`
+
+**Campos y restricciones:**
+- **_id:** `objectId`. Identificador único.  
+- **instrumento_id:** `objectId`. Referencia a **INSTRUMENTOS**.  
+- **estudiante_id:** `objectId`. Referencia a **ESTUDIANTES**.  
+- **fecha_reserva:** `date`. Fecha de inicio de la reserva.  
+- **fecha_devolucion:** `date | null`. Fecha de retorno.  
+- **observaciones:** `string | null`. Comentarios adicionales.  
+- **estado:** `enum`. Valores: `activa`, `finalizada`, `cancelada`.  
+
+**Índices:**
+- `instrumento_id`, `estudiante_id`, `fecha_reserva` → Optimización de consultas.  
+
+#### Propósito
+- Controlar las reservas de instrumentos.  
+- Evitar conflictos de uso simultáneo.  
+- Registrar estado y observaciones de cada préstamo.
+
+---
+
+### Colección: CATEGORIAS_INSTRUMENTO
+
+#### Descripción General
+Define las categorías generales para clasificar los instrumentos musicales.
+
+#### Descripción Técnica
+- **Colección:** `categorias_instrumento`  
+- **Tipo de documento:** `object`
+
+**Campos y restricciones:**
+- **_id:** `objectId`. Identificador único.  
+- **nombre:** `string`. Nombre de la categoría.  
+- **descripcion:** `string | null`. Descripción opcional.  
+
+**Índice:**
+- `nombre` → Único.  
+
+#### Propósito
+- Clasificar los instrumentos en categorías (cuerda, viento, percusión, teclado).  
+- Evitar duplicación de nombres de categoría.  
+- Mantener jerarquía en la estructura de instrumentos.
+
+---
+
+### Colección: TIPOS_INSTRUMENTO
+
+#### Descripción General
+Especifica los tipos de instrumentos asociados a una categoría.
+
+#### Descripción Técnica
+- **Colección:** `tipos_instrumento`  
+- **Tipo de documento:** `object`
+
+**Campos y restricciones:**
+- **_id:** `objectId`. Identificador único.  
+- **nombre_tipo:** `string`. Nombre del tipo de instrumento.  
+- **descripcion:** `string | null`. Descripción adicional.  
+- **categoria_id:** `objectId`. Referencia a **CATEGORIAS_INSTRUMENTO**.  
+
+**Índice:**
+- `(nombre_tipo, categoria_id)` → Único.  
+
+#### Propósito
+- Asociar los tipos de instrumentos a su categoría.  
+- Evitar duplicación de combinaciones tipo–categoría.  
+- Facilitar la relación entre cursos, instrumentos y categorías.
+
+
 
 
 ### Inserción de Datos
