@@ -602,6 +602,28 @@ const categorias = db.categorias_instrumento.insertMany([
   { nombre: "Voz" },
 ]).insertedIds;
 ```
+### Inserción de Datos en tipos_instrumento
+
+El siguiente fragmento de código inserta varios registros en la colección tipos_instrumento de la base de datos Campus Music.
+Cada documento representa un tipo específico de instrumento, incluyendo su nombre, una breve descripción, y la categoría a la que pertenece mediante el campo categoria_id que referencia a categorias_instrumento.
+
+Para realizar la inserción se utiliza el método insertMany(), que permite agregar varios documentos al mismo tiempo.
+El resultado se guarda en la constante tipos, la cual contiene los identificadores generados automáticamente (insertedIds) de cada tipo de instrumento.
+
+De esta forma, se establece una relación directa entre los tipos de instrumentos y sus respectivas categorías, permitiendo organizar y clasificar los instrumentos dentro de la base de datos de manera mas efisiente.
+
+```js
+// ====================== TIPOS DE INSTRUMENTOS ======================
+const tipos = db.tipos_instrumento.insertMany([
+  { nombre_tipo: "Guitarra", descripcion: "Instrumento de cuerdas", categoria_id: categorias[0] },
+  { nombre_tipo: "Violín", descripcion: "Instrumento de cuerdas frotadas", categoria_id: categorias[0] },
+  { nombre_tipo: "Piano", descripcion: "Instrumento de teclado", categoria_id: categorias[1] },
+  { nombre_tipo: "Flauta", descripcion: "Instrumento de viento", categoria_id: categorias[2] },
+  { nombre_tipo: "Batería", descripcion: "Instrumento de percusión", categoria_id: categorias[3] },
+  { nombre_tipo: "Canto", descripcion: "Uso de la voz como instrumento", categoria_id: categorias[4] },
+]).insertedIds;
+```
+
 
 ###### Descripción
 
