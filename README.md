@@ -566,7 +566,42 @@ scelerisque, convallis leo varius, porttitor nisi.
 
 A continuación, se presentan los datos de prueba que insertamos  en la base de datos, los cuales se utilizaron para verificar el correcto funcionamiento de las colecciones.
 
+### Inserción de Datos en sedes
 
+El siguiente fragmento de código inserta varios registros en la colección sedes de la base de datos Campus Music.
+Cada registro representa una sede e incluye la ciudad, la dirección y la capacidad (número máximo de estudiantes que puede tener).
+
+Para realizar la inserción se utiliza el método insertMany(), que permite agregar varios documentos al mismo tiempo.
+El resultado se guarda en la constante sedes, la cual almacena los identificadores generados automáticamente (insertedIds) para cada sede registrada.
+Estos identificadores se usaran más adelante para relacionar la información con otras colecciones.
+
+```js
+// ====================== SEDES ======================
+const sedes = db.sedes.insertMany([
+  { ciudad: "Bogotá", direccion: "Cra 10 #20-30", capacidad: 120 },
+  { ciudad: "Medellín", direccion: "Cll 50 #40-60", capacidad: 90 },
+  { ciudad: "Cali", direccion: "Av. Roosevelt #35-25", capacidad: 100 },
+]).insertedIds;
+```
+### Inserción de Datos en Categorias
+
+El siguiente fragmento de código inserta varios registros en la colección categorias_instrumento de la base de datos Campus Music.
+Cada documento representa una categoría musical, que permite clasificar los instrumentos según su tipo: cuerdas, teclado, viento, percusión y voz.
+
+Para realizar esta operación se utiliza el método insertMany(), el cual permite agregar varios documentos al mismo tiempo.
+El resultado se almacena en la constante categorias, que contiene los identificadores generados automáticamente (insertedIds) de cada categoría creada.
+Estos identificadores se utilizaran más adelante para relacionar los instrumentos con su categoría correspondiente.
+
+```js
+// ====================== CATEGORÍAS DE INSTRUMENTOS ======================
+const categorias = db.categorias_instrumento.insertMany([
+  { nombre: "Cuerdas" },
+  { nombre: "Teclado" },
+  { nombre: "Viento" },
+  { nombre: "Percusión" },
+  { nombre: "Voz" },
+]).insertedIds;
+```
 
 ###### Descripción
 
