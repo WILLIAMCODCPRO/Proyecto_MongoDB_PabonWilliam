@@ -734,6 +734,85 @@ const instrumentos = db.instrumentos.insertMany([
   { codigo_unico: "I020", marca: "Cordoba", modelo: "C5", estado: "disponible", sede_id: sedes[0], tipo_id: tipos[0] },
 ]).insertedIds;
 ```
+### Inserción de Datos en cursos
+
+En este bloque se realiza la inserción de los diferentes cursos musicales ofrecidos por Campus Music en sus sedes de Bogotá, Medellín y Cali.
+Cada documento dentro de la colección cursos representa una clase o programa musical con información clave como su nombre, nivel, duración en horas, cantidad de cupos disponibles, horario, costo, y las referencias a la sede, profesor y tipo de instrumento asociados.
+
+Para registrar estos datos, se utiliza el método insertMany(), que permite agregar varios cursos al mismo tiempo, optimizando el proceso de insersiones.
+Los campos sede_id, profesor_id y tipo_instrumento_id establecen relaciones directas con las colecciones sedes, profesores y tipos_instrumento, garantizando la integridad referencial entre las diferentes colleciones.
+
+La información registrada en esta colección permite a la academia organizar su oferta académica, controlar cupos disponibles, y mantener una relación clara entre los cursos, los profesores que los dictan y los instrumentos utilizados.
+El resultado de esta operación se almacena en la constante cursos, que contiene los identificadores únicos (insertedIds) generados para cada curso.
+
+```js
+// ====================== CURSOS ======================
+const cursos = db.cursos.insertMany([
+  // Bogotá
+  { nombre: "Piano Básico", nivel: "básico", duracion_horas: 30, cupos: 10, horario: "Lunes y Miércoles 8-10am", costo: 400000, sede_id: sedes[0], profesor_id: profesores[1], tipo_instrumento_id: tipos[2] },
+  { nombre: "Guitarra Intermedia", nivel: "intermedio", duracion_horas: 40, cupos: 12, horario: "Martes y Jueves 2-4pm", costo: 350000, sede_id: sedes[0], profesor_id: profesores[0], tipo_instrumento_id: tipos[0] },
+  { nombre: "Violín Avanzado", nivel: "avanzado", duracion_horas: 50, cupos: 8, horario: "Viernes 8-12am", costo: 500000, sede_id: sedes[0], profesor_id: profesores[2], tipo_instrumento_id: tipos[1] },
+  { nombre: "Teoría Musical", nivel: "básico", duracion_horas: 25, cupos: 15, horario: "Sábado 9-11am", costo: 200000, sede_id: sedes[0], profesor_id: profesores[9], tipo_instrumento_id: tipos[2] },
+  { nombre: "Canto", nivel: "intermedio", duracion_horas: 35, cupos: 10, horario: "Miércoles y Viernes 3-5pm", costo: 300000, sede_id: sedes[0], profesor_id: profesores[3], tipo_instrumento_id: tipos[5] },
+
+  // Medellín
+  { nombre: "Piano Básico", nivel: "básico", duracion_horas: 30, cupos: 10, horario: "Lunes y Miércoles 8-10am", costo: 400000, sede_id: sedes[1], profesor_id: profesores[1], tipo_instrumento_id: tipos[2] },
+  { nombre: "Guitarra Intermedia", nivel: "intermedio", duracion_horas: 40, cupos: 12, horario: "Martes y Jueves 2-4pm", costo: 350000, sede_id: sedes[1], profesor_id: profesores[0], tipo_instrumento_id: tipos[0] },
+  { nombre: "Violín Avanzado", nivel: "avanzado", duracion_horas: 50, cupos: 8, horario: "Viernes 8-12am", costo: 500000, sede_id: sedes[1], profesor_id: profesores[2], tipo_instrumento_id: tipos[1] },
+  { nombre: "Teoría Musical", nivel: "básico", duracion_horas: 25, cupos: 15, horario: "Sábado 9-11am", costo: 200000, sede_id: sedes[1], profesor_id: profesores[9], tipo_instrumento_id: tipos[2] },
+  { nombre: "Canto", nivel: "intermedio", duracion_horas: 35, cupos: 10, horario: "Miércoles y Viernes 3-5pm", costo: 300000, sede_id: sedes[1], profesor_id: profesores[3], tipo_instrumento_id: tipos[5] },
+
+  // Cali
+  { nombre: "Piano Básico", nivel: "básico", duracion_horas: 30, cupos: 10, horario: "Lunes y Miércoles 8-10am", costo: 400000, sede_id: sedes[2], profesor_id: profesores[1], tipo_instrumento_id: tipos[2] },
+  { nombre: "Guitarra Intermedia", nivel: "intermedio", duracion_horas: 40, cupos: 12, horario: "Martes y Jueves 2-4pm", costo: 350000, sede_id: sedes[2], profesor_id: profesores[0], tipo_instrumento_id: tipos[0] },
+  { nombre: "Violín Avanzado", nivel: "avanzado", duracion_horas: 50, cupos: 8, horario: "Viernes 8-12am", costo: 500000, sede_id: sedes[2], profesor_id: profesores[2], tipo_instrumento_id: tipos[1] },
+  { nombre: "Teoría Musical", nivel: "básico", duracion_horas: 25, cupos: 15, horario: "Sábado 9-11am", costo: 200000, sede_id: sedes[2], profesor_id: profesores[9], tipo_instrumento_id: tipos[2] },
+  { nombre: "Canto", nivel: "intermedio", duracion_horas: 35, cupos: 10, horario: "Miércoles y Viernes 3-5pm", costo: 300000, sede_id: sedes[2], profesor_id: profesores[3], tipo_instrumento_id: tipos[5] },
+]).insertedIds;
+```
+### Inserción de Datos en inscripciones
+
+En esta sección se realiza la inserción de los registros de inscripciones en la colección inscripciones.
+Cada documento representa el proceso mediante el cual un estudiante se matricula en un curso específico, asociando la información del profesor, la sede donde se dicta el curso, la fecha de inscripción y el costo correspondiente.
+
+Para registrar estos datos se utiliza el método insertMany(), que permite insertar múltiples inscripciones de manera simultánea, agilizando el proceso de insertar.
+Cada campo cumple una función específica:
+
+**estudiante_id** conecta la inscripción con el estudiante que realiza el registro.
+
+**curso_id** identifica el curso al que se inscribe.
+
+**sede_id** indica la sede donde se llevará a cabo el curso.
+
+**profesor_id** referencia al docente responsable del curso.
+
+**fecha_inscripcion** guarda la fecha exacta en que el estudiante realizó la inscripción.
+
+**costo* almacena el valor pagado por el curso.
+
+Gracias a esta estructura, la colección inscripciones permite  mantener un control organizado de los estudiantes matriculados, sus cursos asignados, y la información administrativa relacionada con cada proceso de inscripción.
+Estos datos podrian servir como base  validar cupos disponibles y gestionar la relación entre cursos, profesores y alumnos.
+
+```js
+// ====================== INSCRIPCIONES ======================
+db.inscripciones.insertMany([
+  { estudiante_id: estudiantes[0], curso_id: cursos[0], sede_id: sedes[0], profesor_id: profesores[1], fecha_inscripcion: new Date("2025-01-05"), costo: 400000 },
+  { estudiante_id: estudiantes[1], curso_id: cursos[1], sede_id: sedes[0], profesor_id: profesores[0], fecha_inscripcion: new Date("2025-01-06"), costo: 350000 },
+  { estudiante_id: estudiantes[2], curso_id: cursos[2], sede_id: sedes[0], profesor_id: profesores[2], fecha_inscripcion: new Date("2025-01-07"), costo: 500000 },
+  { estudiante_id: estudiantes[3], curso_id: cursos[3], sede_id: sedes[0], profesor_id: profesores[9], fecha_inscripcion: new Date("2025-01-08"), costo: 200000 },
+  { estudiante_id: estudiantes[4], curso_id: cursos[4], sede_id: sedes[0], profesor_id: profesores[3], fecha_inscripcion: new Date("2025-01-09"), costo: 300000 },
+  { estudiante_id: estudiantes[5], curso_id: cursos[5], sede_id: sedes[1], profesor_id: profesores[1], fecha_inscripcion: new Date("2025-01-10"), costo: 400000 },
+  { estudiante_id: estudiantes[6], curso_id: cursos[6], sede_id: sedes[1], profesor_id: profesores[0], fecha_inscripcion: new Date("2025-01-11"), costo: 350000 },
+  { estudiante_id: estudiantes[7], curso_id: cursos[7], sede_id: sedes[1], profesor_id: profesores[2], fecha_inscripcion: new Date("2025-01-12"), costo: 500000 },
+  { estudiante_id: estudiantes[8], curso_id: cursos[8], sede_id: sedes[1], profesor_id: profesores[9], fecha_inscripcion: new Date("2025-01-13"), costo: 200000 },
+  { estudiante_id: estudiantes[9], curso_id: cursos[9], sede_id: sedes[1], profesor_id: profesores[3], fecha_inscripcion: new Date("2025-01-14"), costo: 300000 },
+  { estudiante_id: estudiantes[10], curso_id: cursos[10], sede_id: sedes[2], profesor_id: profesores[1], fecha_inscripcion: new Date("2025-01-15"), costo: 400000 },
+  { estudiante_id: estudiantes[11], curso_id: cursos[11], sede_id: sedes[2], profesor_id: profesores[0], fecha_inscripcion: new Date("2025-01-16"), costo: 350000 },
+  { estudiante_id: estudiantes[12], curso_id: cursos[12], sede_id: sedes[2], profesor_id: profesores[2], fecha_inscripcion: new Date("2025-01-16"), costo: 350000 },
+  { estudiante_id: estudiantes[13], curso_id: cursos[13], sede_id: sedes[2], profesor_id: profesores[9], fecha_inscripcion: new Date("2025-01-18"), costo: 200000 },
+  { estudiante_id: estudiantes[14], curso_id: cursos[14], sede_id: sedes[2], profesor_id: profesores[3], fecha_inscripcion: new Date("2025-01-19"), costo: 300000 },
+]);
+```
 
 ###### Descripción
 
