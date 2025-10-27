@@ -562,17 +562,11 @@ gravida. Maecenas mollis nec quam vel consequat. Cras quis magna
 scelerisque, convallis leo varius, porttitor nisi.
 
 
-##### Inserción de Datos
+### Inserción de Datos
 
-Lorem ipsum dolor sit amet, consectetur adipiscing elit. Suspendisse sit
-amet libero ligula. Sed elementum nulla at lorem commodo bibendum.
-Vestibulum id viverra metus, sed feugiat ipsum. Donec lacinia leo vitae
-magna auctor tincidunt. Etiam vitae purus purus. Fusce porttitor et
-justo a sollicitudin. Nullam eu dolor sed diam tempus pulvinar ac
-ultricies nulla. Sed dapibus blandit sapien. Etiam vitae porttitor
-augue. Phasellus pulvinar enim sed leo hendrerit, vel finibus velit
-gravida. Maecenas mollis nec quam vel consequat. Cras quis magna
-scelerisque, convallis leo varius, porttitor nisi.
+A continuación, se presentan los datos de prueba que insertamos  en la base de datos, los cuales se utilizaron para verificar el correcto funcionamiento de las colecciones.
+
+
 
 ###### Descripción
 
