@@ -171,85 +171,109 @@ El **modelo conceptual** del sistema de gestión musical representa de forma abs
 
 En este modelo se identifican las **entidades principales**, sus **atributos más relevantes** y las **relaciones** que definen la interacción entre ellas, sirviendo como base para el diseño lógico posterior.  
 
----
-
-### ESTUDIANTE  
-Representa a los alumnos registrados en la escuela de música.  
-Incluye atributos como:  
-- **idEstudiante:** Identificador único del estudiante.  
-- **nombreEstudiante:** Nombre completo.  
-- **documento:** Número de identificación personal.  
-- **nivelMusical:** Nivel de formación musical (básico, intermedio, avanzado).  
-
-Los estudiantes pueden **matricularse** en uno o varios cursos y también **rentar** instrumentos musicales.  
 
 ---
 
-### CURSO  
-Define los programas académicos ofrecidos por la institución.  
-Atributos principales:  
-- **idCurso:** Identificador único del curso.  
-- **nivel:** Nivel de enseñanza (básico, intermedio, avanzado).  
-- **duración:** Tiempo total del curso.  
-- cupos: Número de estudiantes permitidos.  
-- **costo:** Valor del curso.  
-- **horario:** Días y horas de dictado.  
-
-Cada curso está **dictado** por uno o varios profesores, **tiene** lugar en una sede específica y puede estar **asociado** a un tipo de instrumento
-
----
-
-### PROFESOR  
-Representa al personal docente encargado de dictar los cursos.  
+### PROFESORES  
 Atributos:  
-- **idProfesor:** Identificador único del profesor.  
-- **nombreProfesor:** Nombre completo.  
-- **especialidad:** Instrumento o área en la que se especializa.  
-- **experiencia:** Años de experiencia profesional.  
-- **cursosAsignados:** Cursos a su cargo.  
-
-Se relaciona con los cursos mediante la relación **Dictar (N:M)**.  
+- **_id:** Identificador único del profesor (PK).  
+- **nombre:** Nombre del profesor.  
+- **especialidad:** Área o instrumento de especialización.  
+- **experiencia_anios:** Años de experiencia profesional.  
+- **contacto:** Medio de contacto del profesor.  
 
 ---
 
-### SEDE  
-Describe los espacios físicos donde se imparten los cursos y se almacenan los instrumentos.  
+### TIPOS_INSTRUMENTO  
 Atributos:  
-- **idSede:** Identificador único de la sede.  
-- **nombreSede:** Nombre del centro o ubicación.  
-- **ciudad:** Ciudad donde se encuentra.  
-- **dirección:** Ubicación física.  
-- **capacidad:** Cantidad de estudiantes que puede albergar.  
-- **cursoDisponible:** Cursos que se ofrecen en esa sede.  
-
-Cada sede **tiene** varios cursos y **posee** instrumentos disponibles para préstamo o uso académico.  
+- **_id:** Identificador único del tipo de instrumento (PK).  
+- **nombre_tipo:** Nombre general del instrumento (ejemplo: Guitarra, Piano, Violín).  
+- **descripcion:** Breve descripción del tipo de instrumento.  
+- **categoria:** Categoría del instrumento (cuerda, viento, percusión, teclado).  
 
 ---
 
-### INSTRUMENTO  
-Representa los instrumentos musicales administrados por la institución.  
+### SEDES  
 Atributos:  
-- **idInstrumento:** Identificador único del instrumento.  
-- **nombreInstrumento:** Nombre o tipo del instrumento.  
-- **tipoInstrumento:** Clasificación general (cuerda, viento, percusión, teclado).  
-
-Los instrumentos pueden ser **rentados** por los estudiantes y se encuentran **asociados** a una sede.  
-
----
-
-### RELACIONES PRINCIPALES
-
-- **Matricular (N:M):** Conecta *Estudiante* con *Curso*. Un estudiante puede matricularse en varios cursos, y un curso puede tener múltiples estudiantes.  
-- **Dictar (N:M):** Relaciona *Profesor* con *Curso*. Un profesor puede dictar varios cursos, y un curso puede ser dictado por distintos profesores.  
-- **Tener (N:M):** Asocia *Curso* con *Sede*, indicando que una sede puede ofrecer múltiples cursos.  
-- **Rentar (N:M):** Conecta *Estudiante* con *Instrumento*, representando el préstamo o alquiler de instrumentos.  
-- **Poseer (1:N):** Define que una sede puede disponer de varios instrumentos.  
+- **_id:** Identificador único de la sede (PK).  
+- **ciudad:** Ciudad donde se encuentra la sede.  
+- **direccion:** Dirección física de la sede.  
+- **capacidad:** Capacidad máxima de estudiantes o instrumentos.  
 
 ---
 
+### CURSOS  
+Atributos:  
+- **_id:** Identificador único del curso (PK).  
+- **nombre:** Nombre del curso.  
+- **nivel:** Nivel académico del curso (básico, intermedio, avanzado).  
+- **duracion_horas:** Duración total del curso en horas.  
+- **cupos:** Número máximo de estudiantes permitidos.  
+- **horario:** Días y horas del curso.  
+- **costo:** Valor monetario del curso.  
+- **sede_id:** Identificador de la sede donde se imparte el curso (FK → SEDES).  
+- **profesor_id:** Identificador del profesor que dicta el curso (FK → PROFESORES).  
+- **tipo_instrumento_id:** Identificador del tipo de instrumento asociado (FK → TIPOS_INSTRUMENTO).  
+
+---
+
+### ESTUDIANTES  
+Atributos:  
+- **_id:** Identificador único del estudiante (PK).  
+- **nombre:** Nombre completo del estudiante.  
+- **documento:** Documento de identificación del estudiante.  
+- **contacto:** Medio de contacto del estudiante.  
+- **nivel_musical:** Nivel musical del estudiante (básico, intermedio, avanzado).  
+
+---
+
+### INSTRUMENTOS  
+Atributos:  
+- **_id:** Identificador único del instrumento (PK).  
+- **codigo_unico:** Código interno o serial del instrumento.  
+- **marca:** Marca del instrumento.  
+- **modelo:** Modelo o referencia del instrumento.  
+- **estado:** Estado actual del instrumento (disponible, reservado, en mantenimiento).  
+- **sede_id:** Identificador de la sede donde se encuentra (FK → SEDES).  
+- **tipo_id:** Identificador del tipo de instrumento (FK → TIPOS_INSTRUMENTO).  
+
+---
+
+### INSCRIPCIONES  
+Atributos:  
+- **_id:** Identificador único de la inscripción (PK).  
+- **estudiante_id:** Identificador del estudiante (FK → ESTUDIANTES).  
+- **curso_id:** Identificador del curso (FK → CURSOS).  
+- **sede_id:** Identificador de la sede (FK → SEDES).  
+- **profesor_id:** Identificador del profesor (FK → PROFESORES).  
+- **fecha_inscripcion:** Fecha de inscripción del estudiante en el curso.  
+- **costo:** Valor pagado por la inscripción.  
+
+---
+
+### RESERVAS_INSTRUMENTOS  
+Atributos:  
+- **_id:** Identificador único de la reserva (PK).  
+- **instrumento_id:** Identificador del instrumento reservado (FK → INSTRUMENTOS).  
+- **estudiante_id:** Identificador del estudiante que realiza la reserva (FK → ESTUDIANTES).  
+- **fecha_reserva:** Fecha en la que se realiza la reserva del instrumento.  
+- **fecha_devolucion:** Fecha prevista para la devolución del instrumento.  
+
+---
+
+### USUARIOS  
+Atributos:  
+- **_id:** Identificador único del usuario (PK).  
+- **nombre:** Nombre completo del usuario.  
+- **correo:** Correo electrónico del usuario.  
+- **password:** Contraseña de acceso al sistema.  
+- **rol:** Rol asignado (administrador, empleado, estudiante).  
+- **sede_id:** Identificador de la sede a la que pertenece (FK → SEDES).  
+- **estudiante_id:** Identificador del estudiante vinculado (FK → ESTUDIANTES).  
+
+---
 
 ## Construcción del Modelo Lógico
-
 
 
 ### Descripción
@@ -358,11 +382,6 @@ El modelo lógico  es una representación detallada que traduce el modelo concep
 * **rol (string):** Rol del usuario dentro del sistema (`administrador`, `empleado`, `estudiante`).
 * **sede_id (string):** Identificador de la sede a la que pertenece (FK → SEDES, opcional).
 * **estudiante_id (string):** Identificador del estudiante vinculado (FK → ESTUDIANTES, opcional).
-
-**CATEGORIAS_INSTRUMENTOS**
-
-* **_id (string):** Identificador único de la categoria del instrumento (PK).
-* **nombre (string):** Nombre completo de la categoria del instrumento.
 
 
 ## Normalización del Modelo Lógico
