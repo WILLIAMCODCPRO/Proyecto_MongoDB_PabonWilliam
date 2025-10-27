@@ -668,7 +668,36 @@ const profesores = db.profesores.insertMany([
   { nombre: "Natalia Ruiz", especialidad: "Teoría Musical", experiencia_anios: 6, contacto: "natalia@mail.com" },
 ]).insertedIds;
 ```
+### Inserción de Datos en Estudiantes
 
+El siguiente fragmento de código inserta varios registros en la colección estudiantes de la base de datos Campus Music.
+Cada documento representa a un estudiante e incluye información básica como su nombre completo, número de documento, correo de contacto y nivel musical (básico, intermedio o avanzado).
+
+Para realizar la inserción se utiliza el método insertMany(), que permite agregar múltiples documentos en una sola operación.
+El resultado se almacena en la constante estudiantes, la cual guarda los identificadores generados automáticamente (insertedIds) para cada registro.
+
+Estos datos sirven como base para gestionar la información académica de los estudiantes, permitiendo luego asociarlos con sus inscripciones, cursos y reservas de instrumentos dentro de la base de datos.
+
+```js
+// ====================== ESTUDIANTES ======================
+const estudiantes = db.estudiantes.insertMany([
+  { nombre: "Ana García", documento: "1001", contacto: "ana@mail.com", nivel_musical: "básico" },
+  { nombre: "Luis Pérez", documento: "1002", contacto: "luis@mail.com", nivel_musical: "intermedio" },
+  { nombre: "Camila Rodríguez", documento: "1003", contacto: "camila@mail.com", nivel_musical: "avanzado" },
+  { nombre: "Julián Torres", documento: "1004", contacto: "julian@mail.com", nivel_musical: "básico" },
+  { nombre: "Valentina Ruiz", documento: "1005", contacto: "valentina@mail.com", nivel_musical: "intermedio" },
+  { nombre: "Sebastián Gómez", documento: "1006", contacto: "sebastian@mail.com", nivel_musical: "avanzado" },
+  { nombre: "Mariana López", documento: "1007", contacto: "mariana@mail.com", nivel_musical: "básico" },
+  { nombre: "Diego Torres", documento: "1008", contacto: "diego@mail.com", nivel_musical: "intermedio" },
+  { nombre: "Lucía Fernández", documento: "1009", contacto: "lucia@mail.com", nivel_musical: "avanzado" },
+  { nombre: "Tomás Castro", documento: "1010", contacto: "tomas@mail.com", nivel_musical: "básico" },
+  { nombre: "Sara Ramírez", documento: "1011", contacto: "sara@mail.com", nivel_musical: "intermedio" },
+  { nombre: "Daniel Martínez", documento: "1012", contacto: "daniel@mail.com", nivel_musical: "avanzado" },
+  { nombre: "Isabella Morales", documento: "1013", contacto: "isabella@mail.com", nivel_musical: "básico" },
+  { nombre: "Samuel Herrera", documento: "1014", contacto: "samuel@mail.com", nivel_musical: "intermedio" },
+  { nombre: "Nicole Vargas", documento: "1015", contacto: "nicole@mail.com", nivel_musical: "avanzado" },
+]).insertedIds;
+```
 ###### Descripción
 
 El modelo lógico desarrollado para MongoDB representa la estructura general del sistema de gestión musical, adaptado al formato de documentos JSON.
