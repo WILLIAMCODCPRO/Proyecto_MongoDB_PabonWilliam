@@ -298,7 +298,114 @@ El modelo lógico  es una representación detallada que traduce el modelo concep
 
 ### Gráfica
 
-<img src= "./recursos/modeloLogico.webp">
+```mermaid
+erDiagram
+	direction TB
+	USUARIOS {
+		string _id PK ""  
+		string nombre ""  
+		string correo ""  
+		string password ""  
+		string rol "enum: ['administrador', 'empleado', 'estudiante']"  
+		string sede_id FK "ref -> SEDES._id (solo empleados)"  
+		string estudiante_id FK "ref -> ESTUDIANTES._id (solo estudiantes)"  
+	}
+
+	ESTUDIANTES {
+		string _id PK ""  
+		string nombre ""  
+		string documento ""  
+		string contacto ""  
+		string nivel_musical "enum: ['básico', 'intermedio', 'avanzado']"  
+	}
+
+	PROFESORES {
+		string _id PK ""  
+		string nombre ""  
+		string especialidad ""  
+		int experiencia_anios ""  
+		string contacto ""  
+	}
+
+	SEDES {
+		string _id PK ""  
+		string ciudad ""  
+		string direccion ""  
+		int capacidad ""  
+	}
+
+	INSTRUMENTOS {
+		string _id PK ""  
+		string codigo_unico "ej: 'GTR-001'"  
+		string marca ""  
+		string modelo ""  
+		string estado "enum: ['disponible', 'reservado', 'en mantenimiento']"  
+		string sede_id FK "ref -> SEDES._id"  
+		string tipo_id FK "ref -> TIPOS_INSTRUMENTO._id"  
+	}
+
+	CURSOS {
+		string _id PK ""  
+		string nombre ""  
+		string nivel "enum: ['básico', 'intermedio', 'avanzado']"  
+		int duracion_horas ""  
+		string tipo_instrumento_id FK "ref -> TIPOS_INSTRUMENTO._id"  
+		string profesor_id FK "ref -> PROFESORES._id"  
+	}
+
+	SEDE_CURSO {
+		string _id PK ""  
+		string sede_id FK "ref -> SEDES._id"  
+		string curso_id FK "ref -> CURSOS._id"  
+		string horario ""  
+		double costo ""  
+		int cupos_totales ""  
+		int cupos_disponibles ""  
+	}
+
+	INSCRIPCIONES {
+		string _id PK ""  
+		string estudiante_id FK "ref -> ESTUDIANTES._id"  
+		string sede_curso_id FK "ref -> SEDE_CURSO._id"  
+		date fecha_inscripcion ""  
+		double costo ""  
+	}
+
+	RESERVAS_INSTRUMENTOS {
+		string _id PK ""  
+		string instrumento_id FK "ref -> INSTRUMENTOS._id"  
+		string estudiante_id FK "ref -> ESTUDIANTES._id"  
+		date fecha_reserva ""  
+		date fecha_devolucion ""  
+	}
+
+	CATEGORIAS_INSTRUMENTO {
+		string _id PK ""  
+		string nombre ""  
+	}
+
+	TIPOS_INSTRUMENTO {
+		string _id PK ""  
+		string nombre_tipo "ej: Guitarra, Piano, Violín"  
+		string descripcion ""  
+		string categoria_id FK "ref -> CATEGORIAS_INSTRUMENTO._id"  
+	}
+
+	ESTUDIANTES ||--o{ INSCRIPCIONES : "se inscribe en"
+	SEDE_CURSO ||--o{ INSCRIPCIONES : "tiene inscripciones"
+	CURSOS ||--o{ SEDE_CURSO : "se ofrece en"
+	SEDES ||--o{ SEDE_CURSO : "ofrece"
+	PROFESORES ||--o{ CURSOS : "imparte"
+	TIPOS_INSTRUMENTO ||--o{ CURSOS : "se enseña en"
+	TIPOS_INSTRUMENTO ||--o{ INSTRUMENTOS : "clasifica"
+	SEDES ||--o{ INSTRUMENTOS : "posee"
+	ESTUDIANTES ||--o{ RESERVAS_INSTRUMENTOS : "realiza"
+	INSTRUMENTOS ||--o{ RESERVAS_INSTRUMENTOS : "es reservado por"
+	SEDES ||--o{ USUARIOS : "pertenecen"
+	ESTUDIANTES ||--o{ USUARIOS : "vinculado como usuario"
+	CATEGORIAS_INSTRUMENTO ||--o{ TIPOS_INSTRUMENTO : "agrupa"
+
+```
 
 ### Descripción Técnica
 
