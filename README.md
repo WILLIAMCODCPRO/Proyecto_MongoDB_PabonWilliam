@@ -425,9 +425,6 @@ erDiagram
 * **nombre (string):** Nombre del curso.
 * **nivel (string):** Nivel académico del curso (`básico`, `intermedio`, `avanzado`).
 * **duracion_horas (int):** Duración total del curso en horas.
-* **cupos (int):** Cantidad máxima de estudiantes permitidos.
-* **horario (string):** Días y horas en que se dicta el curso.
-* **costo (double):** Valor monetario del curso.
 * **sede_id (string):** Identificador de la sede donde se imparte (FK → SEDES).
 * **profesor_id (string):** Identificador del profesor asignado (FK → PROFESORES).
 * **tipo_instrumento_id (string):** Identificador del tipo de instrumento asociado (FK → TIPOS_INSTRUMENTO).
@@ -505,6 +502,16 @@ erDiagram
 * **rol (string):** Rol del usuario dentro del sistema (`administrador`, `empleado`, `estudiante`).
 * **sede_id (string):** Identificador de la sede a la que pertenece (FK → SEDES, opcional).
 * **estudiante_id (string):** Identificador del estudiante vinculado (FK → ESTUDIANTES, opcional).
+
+**SEDE_CURSO**
+
+* **_id (string):** Identificador único de SEDE_CURSO (PK).
+* **sede_id (string):** llave foranea que referencia al _id de SEDES.
+* **curso_id (string):** llave foranea que referencia al id_ de CURSOS.
+* **horario (string):** Días y horas en que se dicta el curso.
+* **costo (double):** Valor monetario del curso.
+* **cupos_totales (int):**  Número máximo de estudiantes que pueden inscribirse en el curso.
+* **cupos_disponibles (int):** Número de cupos aún libres o  para nuevos estudiantes.
 
 
 ## Normalización del Modelo Lógico
