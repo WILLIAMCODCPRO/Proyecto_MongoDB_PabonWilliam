@@ -479,9 +479,7 @@ erDiagram
 
 * **_id (string):** Identificador único de la inscripción (PK).
 * **estudiante_id (string):** Identificador del estudiante (FK → ESTUDIANTES).
-* **curso_id (string):** Identificador del curso (FK → CURSOS).
-* **sede_id (string):** Identificador de la sede (FK → SEDES).
-* **profesor_id (string):** Identificador del profesor responsable (FK → PROFESORES).
+* **sede_curso (string):** Llave foranea que representa el id de se_curso en la tabla inscripciones.
 * **fecha_inscripcion (date):** Fecha en la que se realiza la inscripción.
 * **costo (double):** Costo total de la inscripción.
 
