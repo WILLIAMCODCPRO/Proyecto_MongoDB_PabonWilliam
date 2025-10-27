@@ -194,6 +194,18 @@ Atributos:
 
 ---
 
+### CATEGORIAS_INSTRUMENTO
+Clasifica los instrumentos musicales según su tipo o naturaleza.  
+Permite mantener una organización general por categoría.  
+
+ Atributos
+- **_id:** Identificador único (PK).  
+- **nombre:** Nombre de la categoría (ej: Cuerda, Viento, Percusión, Teclado).  
+
+Relaciones
+- **1:N** con **TIPOS_INSTRUMENTO**, ya que una categoría puede agrupar varios tipos de instrumentos.
+
+
 ### SEDES
 Representa el lugar donde se imparten los cursos
 
@@ -204,6 +216,23 @@ Atributos:
 - **capacidad:** Capacidad máxima de estudiantes o instrumentos.  
 
 ---
+
+### SEDE_CURSO
+Asigna cursos a una sede específica, indicando dónde y bajo qué condiciones se imparten.  
+Modela la relación **N:M** entre **SEDES** y **CURSOS**.  
+
+ Atributos
+- **_id:** Identificador único (PK).  
+- **sede_id:** Sede donde se dicta (FK → SEDES._id).  
+- **curso_id:** Curso ofrecido (FK → CURSOS._id).  
+- **horario:** Horario del curso.  
+- **costo:** Valor del curso en la sede.  
+- **cupos_totales:** Cupos disponibles en total.  
+- **cupos_disponibles:** Cupos restantes.  
+
+ Relaciones
+- **N:M** entre **SEDES** y **CURSOS**.  
+- Relacionado con **INSCRIPCIONES**.
 
 ### CURSOS  
 Representan los cursos que tiene disponible las sedes
@@ -536,34 +565,40 @@ A continuación, se describe cómo el modelo cumple con las tres primeras formas
 #### Descripción
 
 
-La **Primera Forma Normal (1FN)** establece que todos los campos deben contener **valores atómicos**, es decir, sin listas ni grupos repetitivos dentro de un mismo registro.  
-En el modelo lógico, cada colección fue estructurada para que sus atributos almacenen **un único valor por campo** y cada documento cuente con un **identificador único (_id)**, garantizando la integridad y evitando duplicaciones de datos.
+La Primera Forma Normal (1FN) se centra en garantizar que cada campo de una entidad contenga únicamente valores atómicos, es decir, que no existan listas, conjuntos ni datos repetitivos dentro de una misma fila o documento.
+En otras palabras, cada atributo debe almacenar un único valor y cada registro debe poder identificarse de forma única mediante una clave primaria.
 
+Aplicar esta forma normal permite mantener una estructura de datos coherente, ordenada y sin redundancias internas, facilitando la integridad y consistencia de la información.
 
-#### Gráfica
+A continuación, se analiza cada una de las entidades del modelo para verificar su cumplimiento con la Primera Forma Normal (1FN).
 
+#### Gráfica Usuarios
+
+```mermaid
+erDiagram
+	direction TB
+	USUARIOS {
+		string _id PK ""  
+		string nombre ""  
+		string correo ""  
+		string password ""  
+		string rol "enum: ['administrador', 'empleado', 'estudiante']"  
+		string sede_id FK "ref -> SEDES._id (solo empleados)"  
+		string estudiante_id FK "ref -> ESTUDIANTES._id (solo estudiantes)"  
+	}
+
+```
 #### Descripción Técnica
 
-La **Primera Forma Normal (1FN)** se cumple al garantizar que cada campo de las colecciones contiene valores atómicos, sin grupos repetitivos ni listas dentro de un mismo documento.  
-Cada registro es identificado de manera única mediante el campo `_id`, asegurando la independencia de los documentos.
 
-En el modelo diseñado, se eliminaron posibles repeticiones de información mediante la separación de entidades en colecciones individuales:
+Sí, **cumple con la Primera Forma Normal (1FN)**, porque:
 
-- **Colección `Estudiantes`:**  
-  Cada documento almacena datos únicos del estudiante (`nombre`, `documento`, `nivel_musical`), sin campos que contengan múltiples valores.  
+- Todos los atributos contienen **valores atómicos** (un solo valor por campo).  
+- No hay **grupos repetitivos** ni listas dentro de los documentos.  
+- Cada registro es **único** gracias al campo **_id** (clave primaria).  
+- Las referencias **sede_id** y **estudiante_id** se manejan como **ObjectId únicos**, no como arreglos.  
 
-- **Colección `Profesores`:**  
-  Se almacena un registro por profesor, sin listas de cursos o sedes dentro del mismo documento.  
-  Las relaciones con los cursos se manejan mediante referencias (`profesor_id`), evitando datos repetidos.  
-
-- **Colección `Cursos`:**  
-  Cada curso tiene sus propios atributos (`nombre`, `nivel`, `duracion_horas`, `costo`, etc.), y se relaciona con otras entidades por medio de identificadores (`sede_id`, `profesor_id`, `tipo_instrumento_id`).  
-
-- **Colección `Instrumentos`:**  
-  Los instrumentos se almacenan individualmente, sin repetir información sobre su tipo o sede dentro del mismo documento.  
-
-Gracias a esta estructura, todos los valores son **atómicos**, cada registro tiene un identificador único y no existen grupos repetitivos dentro de los documentos.  
-Por tanto, el modelo se encuentra **en Primera Forma Normal (1FN)**.
+✅ **Conclusión:** La colección **USUARIOS** está en **1FN**.
 
 
 ### Segunda Forma Normal (2FN)
