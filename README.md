@@ -464,42 +464,29 @@ Gracias a esta estructura, el modelo elimina las dependencias parciales y mantie
 
 ### Tercera Forma Normal (3FN)
 
-Lorem ipsum dolor sit amet, consectetur adipiscing elit. Suspendisse sit
-amet libero ligula. Sed elementum nulla at lorem commodo bibendum.
-Vestibulum id viverra metus, sed feugiat ipsum. Donec lacinia leo vitae
-magna auctor tincidunt. Etiam vitae purus purus. Fusce porttitor et
-justo a sollicitudin. Nullam eu dolor sed diam tempus pulvinar ac
-ultricies nulla. Sed dapibus blandit sapien. Etiam vitae porttitor
-augue. Phasellus pulvinar enim sed leo hendrerit, vel finibus velit
-gravida. Maecenas mollis nec quam vel consequat. Cras quis magna
-scelerisque, convallis leo varius, porttitor nisi.
 
 #### Descripción
 
-Lorem ipsum dolor sit amet, consectetur adipiscing elit. Suspendisse sit
-amet libero ligula. Sed elementum nulla at lorem commodo bibendum.
-Vestibulum id viverra metus, sed feugiat ipsum. Donec lacinia leo vitae
-magna auctor tincidunt. Etiam vitae purus purus. Fusce porttitor et
-justo a sollicitudin. Nullam eu dolor sed diam tempus pulvinar ac
-ultricies nulla. Sed dapibus blandit sapien. Etiam vitae porttitor
-augue. Phasellus pulvinar enim sed leo hendrerit, vel finibus velit
-gravida. Maecenas mollis nec quam vel consequat. Cras quis magna
-scelerisque, convallis leo varius, porttitor nisi.
+La Tercera Forma Normal (3FN) se alcanza cuando se eliminan las dependencias transitivas, es decir, cuando ningún atributo no clave depende de otro atributo no clave dentro de una misma colección.
+El objetivo es asegurar que todos los campos dependan únicamente del identificador principal (_id) y no entre sí, evitando redundancias y actualizaciones inconsistentes.
 
+En MongoDB, esto se logra estructurando las colecciones de manera que cada documento almacene solo la información directamente relacionada con su propósito, mientras las dependencias se gestionan mediante referencias (ObjectId) entre colecciones independientes.
 #### Gráfica
 
 #### Descripción Técnica
 
-Lorem ipsum dolor sit amet, consectetur adipiscing elit. Suspendisse sit
-amet libero ligula. Sed elementum nulla at lorem commodo bibendum.
-Vestibulum id viverra metus, sed feugiat ipsum. Donec lacinia leo vitae
-magna auctor tincidunt. Etiam vitae purus purus. Fusce porttitor et
-justo a sollicitudin. Nullam eu dolor sed diam tempus pulvinar ac
-ultricies nulla. Sed dapibus blandit sapien. Etiam vitae porttitor
-augue. Phasellus pulvinar enim sed leo hendrerit, vel finibus velit
-gravida. Maecenas mollis nec quam vel consequat. Cras quis magna
-scelerisque, convallis leo varius, porttitor nisi.
+En el modelo actual, la 3FN se cumple debido a la separación clara entre los datos principales y los datos derivados:
 
+En la colección Cursos, atributos como nombre, nivel, duracion_horas, costo y horario dependen directamente del identificador del curso (_id), y no de otros atributos como profesor_id o sede_id.
+La información del profesor o la sede no se repite dentro del curso, sino que se consulta por referencia.
+
+En Estudiantes y Profesores, los campos almacenan únicamente datos propios de cada entidad (nombre, contacto, documento, especialidad, etc.), evitando dependencias con otros documentos.
+
+En Instrumentos, el atributo tipo_id hace referencia a la colección Tipos_Instrumento, eliminando dependencias transitivas con atributos como categoria o descripcion, que se mantienen centralizados en su propia colección.
+
+En Inscripciones y Reservas_Instrumentos, cada documento se limita a enlazar entidades por medio de sus identificadores (estudiante_id, curso_id, instrumento_id), sin almacenar información redundante de dichas colecciones.
+
+Gracias a este diseño, los datos se mantienen sin redundancia, sin dependencias transitivas y con una estructura coherente, garantizando la Tercera Forma Normal (3FN) dentro del modelo lógico basado en MongoDB.
 ## Construcción del Modelo Físico
 
 El modelo físico es la última fase del proceso de diseño de una base de datos y representa la forma en que la información será almacenada y gestionada de manera concreta dentro de un sistema de administración de bases de datos específico (En este caso MongoDB). A diferencia del modelo conceptual, que trabaja en un nivel abstracto de entidades y relaciones, y del modelo lógico, que organiza los datos en tablas, el modelo físico define cómo se materializan realmente esos datos en el motor elegido.
