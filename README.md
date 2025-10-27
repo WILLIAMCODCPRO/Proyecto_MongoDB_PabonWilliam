@@ -160,7 +160,7 @@ En conjunto, este modelo garantiza una comprensión global del dominio del siste
 
 ### Gráfica
 
-![Modelo Conceptual](./recursos/modeloConceptual.png)
+![Modelo Conceptual](./recursos/modeloConceptualCompleto.png)
 
 [Link modelo conceptual](https://drive.google.com/file/d/12tJTWAUj4n_V74DwxGXaAy46qfQcjsvY/view?usp=sharing)
 
@@ -174,7 +174,9 @@ En este modelo se identifican las **entidades principales**, sus **atributos má
 
 ---
 
-### PROFESORES  
+### PROFESORES
+Representan las personas encargadas de impartir los cursos
+
 Atributos:  
 - **_id:** Identificador único del profesor (PK).  
 - **nombre:** Nombre del profesor.  
@@ -185,6 +187,8 @@ Atributos:
 ---
 
 ### TIPOS_INSTRUMENTO  
+Representa 
+
 Atributos:  
 - **_id:** Identificador único del tipo de instrumento (PK).  
 - **nombre_tipo:** Nombre general del instrumento (ejemplo: Guitarra, Piano, Violín).  
@@ -193,7 +197,9 @@ Atributos:
 
 ---
 
-### SEDES  
+### SEDES
+Representa el lugar donde se imparten los cursos
+
 Atributos:  
 - **_id:** Identificador único de la sede (PK).  
 - **ciudad:** Ciudad donde se encuentra la sede.  
@@ -203,6 +209,8 @@ Atributos:
 ---
 
 ### CURSOS  
+Representan los cursos que tiene disponible las sedes
+
 Atributos:  
 - **_id:** Identificador único del curso (PK).  
 - **nombre:** Nombre del curso.  
@@ -218,6 +226,8 @@ Atributos:
 ---
 
 ### ESTUDIANTES  
+Representa la persona interesada en tomar los cursos
+
 Atributos:  
 - **_id:** Identificador único del estudiante (PK).  
 - **nombre:** Nombre completo del estudiante.  
@@ -228,6 +238,8 @@ Atributos:
 ---
 
 ### INSTRUMENTOS  
+Representa los 
+
 Atributos:  
 - **_id:** Identificador único del instrumento (PK).  
 - **codigo_unico:** Código interno o serial del instrumento.  
@@ -252,6 +264,8 @@ Atributos:
 ---
 
 ### RESERVAS_INSTRUMENTOS  
+Representa las reservas de istrumentos que realiza los estudiantes
+
 Atributos:  
 - **_id:** Identificador único de la reserva (PK).  
 - **instrumento_id:** Identificador del instrumento reservado (FK → INSTRUMENTOS).  
@@ -261,7 +275,9 @@ Atributos:
 
 ---
 
-### USUARIOS  
+### USUARIOS 
+Representan los diferentes roles que presenta la base de datos
+
 Atributos:  
 - **_id:** Identificador único del usuario (PK).  
 - **nombre:** Nombre completo del usuario.  
@@ -274,11 +290,11 @@ Atributos:
 ---
 
 ## Construcción del Modelo Lógico
-
+El modelo lógico  es una representación detallada que traduce el modelo conceptual a una estructura orientada a sistemas de gestión de bases de datos. En este nivel se definen las entidades como tablas, los atributos como columnas con tipos de datos específicos y las relaciones mediante claves primarias y claves foráneas. El modelo lógico permite establecer cómo se almacenará y relacionará la información sin depender todavía de un motor de base de datos en particular, constituyendo así un paso intermedio entre el diseño conceptual y la implementación física.
 
 ### Descripción
 
-El modelo lógico  es una representación detallada que traduce el modelo conceptual a una estructura orientada a sistemas de gestión de bases de datos. En este nivel se definen las entidades como tablas, los atributos como columnas con tipos de datos específicos y las relaciones mediante claves primarias y claves foráneas. El modelo lógico permite establecer cómo se almacenará y relacionará la información sin depender todavía de un motor de base de datos en particular, constituyendo así un paso intermedio entre el diseño conceptual y la implementación física.
+
 
 ### Gráfica
 
@@ -570,7 +586,7 @@ scelerisque, convallis leo varius, porttitor nisi.
 
 ### Inserción de Datos
 
-A continuación, se presentan los datos de prueba que insertamos en la base de datos, los cuales se utilizaron para verificar el correcto funcionamiento de las colecciones. Utilizaremos insertedIds para poder relacionar colecciones con otras, ya que este objeto devuelve los identificadores (id) generados automáticamente al realizar una inserción múltiple con insertMany().
+A continuación, se presentan los datos de prueba que insertamos en la base de datos, los cuales se utilizaron para verificar el correcto funcionamiento de las colecciones. Utilizaremos inserteId para poder relacionar colecciones con otras, ya que este objeto devuelve los identificadores (id) generados automáticamente al realizar una inserción múltiple con insertMany().
 De esta manera, podremos usar esos id como referencias al momento de establecer relaciones entre documentos, por ejemplo, asignando un profesor a una sede o vinculando un estudiante con un curso.
 
 ### Inserción de Datos en sedes
@@ -800,20 +816,6 @@ db.inscripciones.insertMany([
   { estudiante_id: estudiantes[14], curso_id: cursos[14], sede_id: sedes[2], profesor_id: profesores[3], fecha_inscripcion: new Date("2025-01-19"), costo: 300000 },
 ]);
 ```
-
-###### Descripción
-
-El modelo lógico desarrollado para MongoDB representa la estructura general del sistema de gestión musical, adaptado al formato de documentos JSON.
-Este modelo define las principales colecciones que conforman la base de datos, sus atributos más relevantes y la forma en que se relacionan entre sí mediante referencias y documentos anidados.
-A diferencia de los modelos relacionales, la estructura está pensada para aprovechar la flexibilidad del formato BSON, manteniendo coherencia y eficiencia en la manipulación de datos.
-El propósito principal de este modelo es facilitar la administración de cursos musicales, profesores, estudiantes e instrumentos, integrando tanto los aspectos académicos como los operativos en una sola base de datos escalable.
-Cada colección representa un componente clave del sistema y está conectada a las demás a través de identificadores únicos (ObjectId), garantizando trazabilidad y consistencia en todas las operaciones.
-
-###### Gráfica
-
-
-
-### Descripción Técnica
 
 ## Creacion de roles
 
