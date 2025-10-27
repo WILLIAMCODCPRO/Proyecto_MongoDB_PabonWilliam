@@ -425,7 +425,6 @@ erDiagram
 * **nombre (string):** Nombre del curso.
 * **nivel (string):** Nivel académico del curso (`básico`, `intermedio`, `avanzado`).
 * **duracion_horas (int):** Duración total del curso en horas.
-* **sede_id (string):** Identificador de la sede donde se imparte (FK → SEDES).
 * **profesor_id (string):** Identificador del profesor asignado (FK → PROFESORES).
 * **tipo_instrumento_id (string):** Identificador del tipo de instrumento asociado (FK → TIPOS_INSTRUMENTO).
 
@@ -436,7 +435,12 @@ erDiagram
 * **_id (string):** Identificador único del tipo de instrumento (PK).
 * **nombre_tipo (string):** Nombre general del instrumento (ejemplo: Guitarra, Piano, Violín).
 * **descripcion (string):** Breve descripción del instrumento.
-* **categoria (string):** Clasificación del instrumento (`cuerda`, `viento`, `percusión`, `teclado`).
+* **categoria_id (string):** Es la llave foranea que representa a la llave primaria de CATEGORIAS_INSTRUMENTOS en TIPOS_INSTRUMENTOS
+---
+**CATEGORIAS_INSTRUMENTOS**
+
+* **_id (string):** Identificador único de CATEGORIAS_INSTRUMENTOS.
+* **nombre (string):** Nombre asignado a la categoría del instrumento (por ejemplo, “Cuerda”, “Viento”, “Percusión”) 
 
 ---
 
