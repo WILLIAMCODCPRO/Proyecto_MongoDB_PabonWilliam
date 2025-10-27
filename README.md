@@ -114,12 +114,9 @@ Tabla de Contenidos
 
 # Introducción
 
-El presente documento tiene como propósito describir el proceso de análisis, diseño y planificación de una base de datos para Campus Music. Este proyecto busca optimizar la gestión de información relacionada con profesores, estudiantes, cursos, sedes e instrumentos, garantizando un almacenamiento estructurado, seguro y eficiente.
+El presente documento tiene como propósito exponer el proceso de análisis, diseño y planificación de la base de datos para Campus Music, un sistema orientado a optimizar la gestión de información relacionada con profesores, estudiantes, cursos, sedes e instrumentos. Este proyecto busca ofrecer una solución estructurada y eficiente para el manejo de los datos.
 
-Para lograr este propósito, primero se definirá la estructura de datos, comenzando con la creación del modelo conceptual y lógico, para luego avanzar al modelo físico, en el cual se implementará la base de datos de Campus Music. En esta etapa se crearán las colecciones necesarias, asegurando la correcta inserción de los datos mediante el uso de $jsonSchema, y se establecerán índices que permitan una búsqueda más rápida y eficiente.
-
-Una vez completado esto, se introducirán datos de prueba con el fin de realizar consultas y transacciones. Finalmente, se procederá a la creación de roles que definirán los distintos niveles de acceso y permisos dentro de nuetsra base de datos.
-
+A lo largo del documento se describen las etapas que conforman el desarrollo de la base de datos, desde la elaboración de los modelos conceptuales y lógicos hasta el modelo fisico asi nos aseguraremos de que halla una base solida que permita lamcenar los datos de manera adecuada.
 # 
 
 # 
