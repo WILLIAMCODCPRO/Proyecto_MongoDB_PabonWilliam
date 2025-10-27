@@ -698,6 +698,43 @@ const estudiantes = db.estudiantes.insertMany([
   { nombre: "Nicole Vargas", documento: "1015", contacto: "nicole@mail.com", nivel_musical: "avanzado" },
 ]).insertedIds;
 ```
+### Inserción de Datos en instrumentos
+
+En este bloque de código se realiza la inserción de múltiples registros en la colección instrumentos de la base de datos.
+Cada documento representa un instrumento físico disponible en las diferentes sedes , e incluye información detallada como su código único, marca, modelo, estado y las referencias a la sede y al tipo de instrumento correspondiente.
+
+Para esta operación se emplea el método insertMany(), que permite agregar todos los instrumentos de una sola.
+Los campos sede_id y tipo_id se asocian con los identificadores generados previamente en las colecciones sedes y tipos_instrumento, asegurando la integridad referencial entre las diferentes colecciones.
+
+El resultado de la operación se almacena en la constante instrumentos, que contiene los identificadores únicos (insertedIds) de cada instrumento insertado.
+Estos datos son esenciales para gestionar el inventario, permitiendo controlar la disponibilidad, ubicación y clasificación de cada instrumento dentro de la base de datos.
+
+```js
+// ====================== INSTRUMENTOS ======================
+const instrumentos = db.instrumentos.insertMany([
+  { codigo_unico: "I001", marca: "Yamaha", modelo: "C40", estado: "disponible", sede_id: sedes[0], tipo_id: tipos[0] },
+  { codigo_unico: "I002", marca: "Fender", modelo: "CD-60", estado: "disponible", sede_id: sedes[0], tipo_id: tipos[0] },
+  { codigo_unico: "I003", marca: "Casio", modelo: "PX-160", estado: "disponible", sede_id: sedes[0], tipo_id: tipos[2] },
+  { codigo_unico: "I004", marca: "Yamaha", modelo: "U1", estado: "disponible", sede_id: sedes[0], tipo_id: tipos[2] },
+  { codigo_unico: "I005", marca: "Stentor", modelo: "Student II", estado: "disponible", sede_id: sedes[0], tipo_id: tipos[1] },
+  { codigo_unico: "I006", marca: "Yamaha", modelo: "F100", estado: "disponible", sede_id: sedes[1], tipo_id: tipos[0] },
+  { codigo_unico: "I007", marca: "Casio", modelo: "CDP-S150", estado: "disponible", sede_id: sedes[1], tipo_id: tipos[2] },
+  { codigo_unico: "I008", marca: "Pearl", modelo: "Roadshow", estado: "disponible", sede_id: sedes[1], tipo_id: tipos[4] },
+  { codigo_unico: "I009", marca: "Trevor James", modelo: "Cantabile", estado: "disponible", sede_id: sedes[1], tipo_id: tipos[3] },
+  { codigo_unico: "I010", marca: "Cordoba", modelo: "C3M", estado: "disponible", sede_id: sedes[1], tipo_id: tipos[0] },
+  { codigo_unico: "I011", marca: "Fender", modelo: "PM-1", estado: "disponible", sede_id: sedes[2], tipo_id: tipos[0] },
+  { codigo_unico: "I012", marca: "Casio", modelo: "PX-S1100", estado: "disponible", sede_id: sedes[2], tipo_id: tipos[2] },
+  { codigo_unico: "I013", marca: "Roland", modelo: "FP-30", estado: "disponible", sede_id: sedes[2], tipo_id: tipos[2] },
+  { codigo_unico: "I014", marca: "Stentor", modelo: "Conservatoire", estado: "disponible", sede_id: sedes[2], tipo_id: tipos[1] },
+  { codigo_unico: "I015", marca: "Pearl", modelo: "Export", estado: "disponible", sede_id: sedes[2], tipo_id: tipos[4] },
+  { codigo_unico: "I016", marca: "Yamaha", modelo: "FG800", estado: "disponible", sede_id: sedes[0], tipo_id: tipos[0] },
+  { codigo_unico: "I017", marca: "Casio", modelo: "CT-S1", estado: "disponible", sede_id: sedes[1], tipo_id: tipos[2] },
+  { codigo_unico: "I018", marca: "Yamaha", modelo: "P125", estado: "disponible", sede_id: sedes[2], tipo_id: tipos[2] },
+  { codigo_unico: "I019", marca: "Stentor", modelo: "Student I", estado: "disponible", sede_id: sedes[1], tipo_id: tipos[1] },
+  { codigo_unico: "I020", marca: "Cordoba", modelo: "C5", estado: "disponible", sede_id: sedes[0], tipo_id: tipos[0] },
+]).insertedIds;
+```
+
 ###### Descripción
 
 El modelo lógico desarrollado para MongoDB representa la estructura general del sistema de gestión musical, adaptado al formato de documentos JSON.
