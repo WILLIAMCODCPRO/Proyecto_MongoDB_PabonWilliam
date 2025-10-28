@@ -1184,7 +1184,14 @@ erDiagram
 
 ```
  #### Descripcion tecnica 
+Sí, la entidad **USUARIOS** cumple con la **Tercera Forma Normal (3FN)** porque:  
 
+- Todos los **atributos dependen directamente** de la clave primaria (`_id`) y no de otros atributos no clave.  
+- No existen **dependencias transitivas**, ya que campos como `sede_id` y `estudiante_id` son solo **referencias externas** (FK) hacia otras colecciones, sin contener información adicional de esas entidades.  
+- Los datos son **atómicos** y las relaciones están correctamente separadas mediante identificadores únicos.  
+
+**Conclusión:**  
+La colección **USUARIOS** está en **Tercera Forma Normal (3FN)**, garantizando independencia, integridad y ausencia de redundancias entre atributos.  
 
  #### Gráfica ESTUDIANTES
 
@@ -1198,6 +1205,17 @@ erDiagram
         string nivel_musical "enum: ['básico', 'intermedio', 'avanzado']"
     }
 ```
+ #### Descripcion tecnica 
+
+Sí, la entidad **ESTUDIANTES** cumple con la **Tercera Forma Normal (3FN)** porque:  
+
+- Todos los atributos (`nombre`, `documento`, `contacto`, `nivel_musical`) **dependen directamente del identificador principal** (`_id`), sin depender entre ellos.  
+- No existen **dependencias transitivas**; por ejemplo, `nivel_musical` no depende de `nombre` o `documento`, sino únicamente del estudiante identificado por `_id`.  
+- Los valores son **atómicos**, ya que cada campo almacena un único dato (un solo nombre, un solo número de documento, un solo nivel musical).  
+- No hay información redundante o derivada dentro de la colección; cualquier relación con otras entidades (como inscripciones o reservas) se maneja mediante referencias externas.  
+
+**Conclusión:**  
+La colección **ESTUDIANTES** está en **Tercera Forma Normal (3FN)**, garantizando una estructura clara, sin dependencias transitivas ni duplicaciones de información.  
 
  #### Gráfica SEDES
  ```erDiagram
@@ -1211,7 +1229,15 @@ erDiagram
 ```
 
  #### Descripcion tecnica 
+Sí, la entidad **SEDES** cumple con la **Tercera Forma Normal (3FN)** porque:  
 
+- Todos los **atributos dependen directamente** de la clave primaria (`_id`) y no de otros atributos no clave.  
+- No existen **dependencias transitivas**, ya que `ciudad`, `direccion` y `capacidad` son atributos independientes que describen únicamente a la sede.  
+- Los valores son **atómicos** (por ejemplo, `ciudad` contiene un solo valor, no una lista) y no hay agrupaciones o repeticiones de datos.  
+- La información relacionada (como los cursos o los usuarios asignados a una sede) se mantiene en otras colecciones, evitando redundancia.  
+
+**Conclusión:**  
+La colección **SEDES** está en **Tercera Forma Normal (3FN)**, asegurando que cada campo dependa exclusivamente del identificador de la sede y evitando duplicidad de información.  
 
  #### Gráfica PROFESORES
 
@@ -1226,7 +1252,15 @@ erDiagram
     }
   ```
  #### Descripcion tecnica 
+Sí, la entidad **PROFESORES** cumple con la **Tercera Forma Normal (3FN)** porque:  
 
+- Todos los atributos (`nombre`, `especialidad`, `experiencia_anios`, `contacto`) **dependen directamente de la clave primaria** (`_id`).  
+- No existen **dependencias transitivas**, ya que, por ejemplo, `especialidad` o `contacto` no dependen del nombre del profesor ni de otros atributos, sino solo del identificador único del registro.  
+- Los datos son **atómicos**: cada campo contiene un único valor (una especialidad, un número de años de experiencia, un único contacto).  
+- No se almacena información derivada o repetida, y cualquier relación con cursos u otras entidades se maneja mediante claves foráneas externas.  
+
+**Conclusión:**  
+La colección **PROFESORES** se encuentra en **Tercera Forma Normal (3FN)**, asegurando independencia entre atributos y ausencia de redundancia en los datos. 
 
  #### Gráfica INSTRUMENTOS
 
@@ -1244,6 +1278,16 @@ erDiagram
   ```
 
   #### Descripcion tecnica 
+
+Sí, la entidad **INSTRUMENTOS** cumple con la **Tercera Forma Normal (3FN)** porque:  
+
+- Todos los atributos (`codigo_unico`, `marca`, `modelo`, `estado`, `sede_id`, `tipo_id`) **dependen directamente de la clave primaria** (`_id`).  
+- No existen **dependencias transitivas**: por ejemplo, `tipo_id` solo actúa como una **referencia externa** hacia la colección `TIPOS_INSTRUMENTO`, pero no determina otros atributos dentro de la colección `INSTRUMENTOS`.  
+- Cada campo es **atómico**: el código, la marca o el estado contienen un único valor.  
+- La información relacionada con la **sede** o el **tipo de instrumento** se mantiene en sus propias colecciones, evitando redundancia o dependencia entre atributos no clave.  
+
+**Conclusión:**  
+La colección **INSTRUMENTOS** está en **Tercera Forma Normal (3FN)**, garantizando consistencia, eliminación de redundancia y una clara separación entre los datos del instrumento y sus relaciones externas.  
 
  #### Gráfica CURSOS
 
