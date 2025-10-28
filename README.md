@@ -602,6 +602,31 @@ Sí, **cumple con la Primera Forma Normal (1FN)**, porque:
 
 **Conclusión:** La colección **USUARIOS** está en **1FN**.
 
+
+#### Gráfica Estudiantes
+
+```mermaid
+erDiagram
+    direction TB
+    ESTUDIANTES {
+        string _id PK ""
+        string nombre ""
+        string documento ""
+        string contacto ""
+        string nivel_musical "enum: ['básico', 'intermedio', 'avanzado']"
+    }
+```
+
+#### Descripción Técnica
+Sí, **cumple con la Primera Forma Normal (1FN)**, porque:
+
+- Todos los campos almacenan **valores atómicos**, sin listas ni grupos repetitivos.  
+- Cada estudiante se identifica de forma única mediante el campo **_id** (clave primaria).  
+- Los atributos **nombre**, **documento** y **contacto** representan valores únicos y simples.  
+- El campo **nivel_musical** utiliza un **enum**, garantizando la consistencia de los valores permitidos.  
+
+**Conclusión:** La colección **ESTUDIANTES** está en **1FN**, manteniendo atomicidad e integridad en todos sus campos.
+
 #### Grafica Profesores
 
 ```mermaid
@@ -837,6 +862,9 @@ Sí, **cumple con la Primera Forma Normal (1FN)**, porque:
 - La relación con **CATEGORIAS_INSTRUMENTO** se maneja mediante el campo **categoria_id**, representado como un **ObjectId individual**.  
 
 **Conclusión:** La colección **TIPOS_INSTRUMENTO** está en **1FN**, asegurando datos atómicos y correctamente estructurados.
+
+
+
 ### Segunda Forma Normal (2FN)
 
 
@@ -846,21 +874,195 @@ Sí, **cumple con la Primera Forma Normal (1FN)**, porque:
 La **Segunda Forma Normal (2FN)** se centra en eliminar las **dependencias parciales**, es decir, cuando un atributo depende solo de una parte de la clave principal y no de toda ella.  
 Este principio se aplica en estructuras con **claves compuestas**, garantizando que cada atributo dependa únicamente del identificador completo del registro o documento principal.
 
+A continuación, se analiza cada una de las entidades del modelo para verificar su cumplimiento con la Primera Forma Normal (2FN).
 
-#### Gráfica
+
+#### Gráfica Usuarios 
+
+```mermaid
+erDiagram
+	direction TB
+	USUARIOS {
+		string _id PK ""  
+		string nombre ""  
+		string correo ""  
+		string password ""  
+		string rol "enum: ['administrador', 'empleado', 'estudiante']"  
+		string sede_id FK "ref -> SEDES._id (solo empleados)"  
+		string estudiante_id FK "ref -> ESTUDIANTES._id (solo estudiantes)"  
+	}
+
+```
+
 
 #### Descripción Técnica
 
-En el modelo lógico, la 2FN se cumple al separar las entidades que podrían generar dependencias parciales.  
-Cada colección posee su propio identificador único (`_id`), lo que evita el uso de claves compuestas y elimina dependencias entre atributos no relacionados directamente.
 
-Por ejemplo:
 
-- En la colección **Inscripciones**, los campos `estudiante_id`, `curso_id`, `profesor_id` y `sede_id` se almacenan como **referencias externas** (FK) hacia sus respectivas colecciones.  
-  Esto evita que información como el nombre del curso o el nombre del estudiante se repita dentro del mismo documento.  
-- En la colección **Cursos**, los atributos (`nombre`, `nivel`, `duracion_horas`, `costo`) dependen completamente del identificador único del curso, sin depender de otros campos externos.  
+Sí, **cumple con la Segunda Forma Normal (2FN)**, porque:
 
-Gracias a esta estructura, el modelo elimina las dependencias parciales y mantiene la integridad de los datos en cada colección, cumpliendo con los principios de la **Segunda Forma Normal (2FN)**.
+- La clave primaria es el campo **_id**, por lo que **no existen claves compuestas**.  
+- Todos los atributos dependen **únicamente del identificador _id** y no entre sí.  
+- Las referencias **sede_id** y **estudiante_id** son **llaves foráneas independientes**, que no provocan dependencias parciales ni redundancia.  
+- No hay atributos que dependan solo de una parte de la clave (ya que solo hay una).
+
+ **Conclusión:** La colección **USUARIOS** está en **2FN**, con dependencias completas respecto a su clave primaria y sin redundancias internas.
+
+#### Gráfica ESTUDIANTES 
+```mermaid
+erDiagram
+    direction TB
+    ESTUDIANTES {
+        string _id PK ""
+        string nombre ""
+        string documento ""
+        string contacto ""
+        string nivel_musical "enum: ['básico', 'intermedio', 'avanzado']"
+    }
+```
+
+#### Descripción Técnica
+
+#### Grafica Sedes
+
+```mermaid
+erDiagram
+    direction TB
+    SEDES {
+        string _id PK ""
+        string ciudad ""
+        string direccion ""
+        int capacidad ""
+    }
+
+```
+
+ #### Descripción Técnica
+
+#### Grafica Profesores
+
+```mermaid
+erDiagram
+	direction TB
+    PROFESORES {
+        string _id PK ""
+        string nombre ""
+        string especialidad ""
+        int experiencia_anios ""
+        string contacto ""
+    }
+
+```
+
+
+#### Descripción Técnica
+
+ #### Grafica Instrumentos 
+
+```mermaid
+erDiagram
+    direction TB
+    INSTRUMENTOS {
+        string _id PK ""
+        string codigo_unico "ej: 'GTR-001'"
+        string marca ""
+        string modelo ""
+        string estado "enum: ['disponible', 'reservado', 'en mantenimiento']"
+        string sede_id FK "ref -> SEDES._id"
+        string tipo_id FK "ref -> TIPOS_INSTRUMENTO._id"
+    }
+```
+ #### Descripcion tecnica
+
+#### Grafica CURSOS
+
+```mermaid
+erDiagram
+    direction TB
+    CURSOS {
+        string _id PK ""
+        string nombre ""
+        string nivel "enum: ['básico', 'intermedio', 'avanzado']"
+        int duracion_horas ""
+        string tipo_instrumento_id FK "ref -> TIPOS_INSTRUMENTO._id"
+        string profesor_id FK "ref -> PROFESORES._id"
+    }
+
+```
+#### Descripcion tecnica 
+
+#### Grafica SEDE_CURSO
+
+ ```mermaid
+erDiagram
+    direction TB
+    SEDE_CURSO {
+        string _id PK ""
+        string sede_id FK "ref -> SEDES._id"
+        string curso_id FK "ref -> CURSOS._id"
+        string horario ""
+        double costo ""
+        int cupos_totales ""
+        int cupos_disponibles ""
+    }
+
+```
+
+#### Descripcion tecnica 
+
+#### Grafica INSCRIPCIONES
+```mermaid
+erDiagram
+    direction TB
+    INSCRIPCIONES {
+        string _id PK ""
+        string estudiante_id FK "ref -> ESTUDIANTES._id"
+        string sede_curso_id FK "ref -> SEDE_CURSO._id"
+        date fecha_inscripcion ""
+        double costo ""
+    }
+```
+ #### Descripcion tecnica 
+
+ #### Grafica RESERVAS_INSTRUMENTOS 
+```mermaid
+erDiagram
+    direction TB
+    RESERVAS_INSTRUMENTOS {
+        string _id PK ""
+        string instrumento_id FK "ref -> INSTRUMENTOS._id"
+        string estudiante_id FK "ref -> ESTUDIANTES._id"
+        date fecha_reserva ""
+        date fecha_devolucion ""
+    }
+```
+
+ #### Descripcion tecnica 
+
+  #### Grafica CATEGORIAS_INSTRUMENTO 
+ ```mermaid
+erDiagram
+    direction TB
+    CATEGORIAS_INSTRUMENTO {
+        string _id PK ""
+        string nombre ""
+    }
+
+```
+ #### Descripcion tecnica 
+
+  #### Grafica TIPOS_INSTRUMENTO
+```mermaid
+erDiagram
+    direction TB
+    TIPOS_INSTRUMENTO {
+        string _id PK ""
+        string nombre_tipo "ej: Guitarra, Piano, Violín"
+        string descripcion ""
+        string categoria_id FK "ref -> CATEGORIAS_INSTRUMENTO._id"
+    }
+```
+ #### Descripcion tecnica 
 
 ### Tercera Forma Normal (3FN)
 
