@@ -672,9 +672,9 @@ erDiagram
         string sede_id FK "ref -> SEDES._id"
         string tipo_id FK "ref -> TIPOS_INSTRUMENTO._id"
     }
-
- #### Descripcion tecnica 
 ```
+ #### Descripcion tecnica 
+
  
 Sí, **cumple con la Primera Forma Normal (1FN)**, porque:
 
