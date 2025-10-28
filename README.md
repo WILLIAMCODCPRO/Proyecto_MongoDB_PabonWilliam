@@ -663,16 +663,15 @@ Sí, **cumple con la Primera Forma Normal (1FN)**, porque:
 ```mermaid
 erDiagram
     direction TB
-  INSTRUMENTOS {
-​    string _id PK ""  
-​    string codigo_unico "ej: 'GTR-001'"  
-​    string marca ""  
-​    string modelo ""  
-​    string estado "enum: ['disponible', 'reservado', 'en mantenimiento']"  
-​    string sede_id FK "ref -> SEDES._id"  
-​    string tipo_id FK "ref -> TIPOS_INSTRUMENTO._id"  
-  }
-
+    INSTRUMENTOS {
+        string _id PK ""
+        string codigo_unico "ej: 'GTR-001'"
+        string marca ""
+        string modelo ""
+        string estado "enum: ['disponible', 'reservado', 'en mantenimiento']"
+        string sede_id FK "ref -> SEDES._id"
+        string tipo_id FK "ref -> TIPOS_INSTRUMENTO._id"
+    }
 ```
  #### Descripcion tecnica 
 
@@ -715,11 +714,130 @@ Sí, **cumple con la Primera Forma Normal (1FN)**, porque:
 
  **Conclusión:** La colección **CURSOS** está en **1FN**, ya que todos sus campos son indivisibles y cumplen con los principios de atomicidad.
 
+
+ #### Grafica SEDE_CURSO
+
+ ```mermaid
+erDiagram
+    direction TB
+    SEDE_CURSO {
+        string _id PK ""
+        string sede_id FK "ref -> SEDES._id"
+        string curso_id FK "ref -> CURSOS._id"
+        string horario ""
+        double costo ""
+        int cupos_totales ""
+        int cupos_disponibles ""
+    }
+
+```
+
+#### Descripcion tecnica 
+
+Sí, **cumple con la Primera Forma Normal (1FN)**, porque:
+
+- Todos los campos almacenan **valores atómicos**, sin listas ni grupos repetitivos.  
+- Cada registro es **único** mediante el campo **_id** (clave primaria).  
+- Las referencias **sede_id** y **curso_id** se gestionan con **ObjectId individuales**, garantizando independencia entre documentos.  
+- Los atributos **horario**, **costo**, **cupos_totales** y **cupos_disponibles** son valores simples y directos.
+
+**Conclusión:** La colección **SEDE_CURSO** está en **1FN**, manteniendo integridad y atomicidad en todos sus campos.
+
+
+ #### Grafica INSCRIPCIONES
+```mermaid
+erDiagram
+    direction TB
+    INSCRIPCIONES {
+        string _id PK ""
+        string estudiante_id FK "ref -> ESTUDIANTES._id"
+        string sede_curso_id FK "ref -> SEDE_CURSO._id"
+        date fecha_inscripcion ""
+        double costo ""
+    }
+```
+ #### Descripcion tecnica 
+
+Sí, **cumple con la Primera Forma Normal (1FN)**, porque:
+
+- Todos los campos contienen **valores atómicos**, sin listas ni repeticiones dentro del documento.  
+- Cada registro es **único** gracias al identificador **_id** (clave primaria).  
+- Las referencias **estudiante_id** y **sede_curso_id** se manejan como **ObjectId individuales**, asegurando independencia entre entidades.  
+- Los campos **fecha_inscripcion** y **costo** son valores simples y directos.
+
+**Conclusión:** La colección **INSCRIPCIONES** está en **1FN**, manteniendo atomicidad e integridad en todos sus atributos.
+
+
+ #### Grafica RESERVAS_INSTRUMENTOS 
+```mermaid
+erDiagram
+    direction TB
+    RESERVAS_INSTRUMENTOS {
+        string _id PK ""
+        string instrumento_id FK "ref -> INSTRUMENTOS._id"
+        string estudiante_id FK "ref -> ESTUDIANTES._id"
+        date fecha_reserva ""
+        date fecha_devolucion ""
+    }
+```
+
+ #### Descripcion tecnica 
+
+
+Sí, **cumple con la Primera Forma Normal (1FN)**, porque:
+
+- Todos los atributos son **atómicos** y almacenan un único valor por campo.  
+- No hay **listas**, **campos compuestos** ni **grupos repetitivos**.  
+- Cada documento se identifica de forma única mediante el campo **_id** (clave primaria).  
+- Las referencias **instrumento_id** y **estudiante_id** se manejan como **ObjectId individuales**, garantizando independencia entre documentos.  
+- Los campos de tipo **date** (`fecha_reserva`, `fecha_devolucion`) representan valores simples y únicos.  
+
+ **Conclusión:** La colección **RESERVAS_INSTRUMENTOS** está en **1FN**, cumpliendo con la atomicidad y unicidad de los datos.
+
+
+ #### Grafica CATEGORIAS_INSTRUMENTO 
+ ```mermaid
+erDiagram
+    direction TB
+    CATEGORIAS_INSTRUMENTO {
+        string _id PK ""
+        string nombre ""
+    }
+
+```
+ #### Descripcion tecnica 
+
+Sí, **cumple con la Primera Forma Normal (1FN)**, porque:
+
+- Todos los campos contienen **valores atómicos**, sin listas ni repeticiones.  
+- No existen **campos multivaluados** ni dependencias internas entre los atributos.  
+- Cada documento está identificado de forma única mediante el campo **_id** (clave primaria).  
+- El atributo **nombre** representa un valor único y simple por cada categoría.  
+
+ **Conclusión:** La colección **CATEGORIAS_INSTRUMENTO** está en **1FN**, manteniendo una estructura simple y correctamente normalizada.
+
+ #### Grafica TIPOS_INSTRUMENTO
+```mermaid
+erDiagram
+    direction TB
+    TIPOS_INSTRUMENTO {
+        string _id PK ""
+        string nombre_tipo "ej: Guitarra, Piano, Violín"
+        string descripcion ""
+        string categoria_id FK "ref -> CATEGORIAS_INSTRUMENTO._id"
+    }
+```
+ #### Descripcion tecnica 
+
+Sí, **cumple con la Primera Forma Normal (1FN)**, porque:
+
+- Cada campo contiene **un solo valor atómico**, sin listas ni repeticiones.  
+- No hay **campos compuestos** ni estructuras anidadas dentro del documento.  
+- Cada tipo de instrumento se identifica de forma única mediante el campo **_id** (clave primaria).  
+- La relación con **CATEGORIAS_INSTRUMENTO** se maneja mediante el campo **categoria_id**, representado como un **ObjectId individual**.  
+
+**Conclusión:** La colección **TIPOS_INSTRUMENTO** está en **1FN**, asegurando datos atómicos y correctamente estructurados.
 ### Segunda Forma Normal (2FN)
-
-
-
-
 
 
 
