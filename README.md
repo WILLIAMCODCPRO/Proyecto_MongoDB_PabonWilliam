@@ -1195,14 +1195,15 @@ La colección **USUARIOS** está en **Tercera Forma Normal (3FN)**, garantizando
 
  #### Gráfica ESTUDIANTES
 
-```erDiagram
+```mermaid
+erDiagram
     direction TB
     ESTUDIANTES {
-        string _id PK ""
-        string nombre ""
-        string documento ""
-        string contacto ""
-        string nivel_musical "enum: ['básico', 'intermedio', 'avanzado']"
+        string _id PK
+        string nombre
+        string documento
+        string contacto
+        string nivel_musical ENUM(básico, intermedio, avanzado)
     }
 ```
  #### Descripcion tecnica 
@@ -1250,7 +1251,7 @@ La colección **SEDES** está en **Tercera Forma Normal (3FN)**, asegurando que 
         int experiencia_anios ""
         string contacto ""
     }
-  ```
+```
  #### Descripcion tecnica 
 Sí, la entidad **PROFESORES** cumple con la **Tercera Forma Normal (3FN)** porque:  
 
@@ -1275,7 +1276,7 @@ La colección **PROFESORES** se encuentra en **Tercera Forma Normal (3FN)**, ase
         string sede_id FK "ref -> SEDES._id"
         string tipo_id FK "ref -> TIPOS_INSTRUMENTO._id"
     }
-  ```
+```
 
   #### Descripcion tecnica 
 
