@@ -154,7 +154,7 @@ db.createCollection("sede_curso", {
         sede_id: { bsonType: "objectId", description: "FK -> SEDES._id" },
         curso_id: { bsonType: "objectId", description: "FK -> CURSOS._id" },
         horario: { bsonType: "string", description: "Horario (texto) o referencia a horario estándar" },
-        costo: { bsonType: "double", minimum: 0 },
+        costo: { bsonType:["double","int"] , minimum: 0 },
         cupos_totales: { bsonType: "int", minimum: 0 },
         cupos_disponibles: { bsonType: "int", minimum: 0 },
         activo: { bsonType: "bool" }
@@ -183,7 +183,7 @@ db.createCollection("inscripciones", {
         estudiante_id: { bsonType: "objectId", description: "FK -> ESTUDIANTES._id" },
         sede_curso_id: { bsonType: "objectId", description: "FK -> SEDE_CURSO._id" },
         fecha_inscripcion: { bsonType: "date" },
-        costo: { bsonType: "double", minimum: 0 },
+        costo: { bsonType:["double","int"], minimum: 0 },
         forma_pago: { bsonType: ["string", "null"] },
         estado: { enum: ["activa", "anulada", "finalizada"], description: "Estado de la inscripción" }
       }
