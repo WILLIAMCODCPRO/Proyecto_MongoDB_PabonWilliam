@@ -2020,7 +2020,7 @@ const usuarios = db.usuarios.insertMany([
   { nombre: "Andrés López", correo: "andres.lopez@gmail.com", password: "hash_est_2", rol: "estudiante", estudiante_id: estudiantes.insertedIds[1], creado_en: new Date(), activo: true }
 ]);
 ```
-### Inserción de Datos en Reservas
+### Inserción de Datos en reservas_instrumentos
 
 El siguiente fragmento de código inserta varios registros en la colección reservas de la base de datos Campus Music.
 Cada documento representa las reservas de instrumentos realizadas por los estudiantes , incluye la fehca de reserva, la fecha de devolucion, y las referencias de las colecciones instrumentos y estudiantes.
