@@ -116,7 +116,7 @@ Tabla de Contenidos
 
 El presente documento tiene como propósito exponer el proceso de análisis, diseño y planificación de la base de datos para Campus Music, un sistema orientado a optimizar la gestión de información relacionada con profesores, estudiantes, cursos, sedes e instrumentos. Este proyecto busca ofrecer una solución estructurada y eficiente para el manejo de los datos.
 
-A lo largo del documento se describen las etapas que conforman el desarrollo de la base de datos, desde la elaboración de los modelos conceptuales y lógicos hasta el modelo fisico asi nos aseguraremos de que halla una base solida que permita lamcenar los datos de manera adecuada.
+Para la creación de esta base de datos se optó por utilizar MongoDB, debido a su flexibilidad y capacidad para manejar grandes volúmenes de información de manera eficiente. A lo largo del documento se describen las etapas que conforman el desarrollo de la base de datos, desde la elaboración de los modelos conceptual y lógico hasta la definición del modelo físico. De esta forma, se garantiza una base sólida que permita almacenar y gestionar los datos de manera adecuada.
 # 
 
 # 
@@ -2287,6 +2287,7 @@ const reservas = db.reservas_instrumentos.insertMany([
 ]);
 ```
 
+## Creacion de roles
 
 ## Creacion de roles
 
