@@ -2444,6 +2444,59 @@ db.inscripciones.aggregate([
 ```
 Esta agregación tiene como finalidad calcular el ingreso total generado por las inscripciones en cada sede. En primer lugar, se utiliza $lookup para unir la colección inscripciones con sede_curso, lo que permite relacionar cada inscripción con la sede y el curso correspondientes. Luego, mediante $unwind, se descompone el arreglo resultante para que cada documento contenga los datos completos de una sola inscripción y su respectiva sede. Posteriormente, se aplica $group para agrupar las inscripciones por sede y calcular el ingreso total utilizando $sum sobre el campo costo, que representa el valor pagado por cada inscripción. A continuación, se realiza otro $lookup para enlazar esta información con la colección sedes, con el fin de obtener el nombre o la ciudad correspondiente a cada sede. Con $unwind, se organiza nuevamente la información para que cada registro quede individualizado. Finalmente, en la etapa $project, se seleccionan los campos que se mostrarán en el resultado: la ciudad de la sede y el ingreso total obtenido. El resultado final muestra de manera clara y resumida cuánto dinero generaron las inscripciones en cada sede, permitiendo evaluar el rendimiento económico de cada una.
 
+### Cuarta agregacion
+
+```js
+//  ¿Qué profesor tiene más estudiantes asignados?
+
+db.inscripciones.aggregate([
+  {
+    $lookup: {
+      from: "sede_curso",
+      localField: "sede_curso_id",
+      foreignField: "_id",
+      as: "sede_curso"
+    }
+  },
+  { $unwind: "$sede_curso" },
+  {
+    $lookup: {
+      from: "cursos",
+      localField: "sede_curso.curso_id",
+      foreignField: "_id",
+      as: "curso"
+    }
+  },
+  { $unwind: "$curso" },
+  {
+    $group: {
+      _id: "$curso.profesor_id",
+      total_estudiantes: { $sum: 1 }
+    }
+  },
+  { $sort: { total_estudiantes: -1 } },
+  { $limit: 1 },
+  {
+    $lookup: {
+      from: "profesores",
+      localField: "_id",
+      foreignField: "_id",
+      as: "profesor"
+    }
+  },
+  { $unwind: "$profesor" },
+  {
+    $project: {
+      _id: 0,
+      profesor: "$profesor.nombre",
+      especialidad: "$profesor.especialidad",
+      total_estudiantes: 1
+    }
+  }
+]);
+```
+Esta agregación tiene como objetivo identificar qué profesor tiene la mayor cantidad de estudiantes asignados. En primer lugar se utiliza $lookup para unir la colección inscripciones con sede_curso, lo que permite relacionar cada inscripción con el curso y la sede correspondientes. Luego, mediante $unwind, se descompone el arreglo obtenido para trabajar cada registro de forma individual. A continuación, se realiza otro $lookup para enlazar la información con la colección cursos, con el fin de acceder a los datos del curso y, en particular, al identificador del profesor responsable. Nuevamente, con $unwind se organiza la información para facilitar su análisis. Posteriormente, se aplica $group para agrupar las inscripciones según el profesor y calcular el total de estudiantes asignados a cada uno utilizando $sum. Después, con $sort, se ordenan los resultados de forma descendente según el número de estudiantes, y con $limit, se selecciona únicamente el profesor con el valor más alto, es decir, el que tiene más estudiantes. En el siguiente paso, se ejecuta un nuevo $lookup para unir los datos obtenidos con la colección profesores, lo que permite recuperar el nombre y la especialidad del docente correspondiente Luego mediante $unwind, se descompone el resultado para dejar un documento por profesor. Finalmente, con $project, se muestran únicamente los campos relevantes: el nombre del profesor, su especialidad y el total de estudiantes asignados. El resultado final presenta de manera clara y precisa qué profesor tiene más estudiantes, junto con su área de especialidad y la cantidad total de alumnos que tiene a su cargo.
+
 ## Creacion de roles
 
 La creación de roles en MongoDB es el proceso mediante el cual se definen conjuntos personalizados de permisos que determinan las acciones que un usuario puede realizar dentro de la base de datos. Cada rol agrupa privilegios específicos, los cuales se aplican a recursos concretos como bases de datos, colecciones o incluso comandos administrativos. Esto permite implementar un control de acceso más preciso y seguro, garantizando que cada usuario tenga únicamente los permisos necesarios para cumplir con sus funciones. Además de los roles predeterminados que ofrece MongoDB, como read, readWrite o dbAdmin, los administradores pueden crear roles personalizados para adaptarse a las necesidades particulares de una aplicación o entorno. Estos roles pueden luego asignarse a uno o varios usuarios mediante comandos como createUser o grantRolesToUser, facilitando la gestión de permisos de forma centralizada y escalable dentro del sistema.
