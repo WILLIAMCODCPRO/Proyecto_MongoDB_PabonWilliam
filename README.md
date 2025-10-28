@@ -2341,6 +2341,68 @@ db.inscripciones.aggregate([
 ```
 Esta agregación tiene como objetivo determinar cuántos estudiantes se inscribieron en cada sede durante el último mes. En primer lugar, se aplica la etapa $match para filtrar únicamente las inscripciones cuya fecha sea del último mes. Luego, mediante $lookup, se vincula la colección inscripciones con sede_curso, lo que permite obtener los datos de la sede y el curso asociados a cada registro. A continuación, con $unwind, se descompone el arreglo resultante para que cada documento tenga la información completa de una sola sede y curso. Posteriormente, se utiliza $group para agrupar los registros por sede y calcular el número total de estudiantes inscritos en cada una. Después, con un nuevo $lookup, se relaciona esta información con la colección sedes para obtener los datos específicos de cada sede, como su ciudad. Mediante otro $unwind, se organiza la información para facilitar su proyección. Finalmente, la etapa $project muestra únicamente los campos relevantes —la ciudad de la sede y el total de estudiantes—, generando un resultado claro y resumido que permite visualizar cuántos estudiantes se inscribieron por sede durante el último mes.
 
+### Primera agregacion
+
+```js
+// ¿Cuáles son los cursos más demandados en cada sede?
+
+db.inscripciones.aggregate([
+  {
+    $lookup: {
+      from: "sede_curso",
+      localField: "sede_curso_id",
+      foreignField: "_id",
+      as: "sede_curso"
+    }
+  },
+  { $unwind: "$sede_curso" },
+  {
+    $lookup: {
+      from: "cursos",
+      localField: "sede_curso.curso_id",
+      foreignField: "_id",
+      as: "curso"
+    }
+  },
+  { $unwind: "$curso" },
+  {
+    $group: {
+      _id: {
+        sede: "$sede_curso.sede_id",
+        curso: "$curso.nombre"
+      },
+      total_inscripciones: { $sum: 1 }
+    }
+  },
+  { $sort: { "_id.sede": 1, total_inscripciones: -1 } },
+  {
+    $group: {
+      _id: "$_id.sede",
+      curso_mas_demandado: { $first: "$_id.curso" },
+      inscripciones: { $first: "$total_inscripciones" }
+    }
+  },
+  {
+    $lookup: {
+      from: "sedes",
+      localField: "_id",
+      foreignField: "_id",
+      as: "sede"
+    }
+  },
+  { $unwind: "$sede" },
+  {
+    $project: {
+      _id: 0,
+      sede: "$sede.ciudad",
+      curso_mas_demandado: 1,
+      inscripciones: 1
+    }
+  }
+]);
+```
+Esta agregación tiene como propósito identificar cuáles son los cursos más demandados en cada sede. En primer lugar, se utiliza $lookup para unir la colección inscripciones con sede_curso, lo que permite obtener los datos del curso y la sede relacionados con cada inscripción. Luego, mediante $unwind, se descompone el arreglo resultante para trabajar con cada registro de manera individual. A continuación, se realiza otro $lookup que enlaza la información con la colección cursos, obteniendo así el nombre del curso correspondiente a cada inscripción, seguido de otro $unwind para aplanar la estructura de datos. Posteriormente, se aplica $group para agrupar las inscripciones según la sede y el curso, calculando con $sum el total de inscripciones de cada curso por sede. Después, con $sort, se ordenan los resultados primero por sede y luego por el número de inscripciones en orden descendente, de manera que el curso más popular quede en primer lugar. En la siguiente etapa, $group se utiliza nuevamente para conservar únicamente el curso con mayor número de inscripciones por sede. Luego, se ejecuta otro $lookup para unir los datos con la colección sedes y así obtener la ciudad correspondiente a cada una. Con $unwind, se organiza la información, y finalmente, la etapa $project selecciona los campos que se mostrarán en el resultado: la ciudad de la sede, el nombre del curso más demandado y el número total de inscripciones. El resultado final presenta de forma clara y resumida cuál es el curso con mayor demanda en cada sede, permitiendo analizar las preferencias de los estudiantes por ubicación.
+
 ## Creacion de roles
 
 La creación de roles en MongoDB es el proceso mediante el cual se definen conjuntos personalizados de permisos que determinan las acciones que un usuario puede realizar dentro de la base de datos. Cada rol agrupa privilegios específicos, los cuales se aplican a recursos concretos como bases de datos, colecciones o incluso comandos administrativos. Esto permite implementar un control de acceso más preciso y seguro, garantizando que cada usuario tenga únicamente los permisos necesarios para cumplir con sus funciones. Además de los roles predeterminados que ofrece MongoDB, como read, readWrite o dbAdmin, los administradores pueden crear roles personalizados para adaptarse a las necesidades particulares de una aplicación o entorno. Estos roles pueden luego asignarse a uno o varios usuarios mediante comandos como createUser o grantRolesToUser, facilitando la gestión de permisos de forma centralizada y escalable dentro del sistema.
