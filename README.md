@@ -2287,7 +2287,59 @@ const reservas = db.reservas_instrumentos.insertMany([
 ]);
 ```
 
-## Creacion de roles
+## Agregaciones
+
+En MongoDB, una agregación  sirve para procesar y analizar datos dentro de una colección, permitiendo realizar operaciones complejas como filtrado, agrupación, conteo, cálculos o transformaciones.
+
+A continuación, se documentan las agregaciones implementadas en nuestra base de datos.
+
+### Primera agregacion
+
+```js
+// ¿Cuántos estudiantes se inscribieron por sede en el último mes?
+
+db.inscripciones.aggregate([
+  {
+    $match: {
+      fecha_inscripcion: {
+        $gte: new Date(new Date().setMonth(new Date().getMonth() - 1))
+      }
+    }
+  },
+  {
+    $lookup: {
+      from: "sede_curso",
+      localField: "sede_curso_id",
+      foreignField: "_id",
+      as: "sede_curso"
+    }
+  },
+  { $unwind: "$sede_curso" },
+  {
+    $group: {
+      _id: "$sede_curso.sede_id",
+      total_estudiantes: { $sum: 1 }
+    }
+  },
+  {
+    $lookup: {
+      from: "sedes",
+      localField: "_id",
+      foreignField: "_id",
+      as: "sede"
+    }
+  },
+  { $unwind: "$sede" },
+  {
+    $project: {
+      _id: 0,
+      sede: "$sede.ciudad",
+      total_estudiantes: 1
+    }
+  }
+]);
+```
+Esta agregación tiene como objetivo determinar cuántos estudiantes se inscribieron en cada sede durante el último mes. En primer lugar, se aplica la etapa $match para filtrar únicamente las inscripciones cuya fecha sea del último mes. Luego, mediante $lookup, se vincula la colección inscripciones con sede_curso, lo que permite obtener los datos de la sede y el curso asociados a cada registro. A continuación, con $unwind, se descompone el arreglo resultante para que cada documento tenga la información completa de una sola sede y curso. Posteriormente, se utiliza $group para agrupar los registros por sede y calcular el número total de estudiantes inscritos en cada una. Después, con un nuevo $lookup, se relaciona esta información con la colección sedes para obtener los datos específicos de cada sede, como su ciudad. Mediante otro $unwind, se organiza la información para facilitar su proyección. Finalmente, la etapa $project muestra únicamente los campos relevantes —la ciudad de la sede y el total de estudiantes—, generando un resultado claro y resumido que permite visualizar cuántos estudiantes se inscribieron por sede durante el último mes.
 
 ## Creacion de roles
 
