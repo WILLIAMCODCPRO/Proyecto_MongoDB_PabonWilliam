@@ -1552,8 +1552,8 @@ El siguiente fragmento de código inserta varios registros en la colección cate
 Cada documento representa una categoría musical, que permite clasificar los instrumentos según su tipo: cuerdas, teclado, viento, percusión y voz.
 
 Para realizar esta operación se utiliza el método insertMany(), el cual permite agregar varios documentos al mismo tiempo.
-El resultado se almacena en la constante categorias, que contiene los identificadores generados automáticamente (insertedIds) de cada categoría creada.
-Estos identificadores se utilizaran más adelante para relacionar los instrumentos con su categoría correspondiente.
+El resultado se guarda en la constante categorias_instrumento, la cual permite guardar el id de cada categoria instrumento registrada
+ya que queresmos usarlas mas adelante para poder llenar los campos de otras colleciones que piden el id de CATEGORIAS_INSTRUMENTO.
 
 ```js
 // ====================== CATEGORIAS_INSTRUMENTO ======================
@@ -1571,9 +1571,8 @@ El siguiente fragmento de código inserta varios registros en la colección tipo
 Cada documento representa un tipo específico de instrumento, incluyendo su nombre, una breve descripción, y la categoría a la que pertenece mediante el campo categoria_id que referencia a categorias_instrumento.
 
 Para realizar la inserción se utiliza el método insertMany(), que permite agregar varios documentos al mismo tiempo.
-El resultado se guarda en la constante tipos, la cual contiene los identificadores generados automáticamente (insertedIds) de cada tipo de instrumento.
-
-De esta forma, se establece una relación directa entre los tipos de instrumentos y sus respectivas categorías, permitiendo organizar y clasificar los instrumentos dentro de la base de datos de manera mas efisiente.
+El resultado se guarda en la constante TIPOS_INSTRUMENTO, la cual permite guardar el id de cada tipo de instrumento registrado
+ya que queresmos usarlas mas adelante para poder llenar los campos de otras coleciones que piden el id de TIPOS_INSTRUMENTOS.
 
 ```js
 // ====================== TIPOS_INSTRUMENTO ======================
@@ -1591,8 +1590,8 @@ const tipos_instrumento = db.tipos_instrumento.insertMany([
 El siguiente fragmento de código inserta varios registros en la colección profesores de la base de datos Campus Music.
 Cada documento representa a un profesor e incluye información relevante como su nombre, especialidad musical, años de experiencia y correo de contacto.
 
-Para realizar esta operación se utiliza el método insertMany(), que permite insertar múltiples documentos al mismo tiempo.
-El resultado se almacena en la constante profesores, la cual contiene los identificadores generados automáticamente (insertedIds) de cada profesor registrado.
+El resultado se guarda en la constante profesores, la cual permite guardar el id de cada profesor registrado
+ya que queresmos usarlas mas adelante para poder llenar los campos de otras colleciones que piden el id de profesores.
 
 Esta información servirá para asociar a los profesores con los cursos que imparten, lo que facilita la gestion de la base de datos de Campus Music.
 
@@ -1617,8 +1616,8 @@ const profesores = db.profesores.insertMany([
 El siguiente fragmento de código inserta varios registros en la colección estudiantes de la base de datos Campus Music.
 Cada documento representa a un estudiante e incluye información básica como su nombre completo, número de documento, correo de contacto y nivel musical (básico, intermedio o avanzado).
 
-Para realizar la inserción se utiliza el método insertMany(), que permite agregar múltiples documentos en una sola operación.
-El resultado se almacena en la constante estudiantes, la cual guarda los identificadores generados automáticamente (insertedIds) para cada registro.
+El resultado se guarda en la constante estudiantes, la cual permite guardar el id de cada estudiante registrado
+ya que queresmos usarlas mas adelante para poder llenar los campos de otras colleciones que piden el id de estudiantes.
 
 Estos datos sirven como base para gestionar la información académica de los estudiantes, permitiendo luego asociarlos con sus inscripciones, cursos y reservas de instrumentos dentro de la base de datos.
 
@@ -1645,13 +1644,13 @@ const estudiantes = db.estudiantes.insertMany([
 ### Inserción de Datos en instrumentos
 
 En este bloque de código se realiza la inserción de múltiples registros en la colección instrumentos de la base de datos.
-Cada documento representa un instrumento físico disponible en las diferentes sedes , e incluye información detallada como su código único, marca, modelo, estado y las referencias a la sede y al tipo de instrumento correspondiente.
+Cada documento representa un instrumento físico disponible en las diferentes sedes , e incluye información detallada como su código único, marca, modelo, estado, fecha_ingreso y las referencias a la sede y al tipo de instrumento correspondiente.
 
 Para esta operación se emplea el método insertMany(), que permite agregar todos los instrumentos de una sola.
-Los campos sede_id y tipo_id se asocian con los identificadores generados previamente en las colecciones sedes y tipos_instrumento, asegurando la integridad referencial entre las diferentes colecciones.
+Los campos sede_id y tipo_id se asocian con los identificadores generados previamente en las colecciones sedes y tipos_instrumento, lo que nos asegura la integridad referencial entre las diferentes colecciones.
 
-El resultado de la operación se almacena en la constante instrumentos, que contiene los identificadores únicos (insertedIds) de cada instrumento insertado.
-Estos datos son esenciales para gestionar el inventario, permitiendo controlar la disponibilidad, ubicación y clasificación de cada instrumento dentro de la base de datos.
+El resultado se guarda en la constante instrumentos, la cual permite guardar el id de cada instrumento registrado
+ya que queresmos usarlas mas adelante para poder llenar los campos de otras colleciones que piden el id de instrumentos.
 
 ```js
 // ====================== INSTRUMENTOS ======================
@@ -1682,13 +1681,14 @@ const instrumentos = db.instrumentos.insertMany([
 ### Inserción de Datos en cursos
 
 En este bloque se realiza la inserción de los diferentes cursos musicales ofrecidos por Campus Music en sus sedes de Bogotá, Medellín y Cali.
-Cada documento dentro de la colección cursos representa una clase o programa musical con información clave como su nombre, nivel, duración en horas, cantidad de cupos disponibles, horario, costo, y las referencias a la sede, profesor y tipo de instrumento asociados.
+Cada documento dentro de la colección cursos representa una clase o programa musical con información clave como su nombre, nivel,descripcion, duración en horas,  y las referencias a profesor y al tipo de instrumento asociados.
 
 Para registrar estos datos, se utiliza el método insertMany(), que permite agregar varios cursos al mismo tiempo, optimizando el proceso de insersiones.
-Los campos sede_id, profesor_id y tipo_instrumento_id establecen relaciones directas con las colecciones sedes, profesores y tipos_instrumento, garantizando la integridad referencial entre las diferentes colleciones.
+Los campos se profesor_id y tipo_instrumento_id establecen relaciones directas con las colecciones  profesores y tipos_instrumento, garantizando la integridad referencial entre las diferentes coleciones.
 
 La información registrada en esta colección permite a la academia organizar su oferta académica, controlar cupos disponibles, y mantener una relación clara entre los cursos, los profesores que los dictan y los instrumentos utilizados.
-El resultado de esta operación se almacena en la constante cursos, que contiene los identificadores únicos (insertedIds) generados para cada curso.
+El resultado se guarda en la constante cursos, la cual permite guardar el id de cada curo registrado
+ya que queresmos usarlas mas adelante para poder llenar los campos de otras colleciones que piden el id de cursos.
 
 ```js
 // ====================== CURSOS (15 — 5 por sede) ======================
@@ -1719,22 +1719,10 @@ const cursos = db.cursos.insertMany([
 ### Inserción de Datos en inscripciones
 
 En esta sección se realiza la inserción de los registros de inscripciones en la colección inscripciones.
-Cada documento representa el proceso mediante el cual un estudiante se matricula en un curso específico, asociando la información del profesor, la sede donde se dicta el curso, la fecha de inscripción y el costo correspondiente.
+Cada documento representa el proceso mediante el cual un estudiante se matricula en un curso específico, asociando la información de la coleccion sede_curso, la fecha de inscripción, el costo correspondiente, la forma de pago y el estado.
 
 Para registrar estos datos se utiliza el método insertMany(), que permite insertar múltiples inscripciones de manera simultánea, agilizando el proceso de insertar.
 Cada campo cumple una función específica:
-
-**estudiante_id** conecta la inscripción con el estudiante que realiza el registro.
-
-**curso_id** identifica el curso al que se inscribe.
-
-**sede_id** indica la sede donde se llevará a cabo el curso.
-
-**profesor_id** referencia al docente responsable del curso.
-
-**fecha_inscripcion** guarda la fecha exacta en que el estudiante realizó la inscripción.
-
-**costo** almacena el valor pagado por el curso.
 
 Gracias a esta estructura, la colección inscripciones permite  mantener un control organizado de los estudiantes matriculados, sus cursos asignados, y la información administrativa relacionada con cada proceso de inscripción.
 Estos datos podrian servir como base  validar cupos disponibles y gestionar la relación entre cursos, profesores y alumnos.
