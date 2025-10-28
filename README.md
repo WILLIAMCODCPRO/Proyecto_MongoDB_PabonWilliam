@@ -2023,11 +2023,11 @@ const usuarios = db.usuarios.insertMany([
 ### Inserción de Datos en Reservas
 
 El siguiente fragmento de código inserta varios registros en la colección reservas de la base de datos Campus Music.
-Cada documento representa las reservas de instrumentos realizadas por los estudiantes , incluye el nombre, correo, contraseña, el rol y en que fehca fue creado.
+Cada documento representa las reservas de instrumentos realizadas por los estudiantes , incluye la fehca de reserva, la fecha de devolucion, y las referencias de las colecciones instrumentos y estudiantes.
 
 Para realizar la inserción se utiliza el método insertMany(), que permite agregar varios documentos al mismo tiempo.
-El resultado se guarda en la constante usuarios la cual permite guardar el id de cada insercion de usuarios
-ya que queresmos usarlas mas adelante para poder llenar los campos de otras coleciones que piden el id de los usuarios.
+El resultado se guarda en la constante reserva la cual permite guardar el id de cada reserva realizada
+ya que queresmos usarlas mas adelante para poder llenar los campos de otras coleciones que piden el id de reservas.
 
 ```js
 // ====================== RESERVAS (10) ======================
