@@ -1199,13 +1199,14 @@ La colección **USUARIOS** está en **Tercera Forma Normal (3FN)**, garantizando
 erDiagram
     direction TB
     ESTUDIANTES {
-        string _id PK
-        string nombre
-        string documento
-        string contacto
-        string nivel_musical ENUM(básico, intermedio, avanzado)
+        string _id PK ""
+        string nombre ""
+        string documento ""
+        string contacto ""
+        string nivel_musical "enum: ['básico', 'intermedio', 'avanzado']"
     }
 ```
+
  #### Descripcion tecnica 
 
 Sí, la entidad **ESTUDIANTES** cumple con la **Tercera Forma Normal (3FN)** porque:  
@@ -1219,7 +1220,8 @@ Sí, la entidad **ESTUDIANTES** cumple con la **Tercera Forma Normal (3FN)** por
 La colección **ESTUDIANTES** está en **Tercera Forma Normal (3FN)**, garantizando una estructura clara, sin dependencias transitivas ni duplicaciones de información.  
 
  #### Gráfica SEDES
- ```erDiagram
+```mermaid
+erDiagram
     direction TB
     SEDES {
         string _id PK ""
@@ -1227,6 +1229,7 @@ La colección **ESTUDIANTES** está en **Tercera Forma Normal (3FN)**, garantiza
         string direccion ""
         int capacidad ""
     }
+
 ```
 
  #### Descripcion tecnica 
@@ -1242,8 +1245,9 @@ La colección **SEDES** está en **Tercera Forma Normal (3FN)**, asegurando que 
 
  #### Gráfica PROFESORES
 
-```erDiagram
-    direction TB
+```mermaid
+erDiagram
+	direction TB
     PROFESORES {
         string _id PK ""
         string nombre ""
@@ -1251,6 +1255,7 @@ La colección **SEDES** está en **Tercera Forma Normal (3FN)**, asegurando que 
         int experiencia_anios ""
         string contacto ""
     }
+
 ```
  #### Descripcion tecnica 
 Sí, la entidad **PROFESORES** cumple con la **Tercera Forma Normal (3FN)** porque:  
@@ -1265,7 +1270,8 @@ La colección **PROFESORES** se encuentra en **Tercera Forma Normal (3FN)**, ase
 
  #### Gráfica INSTRUMENTOS
 
-```erDiagram
+```mermaid
+erDiagram
     direction TB
     INSTRUMENTOS {
         string _id PK ""
@@ -1292,7 +1298,8 @@ La colección **INSTRUMENTOS** está en **Tercera Forma Normal (3FN)**, garantiz
 
  #### Gráfica CURSOS
 
- ```erDiagram
+```mermaid
+erDiagram
     direction TB
     CURSOS {
         string _id PK ""
@@ -1303,11 +1310,12 @@ La colección **INSTRUMENTOS** está en **Tercera Forma Normal (3FN)**, garantiz
         string profesor_id FK "ref -> PROFESORES._id"
     }
 
-   ```
+```
  #### Descripcion tecnica 
 
 #### Gráfica SEDE_CURSO
-```erDiagram
+ ```mermaid
+erDiagram
     direction TB
     SEDE_CURSO {
         string _id PK ""
@@ -1318,13 +1326,15 @@ La colección **INSTRUMENTOS** está en **Tercera Forma Normal (3FN)**, garantiz
         int cupos_totales ""
         int cupos_disponibles ""
     }
-  ```
+
+```
 
  #### Descripcion tecnica 
 
 #### Gráfica INSCRIPCIONES
 
-```erDiagram
+```mermaid
+erDiagram
     direction TB
     INSCRIPCIONES {
         string _id PK ""
@@ -1334,12 +1344,12 @@ La colección **INSTRUMENTOS** está en **Tercera Forma Normal (3FN)**, garantiz
         double costo ""
     }
 ```
-
 #### Descripcion tecnica 
 
 #### Gráfica RESERVAS_INSTRUMENTOS
 
-```erDiagram
+```mermaid
+erDiagram
     direction TB
     RESERVAS_INSTRUMENTOS {
         string _id PK ""
@@ -1354,19 +1364,22 @@ La colección **INSTRUMENTOS** está en **Tercera Forma Normal (3FN)**, garantiz
 
 #### Gráfica CATEGORIAS_INSTRUMENTO
 
-```erDiagram
+ ```mermaid
+erDiagram
     direction TB
     CATEGORIAS_INSTRUMENTO {
         string _id PK ""
         string nombre ""
     }
+
 ```
 
 #### Descripcion tecnica 
 
 #### Gráfica TIPOS_INSTRUMENTO
 
-```erDiagram
+```mermaid
+erDiagram
     direction TB
     TIPOS_INSTRUMENTO {
         string _id PK ""
