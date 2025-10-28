@@ -2630,6 +2630,64 @@ db.inscripciones.aggregate([
 ```
 Esta agregación tiene como finalidad generar el historial de cursos de un estudiante específico, mostrando la información completa sobre las inscripciones que ha realizado. En primer lugar, se aplica $match para filtrar los registros de la colección inscripciones y obtener únicamente aquellos que correspondan al estudiante cuyo identificador se especifica. Luego, mediante $lookup, se realiza una unión con la colección sede_curso para vincular cada inscripción con el curso y la sede donde fue realizada. Con $unwind, se descompone el arreglo obtenido para trabajar con los datos de cada inscripción de forma individual. A continuación, se ejecuta otro $lookup con la colección cursos para obtener el nombre y nivel del curso al que el estudiante se inscribió, seguido de un nuevo $unwind que organiza los resultados. Posteriormente, se hace una unión con la colección profesores mediante otro $lookup, lo que permite añadir la información del docente responsable de cada curso, y nuevamente se usa $unwind para dejar un solo registro por profesor. Después, se realiza un último $lookup con la colección sedes para obtener la ciudad o ubicación donde el estudiante tomó cada curso, complementado también con $unwind para estructurar correctamente los datos. Finalmente, la etapa $project selecciona los campos que se mostrarán en el resultado, incluyendo la fecha de inscripción, la ciudad de la sede, el nombre del curso, el profesor encargado, el nivel y el costo del curso. Para concluir, se utiliza $sort para ordenar los registros del historial en orden descendente según la fecha, mostrando primero las inscripciones más recientes.
 
+### Octava agregacion
+
+```js
+//  Detectar cursos que excedieron el cupo permitido
+
+db.inscripciones.aggregate([
+  {
+    $lookup: {
+      from: "sede_curso",
+      localField: "sede_curso_id",
+      foreignField: "_id",
+      as: "sede_curso"
+    }
+  },
+  {
+    $unwind: "$sede_curso"
+  },
+  {
+    $group: {
+      _id: "$sede_curso._id",
+      inscripciones_count: {
+        $sum: 1
+      },
+      cupos_totales: {
+        $first: "$sede_curso.cupos_totales"
+      }
+    }
+  },
+  {
+    $match: {
+      $expr: {
+        $gt: [
+          "$inscripciones_count",
+          "$cupos_totales"
+        ]
+      }
+    }
+  },
+  {
+    $lookup: {
+      from: "cursos",
+      localField: "_id",
+      foreignField: "_id",
+      as: "curso"
+    }
+  },
+  {
+    $project: {
+      _id: 0,
+      sede_curso_id: "$_id",
+      inscripciones_count: 1,
+      cupos_totales: 1
+    }
+  }
+]);
+```
+Esta agregación tiene como objetivo detectar los cursos que han superado el número de cupos permitidos, es decir, aquellos en los que la cantidad de estudiantes inscritos excede la capacidad establecida. En primer lugar, se utiliza $lookup para unir la colección inscripciones con sede_curso, lo que permite obtener la información completa de cada curso y su sede asociada. Luego, mediante $unwind, se descompone el arreglo resultante para analizar cada registro de inscripción de forma individual. A continuación, se aplica $group para agrupar los datos por curso y calcular dos valores importantes: el número total de inscripciones realizadas (inscripciones_count) y el número total de cupos disponibles (cupos_totales), usando las operaciones $sum y $first respectivamente. Posteriormente, con $match, se filtran aquellos cursos en los que la cantidad de inscripciones es mayor que el número de cupos permitidos, utilizando la expresión $expr y el operador $gt para realizar la comparación entre ambos valores. Después, se ejecuta otro $lookup para enlazar esta información con la colección cursos, con el propósito de identificar el curso específico que excedió su capacidad. Finalmente, la etapa $project selecciona los campos que se mostrarán en el resultado: el identificador del curso-sede, el número de inscripciones registradas y el total de cupos asignados.
+
 ## Creacion de roles
 
 La creación de roles en MongoDB es el proceso mediante el cual se definen conjuntos personalizados de permisos que determinan las acciones que un usuario puede realizar dentro de la base de datos. Cada rol agrupa privilegios específicos, los cuales se aplican a recursos concretos como bases de datos, colecciones o incluso comandos administrativos. Esto permite implementar un control de acceso más preciso y seguro, garantizando que cada usuario tenga únicamente los permisos necesarios para cumplir con sus funciones. Además de los roles predeterminados que ofrece MongoDB, como read, readWrite o dbAdmin, los administradores pueden crear roles personalizados para adaptarse a las necesidades particulares de una aplicación o entorno. Estos roles pueden luego asignarse a uno o varios usuarios mediante comandos como createUser o grantRolesToUser, facilitando la gestión de permisos de forma centralizada y escalable dentro del sistema.
