@@ -2532,6 +2532,65 @@ db.reservas_instrumentos.aggregate([
 ```
 Esta agregación tiene como propósito determinar qué instrumento es el más reservado. En primer lugar, se utiliza $group para agrupar todos los registros de la colección reservas_instrumentos según el identificador del instrumento, contando el número total de reservas realizadas para cada uno mediante $sum. Luego, con $sort, se ordenan los resultados en orden descendente, de modo que los instrumentos con más reservas aparezcan primero. Posteriormente, se aplica $limit para conservar únicamente el instrumento con el mayor número de reservas, es decir, el más solicitado. A continuación, mediante $lookup, se realiza una unión con la colección instrumentos, lo que permite acceder a la información completa del instrumento correspondiente, como su marca, modelo y estado. Con $unwind, se descompone el arreglo resultante para trabajar con un solo documento por instrumento. Finalmente, la etapa $project selecciona los campos que se mostrarán en el resultado: el nombre del instrumento (combinando marca y modelo), su estado actual y el total de reservas. El resultado final muestra de forma clara y resumida cuál es el instrumento más reservado, junto con sus características y la cantidad total de veces que ha sido solicitado.
 
+### Sexta agregacion
+
+```js
+//  Historial de cursos de un estudiante
+
+db.inscripciones.aggregate([
+  { $match: { estudiante_id: ObjectId("ID_DEL_ESTUDIANTE_AQUI") } },
+  {
+    $lookup: {
+      from: "sede_curso",
+      localField: "sede_curso_id",
+      foreignField: "_id",
+      as: "sede_curso"
+    }
+  },
+  { $unwind: "$sede_curso" },
+  {
+    $lookup: {
+      from: "cursos",
+      localField: "sede_curso.curso_id",
+      foreignField: "_id",
+      as: "curso"
+    }
+  },
+  { $unwind: "$curso" },
+  {
+    $lookup: {
+      from: "profesores",
+      localField: "curso.profesor_id",
+      foreignField: "_id",
+      as: "profesor"
+    }
+  },
+  { $unwind: "$profesor" },
+  {
+    $lookup: {
+      from: "sedes",
+      localField: "sede_curso.sede_id",
+      foreignField: "_id",
+      as: "sede"
+    }
+  },
+  { $unwind: "$sede" },
+  {
+    $project: {
+      _id: 0,
+      fecha: "$fecha_inscripcion",
+      sede: "$sede.ciudad",
+      curso: "$curso.nombre",
+      profesor: "$profesor.nombre",
+      nivel: "$curso.nivel",
+      costo: "$costo"
+    }
+  },
+  { $sort: { fecha: -1 } }
+]);
+```
+Esta agregación tiene como finalidad generar el historial de cursos de un estudiante específico, mostrando la información completa sobre las inscripciones que ha realizado. En primer lugar, se aplica $match para filtrar los registros de la colección inscripciones y obtener únicamente aquellos que correspondan al estudiante cuyo identificador se especifica. Luego, mediante $lookup, se realiza una unión con la colección sede_curso para vincular cada inscripción con el curso y la sede donde fue realizada. Con $unwind, se descompone el arreglo obtenido para trabajar con los datos de cada inscripción de forma individual. A continuación, se ejecuta otro $lookup con la colección cursos para obtener el nombre y nivel del curso al que el estudiante se inscribió, seguido de un nuevo $unwind que organiza los resultados. Posteriormente, se hace una unión con la colección profesores mediante otro $lookup, lo que permite añadir la información del docente responsable de cada curso, y nuevamente se usa $unwind para dejar un solo registro por profesor. Después, se realiza un último $lookup con la colección sedes para obtener la ciudad o ubicación donde el estudiante tomó cada curso, complementado también con $unwind para estructurar correctamente los datos. Finalmente, la etapa $project selecciona los campos que se mostrarán en el resultado, incluyendo la fecha de inscripción, la ciudad de la sede, el nombre del curso, el profesor encargado, el nivel y el costo del curso. Para concluir, se utiliza $sort para ordenar los registros del historial en orden descendente según la fecha, mostrando primero las inscripciones más recientes.
+
 ## Creacion de roles
 
 La creación de roles en MongoDB es el proceso mediante el cual se definen conjuntos personalizados de permisos que determinan las acciones que un usuario puede realizar dentro de la base de datos. Cada rol agrupa privilegios específicos, los cuales se aplican a recursos concretos como bases de datos, colecciones o incluso comandos administrativos. Esto permite implementar un control de acceso más preciso y seguro, garantizando que cada usuario tenga únicamente los permisos necesarios para cumplir con sus funciones. Además de los roles predeterminados que ofrece MongoDB, como read, readWrite o dbAdmin, los administradores pueden crear roles personalizados para adaptarse a las necesidades particulares de una aplicación o entorno. Estos roles pueden luego asignarse a uno o varios usuarios mediante comandos como createUser o grantRolesToUser, facilitando la gestión de permisos de forma centralizada y escalable dentro del sistema.
