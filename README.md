@@ -264,7 +264,7 @@ Atributos:
 ---
 
 ### INSTRUMENTOS  
-Representa los 
+Representa los Instrumentos que hay 
 
 Atributos:  
 - **_id:** Identificador único del instrumento (PK).  
@@ -290,7 +290,7 @@ Atributos:
 ---
 
 ### RESERVAS_INSTRUMENTOS  
-Representa las reservas de istrumentos que realiza los estudiantes
+Representa las reservas de instrumentos que realiza los estudiantes
 
 Atributos:  
 - **_id:** Identificador único de la reserva (PK).  
@@ -588,6 +588,8 @@ erDiagram
 	}
 
 ```
+
+
 #### Descripción Técnica
 
 
@@ -598,10 +600,126 @@ Sí, **cumple con la Primera Forma Normal (1FN)**, porque:
 - Cada registro es **único** gracias al campo **_id** (clave primaria).  
 - Las referencias **sede_id** y **estudiante_id** se manejan como **ObjectId únicos**, no como arreglos.  
 
-✅ **Conclusión:** La colección **USUARIOS** está en **1FN**.
+**Conclusión:** La colección **USUARIOS** está en **1FN**.
 
+#### Grafica Profesores
+
+```mermaid
+erDiagram
+	direction TB
+    PROFESORES {
+        string _id PK ""
+        string nombre ""
+        string especialidad ""
+        int experiencia_anios ""
+        string contacto ""
+    }
+
+```
+
+
+#### Descripción Técnica
+
+
+
+Sí, **cumple con la Primera Forma Normal (1FN)**, porque:
+
+- Todos los atributos son **atómicos** y almacenan un único valor por campo.  
+- No existen **campos compuestos** ni listas de valores repetidos.  
+- Cada documento está identificado de forma única mediante el campo **_id** (clave primaria).  
+- Los campos como **nombre**, **especialidad**, **experiencia_anios** y **contacto** son independientes y no presentan dependencias internas.
+
+ **Conclusión:** La colección **PROFESORES** está en **1FN**, con todos sus valores definidos de manera individual y sin redundancia estructural.
+
+
+ #### Grafica Sedes
+
+```mermaid
+erDiagram
+    direction TB
+    SEDES {
+        string _id PK ""
+        string ciudad ""
+        string direccion ""
+        int capacidad ""
+    }
+
+```
+
+ #### Descripción Técnica
+
+
+Sí, **cumple con la Primera Forma Normal (1FN)**, porque:
+
+- Todos los campos almacenan **valores atómicos**, sin listas ni grupos repetitivos.  
+- Cada sede se identifica de manera única mediante el campo **_id** (clave primaria).  
+- Los atributos **ciudad**, **direccion** y **capacidad** son independientes entre sí y no contienen estructuras anidadas.  
+
+ **Conclusión:** La colección **SEDES** está en **1FN**, manteniendo una estructura simple, sin redundancia ni valores múltiples por campo.
+
+
+ #### Grafica Instrumentos 
+
+```mermaid
+erDiagram
+    direction TB
+  INSTRUMENTOS {
+​    string _id PK ""  
+​    string codigo_unico "ej: 'GTR-001'"  
+​    string marca ""  
+​    string modelo ""  
+​    string estado "enum: ['disponible', 'reservado', 'en mantenimiento']"  
+​    string sede_id FK "ref -> SEDES._id"  
+​    string tipo_id FK "ref -> TIPOS_INSTRUMENTO._id"  
+  }
+
+```
+ #### Descripcion tecnica 
+
+ 
+Sí, **cumple con la Primera Forma Normal (1FN)**, porque:
+
+- Todos los atributos contienen **valores atómicos**, sin listas ni grupos repetitivos.  
+- No existen **campos multivaluados** ni estructuras anidadas.  
+- Cada documento se identifica de forma única mediante el campo **_id** (clave primaria).  
+- Las referencias **sede_id** y **tipo_id** se representan mediante **ObjectId individuales**, garantizando independencia y consistencia.  
+- El campo **estado** usa un **enum**, lo que asegura valores únicos y válidos.
+
+ **Conclusión:** La colección **INSTRUMENTOS** está en **1FN**, con una estructura uniforme y campos atómicos correctamente definidos.
+
+ #### Grafica CURSOS
+
+```mermaid
+erDiagram
+    direction TB
+    CURSOS {
+        string _id PK ""
+        string nombre ""
+        string nivel "enum: ['básico', 'intermedio', 'avanzado']"
+        int duracion_horas ""
+        string tipo_instrumento_id FK "ref -> TIPOS_INSTRUMENTO._id"
+        string profesor_id FK "ref -> PROFESORES._id"
+    }
+
+```
+#### Descripcion tecnica 
+
+
+Sí, **cumple con la Primera Forma Normal (1FN)**, porque:
+
+- Todos los atributos son **atómicos** y almacenan un único valor por campo.  
+- No hay **listas** ni **campos repetitivos** dentro del documento.  
+- Cada curso se identifica de forma única mediante el campo **_id** (clave primaria).  
+- Los campos **tipo_instrumento_id** y **profesor_id** se manejan como **ObjectId únicos**, asegurando referencias individuales.  
+- El campo **nivel** utiliza un **enum** que controla los valores permitidos, evitando inconsistencias.
+
+ **Conclusión:** La colección **CURSOS** está en **1FN**, ya que todos sus campos son indivisibles y cumplen con los principios de atomicidad.
 
 ### Segunda Forma Normal (2FN)
+
+
+
+
 
 
 
@@ -670,6 +788,7 @@ La base de datos se denomina **`campus_music`**, y centraliza toda la informaci�
 ### Código
 
 
+```Js
 use("campus_music");
 //
 // Colección: usuarios
@@ -960,6 +1079,7 @@ db.createCollection("tipos_instrumento", {
 });
 db.tipos_instrumento.createIndex({ nombre_tipo: 1, categoria_id: 1 }, { unique: true, name: "u_tipo_categoria" });
 
+```
 
 ### Descripción Técnica
 
