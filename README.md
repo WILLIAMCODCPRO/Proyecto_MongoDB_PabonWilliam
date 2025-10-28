@@ -607,15 +607,13 @@ Sí, **cumple con la Primera Forma Normal (1FN)**, porque:
 ```mermaid
 erDiagram
 	direction TB
-PROFESORES {
-
-​    string _id PK ""  
-​    string nombre ""  
-​    string especialidad ""  
-​    int experiencia_anios ""  
-​    string contacto ""  
-
-  }
+    PROFESORES {
+        string _id PK ""
+        string nombre ""
+        string especialidad ""
+        int experiencia_anios ""
+        string contacto ""
+    }
 
 ```
 
@@ -638,18 +636,13 @@ Sí, **cumple con la Primera Forma Normal (1FN)**, porque:
 
 ```mermaid
 erDiagram
-	direction TB
-  SEDES {
-
-​    string _id PK ""  
-
-​    string ciudad ""  
-
-​    string direccion ""  
-
-​    int capacidad ""  
-
-  }
+    direction TB
+    SEDES {
+        string _id PK ""
+        string ciudad ""
+        string direccion ""
+        int capacidad ""
+    }
 
 ```
 
