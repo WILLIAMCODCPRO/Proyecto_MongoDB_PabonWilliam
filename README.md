@@ -116,7 +116,7 @@ Tabla de Contenidos
 
 El presente documento tiene como propósito exponer el proceso de análisis, diseño y planificación de la base de datos para Campus Music, un sistema orientado a optimizar la gestión de información relacionada con profesores, estudiantes, cursos, sedes e instrumentos. Este proyecto busca ofrecer una solución estructurada y eficiente para el manejo de los datos.
 
-A lo largo del documento se describen las etapas que conforman el desarrollo de la base de datos, desde la elaboración de los modelos conceptuales y lógicos hasta el modelo fisico asi nos aseguraremos de que halla una base solida que permita lamcenar los datos de manera adecuada.
+Para la creación de esta base de datos se optó por utilizar MongoDB, debido a su flexibilidad y capacidad para manejar grandes volúmenes de información de manera eficiente. A lo largo del documento se describen las etapas que conforman el desarrollo de la base de datos, desde la elaboración de los modelos conceptual y lógico hasta la definición del modelo físico. De esta forma, se garantiza una base sólida que permita almacenar y gestionar los datos de manera adecuada.
 # 
 
 # 
@@ -2345,6 +2345,406 @@ const reservas = db.reservas_instrumentos.insertMany([
 ]);
 ```
 
+## Agregaciones
+
+En MongoDB, una agregación  sirve para procesar y analizar datos dentro de una colección, permitiendo realizar operaciones complejas como filtrado, agrupación, conteo, cálculos o transformaciones.
+
+A continuación, se documentan las agregaciones implementadas en nuestra base de datos.
+
+### Primera agregacion
+
+```js
+// ¿Cuántos estudiantes se inscribieron por sede en el último mes?
+
+db.inscripciones.aggregate([
+  {
+    $match: {
+      fecha_inscripcion: {
+        $gte: new Date(new Date().setMonth(new Date().getMonth() - 1))
+      }
+    }
+  },
+  {
+    $lookup: {
+      from: "sede_curso",
+      localField: "sede_curso_id",
+      foreignField: "_id",
+      as: "sede_curso"
+    }
+  },
+  { $unwind: "$sede_curso" },
+  {
+    $group: {
+      _id: "$sede_curso.sede_id",
+      total_estudiantes: { $sum: 1 }
+    }
+  },
+  {
+    $lookup: {
+      from: "sedes",
+      localField: "_id",
+      foreignField: "_id",
+      as: "sede"
+    }
+  },
+  { $unwind: "$sede" },
+  {
+    $project: {
+      _id: 0,
+      sede: "$sede.ciudad",
+      total_estudiantes: 1
+    }
+  }
+]);
+```
+Esta agregación tiene como objetivo determinar cuántos estudiantes se inscribieron en cada sede durante el último mes. En primer lugar, se aplica la etapa $match para filtrar únicamente las inscripciones cuya fecha sea del último mes. Luego, mediante $lookup, se vincula la colección inscripciones con sede_curso, lo que permite obtener los datos de la sede y el curso asociados a cada registro. A continuación, con $unwind, se descompone el arreglo resultante para que cada documento tenga la información completa de una sola sede y curso. Posteriormente, se utiliza $group para agrupar los registros por sede y calcular el número total de estudiantes inscritos en cada una. Después, con un nuevo $lookup, se relaciona esta información con la colección sedes para obtener los datos específicos de cada sede, como su ciudad. Mediante otro $unwind, se organiza la información para facilitar su proyección. Finalmente, la etapa $project muestra únicamente los campos relevantes la ciudad de la sede y el total de estudiantes
+
+### Segunda agregacion
+
+```js
+// ¿Cuáles son los cursos más demandados en cada sede?
+
+db.inscripciones.aggregate([
+  {
+    $lookup: {
+      from: "sede_curso",
+      localField: "sede_curso_id",
+      foreignField: "_id",
+      as: "sede_curso"
+    }
+  },
+  { $unwind: "$sede_curso" },
+  {
+    $lookup: {
+      from: "cursos",
+      localField: "sede_curso.curso_id",
+      foreignField: "_id",
+      as: "curso"
+    }
+  },
+  { $unwind: "$curso" },
+  {
+    $group: {
+      _id: {
+        sede: "$sede_curso.sede_id",
+        curso: "$curso.nombre"
+      },
+      total_inscripciones: { $sum: 1 }
+    }
+  },
+  { $sort: { "_id.sede": 1, total_inscripciones: -1 } },
+  {
+    $group: {
+      _id: "$_id.sede",
+      curso_mas_demandado: { $first: "$_id.curso" },
+      inscripciones: { $first: "$total_inscripciones" }
+    }
+  },
+  {
+    $lookup: {
+      from: "sedes",
+      localField: "_id",
+      foreignField: "_id",
+      as: "sede"
+    }
+  },
+  { $unwind: "$sede" },
+  {
+    $project: {
+      _id: 0,
+      sede: "$sede.ciudad",
+      curso_mas_demandado: 1,
+      inscripciones: 1
+    }
+  }
+]);
+```
+Esta agregación tiene como propósito identificar cuáles son los cursos más demandados en cada sede. En primer lugar, se utiliza $lookup para unir la colección inscripciones con sede_curso, lo que permite obtener los datos del curso y la sede relacionados con cada inscripción. Luego, mediante $unwind, se descompone el arreglo resultante para trabajar con cada registro de manera individual. A continuación, se realiza otro $lookup que enlaza la información con la colección cursos, obteniendo así el nombre del curso correspondiente a cada inscripción, seguido de otro $unwind para aplanar la estructura de datos. Posteriormente, se aplica $group para agrupar las inscripciones según la sede y el curso, calculando con $sum el total de inscripciones de cada curso por sede. Después, con $sort, se ordenan los resultados primero por sede y luego por el número de inscripciones en orden descendente, de manera que el curso más popular quede en primer lugar. En la siguiente etapa, $group se utiliza nuevamente para conservar únicamente el curso con mayor número de inscripciones por sede. Luego, se ejecuta otro $lookup para unir los datos con la colección sedes y así obtener la ciudad correspondiente a cada una. Con $unwind, se organiza la información, y finalmente, la etapa $project selecciona los campos que se mostrarán en el resultado: la ciudad de la sede, el nombre del curso más demandado y el número total de inscripciones. 
+
+### Tercera agregacion
+
+```js
+//  ¿Cuál es el ingreso total generado por inscripciones en cada sede?
+
+db.inscripciones.aggregate([
+  {
+    $lookup: {
+      from: "sede_curso",
+      localField: "sede_curso_id",
+      foreignField: "_id",
+      as: "sede_curso"
+    }
+  },
+  { $unwind: "$sede_curso" },
+  {
+    $group: {
+      _id: "$sede_curso.sede_id",
+      ingreso_total: { $sum: "$costo" }
+    }
+  },
+  {
+    $lookup: {
+      from: "sedes",
+      localField: "_id",
+      foreignField: "_id",
+      as: "sede"
+    }
+  },
+  { $unwind: "$sede" },
+  {
+    $project: {
+      _id: 0,
+      sede: "$sede.ciudad",
+      ingreso_total: 1
+    }
+  }
+]);
+```
+Esta agregación tiene como finalidad calcular el ingreso total generado por las inscripciones en cada sede. En primer lugar, se utiliza $lookup para unir la colección inscripciones con sede_curso, lo que permite relacionar cada inscripción con la sede y el curso correspondientes. Luego, mediante $unwind, se descompone el arreglo resultante para que cada documento contenga los datos completos de una sola inscripción y su respectiva sede. Posteriormente, se aplica $group para agrupar las inscripciones por sede y calcular el ingreso total utilizando $sum sobre el campo costo, que representa el valor pagado por cada inscripción. A continuación, se realiza otro $lookup para enlazar esta información con la colección sedes, con el fin de obtener el nombre o la ciudad correspondiente a cada sede. Con $unwind, se organiza nuevamente la información para que cada registro quede individualizado. Finalmente, en la etapa $project, se seleccionan los campos que se mostrarán en el resultado: la ciudad de la sede y el ingreso total obtenido. 
+
+### Cuarta agregacion
+
+```js
+//  ¿Qué profesor tiene más estudiantes asignados?
+
+db.inscripciones.aggregate([
+  {
+    $lookup: {
+      from: "sede_curso",
+      localField: "sede_curso_id",
+      foreignField: "_id",
+      as: "sede_curso"
+    }
+  },
+  { $unwind: "$sede_curso" },
+  {
+    $lookup: {
+      from: "cursos",
+      localField: "sede_curso.curso_id",
+      foreignField: "_id",
+      as: "curso"
+    }
+  },
+  { $unwind: "$curso" },
+  {
+    $group: {
+      _id: "$curso.profesor_id",
+      total_estudiantes: { $sum: 1 }
+    }
+  },
+  { $sort: { total_estudiantes: -1 } },
+  { $limit: 1 },
+  {
+    $lookup: {
+      from: "profesores",
+      localField: "_id",
+      foreignField: "_id",
+      as: "profesor"
+    }
+  },
+  { $unwind: "$profesor" },
+  {
+    $project: {
+      _id: 0,
+      profesor: "$profesor.nombre",
+      especialidad: "$profesor.especialidad",
+      total_estudiantes: 1
+    }
+  }
+]);
+```
+Esta agregación tiene como objetivo identificar qué profesor tiene la mayor cantidad de estudiantes asignados. En primer lugar se utiliza $lookup para unir la colección inscripciones con sede_curso, lo que permite relacionar cada inscripción con el curso y la sede correspondientes. Luego, mediante $unwind, se descompone el arreglo obtenido para trabajar cada registro de forma individual. A continuación, se realiza otro $lookup para enlazar la información con la colección cursos, con el fin de acceder a los datos del curso y, en particular, al identificador del profesor responsable. Nuevamente, con $unwind se organiza la información para facilitar su análisis. Posteriormente, se aplica $group para agrupar las inscripciones según el profesor y calcular el total de estudiantes asignados a cada uno utilizando $sum. Después, con $sort, se ordenan los resultados de forma descendente según el número de estudiantes, y con $limit, se selecciona únicamente el profesor con el valor más alto, es decir, el que tiene más estudiantes. En el siguiente paso, se ejecuta un nuevo $lookup para unir los datos obtenidos con la colección profesores, lo que permite recuperar el nombre y la especialidad del docente correspondiente Luego mediante $unwind, se descompone el resultado para dejar un documento por profesor. Finalmente, con $project, se muestran únicamente los campos relevantes: el nombre del profesor, su especialidad y el total de estudiantes asignados. 
+
+### Quinta agregacion
+
+```js
+//  ¿Qué instrumento es el más reservado?
+
+db.reservas_instrumentos.aggregate([
+  {
+    $group: {
+      _id: "$instrumento_id",
+      total_reservas: { $sum: 1 }
+    }
+  },
+  { $sort: { total_reservas: -1 } },
+  { $limit: 1 },
+  {
+    $lookup: {
+      from: "instrumentos",
+      localField: "_id",
+      foreignField: "_id",
+      as: "instrumento"
+    }
+  },
+  { $unwind: "$instrumento" },
+  {
+    $project: {
+      _id: 0,
+      instrumento: { $concat: ["$instrumento.marca", " ", "$instrumento.modelo"] },
+      estado: "$instrumento.estado",
+      total_reservas: 1
+    }
+  }
+]);
+```
+Esta agregación tiene como propósito determinar qué instrumento es el más reservado. En primer lugar, se utiliza $group para agrupar todos los registros de la colección reservas_instrumentos según el identificador del instrumento, contando el número total de reservas realizadas para cada uno mediante $sum. Luego, con $sort, se ordenan los resultados en orden descendente, de modo que los instrumentos con más reservas aparezcan primero. Posteriormente, se aplica $limit para conservar únicamente el instrumento con el mayor número de reservas, es decir, el más solicitado. A continuación, mediante $lookup, se realiza una unión con la colección instrumentos, lo que permite acceder a la información completa del instrumento correspondiente, como su marca, modelo y estado. Con $unwind, se descompone el arreglo resultante para trabajar con un solo documento por instrumento. Finalmente, la etapa $project selecciona los campos que se mostrarán en el resultado: el nombre del instrumento (combinando marca y modelo), su estado actual y el total de reservas. El resultado final muestra de forma clara y resumida cuál es el instrumento más reservado, junto con sus características y la cantidad total de veces que ha sido solicitado.
+
+### Sexta agregacion
+
+```js
+//  Listar los cursos actualmente en ejecución en cada sede
+
+db.sede_curso.aggregate([
+  { $match: { cupos_disponibles: { $gt: 0 } } },
+  {
+    $lookup: {
+      from: "cursos",
+      localField: "curso_id",
+      foreignField: "_id",
+      as: "curso"
+    }
+  },
+  { $unwind: "$curso" },
+  {
+    $lookup: {
+      from: "sedes",
+      localField: "sede_id",
+      foreignField: "_id",
+      as: "sede"
+    }
+  },
+  { $unwind: "$sede" },
+  {
+    $project: {
+      _id: 0,
+      sede: "$sede.ciudad",
+      curso: "$curso.nombre",
+      nivel: "$curso.nivel",
+      cupos_disponibles: 1,
+      horario: 1
+    }
+  }
+]);
+```
+Esta agregación tiene como propósito listar los cursos que se encuentran actualmente en ejecución en cada sede, mostrando información relevante sobre su disponibilidad y características. En primer lugar, se aplica $match para filtrar los documentos de la colección sede_curso, seleccionando únicamente aquellos cursos que aún tienen cupos disponibles mayores que cero, es decir, los que siguen activos y pueden recibir estudiantes. Luego, mediante $lookup, se realiza una unión con la colección cursos para obtener los datos completos de cada curso, como su nombre y nivel. Con $unwind, se descompone el arreglo resultante para trabajar con la información de cada curso de manera individual. A continuación, se ejecuta otro $lookup para enlazar la información con la colección sedes, lo que permite conocer la sede o ciudad donde se dicta cada curso, seguido nuevamente de $unwind para estructurar los datos de forma ordenada. Finalmente, en la etapa $project, se seleccionan los campos que se mostrarán en el resultado: la ciudad de la sede, el nombre del curso, su nivel, el número de cupos disponibles y el horario correspondiente.
+
+### Septima agregacion
+
+```js
+//  Historial de cursos de un estudiante
+
+db.inscripciones.aggregate([
+  { $match: { estudiante_id: ObjectId("ID_DEL_ESTUDIANTE_AQUI") } },
+  {
+    $lookup: {
+      from: "sede_curso",
+      localField: "sede_curso_id",
+      foreignField: "_id",
+      as: "sede_curso"
+    }
+  },
+  { $unwind: "$sede_curso" },
+  {
+    $lookup: {
+      from: "cursos",
+      localField: "sede_curso.curso_id",
+      foreignField: "_id",
+      as: "curso"
+    }
+  },
+  { $unwind: "$curso" },
+  {
+    $lookup: {
+      from: "profesores",
+      localField: "curso.profesor_id",
+      foreignField: "_id",
+      as: "profesor"
+    }
+  },
+  { $unwind: "$profesor" },
+  {
+    $lookup: {
+      from: "sedes",
+      localField: "sede_curso.sede_id",
+      foreignField: "_id",
+      as: "sede"
+    }
+  },
+  { $unwind: "$sede" },
+  {
+    $project: {
+      _id: 0,
+      fecha: "$fecha_inscripcion",
+      sede: "$sede.ciudad",
+      curso: "$curso.nombre",
+      profesor: "$profesor.nombre",
+      nivel: "$curso.nivel",
+      costo: "$costo"
+    }
+  },
+  { $sort: { fecha: -1 } }
+]);
+```
+Esta agregación tiene como finalidad generar el historial de cursos de un estudiante específico, mostrando la información completa sobre las inscripciones que ha realizado. En primer lugar, se aplica $match para filtrar los registros de la colección inscripciones y obtener únicamente aquellos que correspondan al estudiante cuyo identificador se especifica. Luego, mediante $lookup, se realiza una unión con la colección sede_curso para vincular cada inscripción con el curso y la sede donde fue realizada. Con $unwind, se descompone el arreglo obtenido para trabajar con los datos de cada inscripción de forma individual. A continuación, se ejecuta otro $lookup con la colección cursos para obtener el nombre y nivel del curso al que el estudiante se inscribió, seguido de un nuevo $unwind que organiza los resultados. Posteriormente, se hace una unión con la colección profesores mediante otro $lookup, lo que permite añadir la información del docente responsable de cada curso, y nuevamente se usa $unwind para dejar un solo registro por profesor. Después, se realiza un último $lookup con la colección sedes para obtener la ciudad o ubicación donde el estudiante tomó cada curso, complementado también con $unwind para estructurar correctamente los datos. Finalmente, la etapa $project selecciona los campos que se mostrarán en el resultado, incluyendo la fecha de inscripción, la ciudad de la sede, el nombre del curso, el profesor encargado, el nivel y el costo del curso. Para concluir, se utiliza $sort para ordenar los registros del historial en orden descendente según la fecha, mostrando primero las inscripciones más recientes.
+
+### Octava agregacion
+
+```js
+//  Detectar cursos que excedieron el cupo permitido
+
+db.inscripciones.aggregate([
+  {
+    $lookup: {
+      from: "sede_curso",
+      localField: "sede_curso_id",
+      foreignField: "_id",
+      as: "sede_curso"
+    }
+  },
+  {
+    $unwind: "$sede_curso"
+  },
+  {
+    $group: {
+      _id: "$sede_curso._id",
+      inscripciones_count: {
+        $sum: 1
+      },
+      cupos_totales: {
+        $first: "$sede_curso.cupos_totales"
+      }
+    }
+  },
+  {
+    $match: {
+      $expr: {
+        $gt: [
+          "$inscripciones_count",
+          "$cupos_totales"
+        ]
+      }
+    }
+  },
+  {
+    $lookup: {
+      from: "cursos",
+      localField: "_id",
+      foreignField: "_id",
+      as: "curso"
+    }
+  },
+  {
+    $project: {
+      _id: 0,
+      sede_curso_id: "$_id",
+      inscripciones_count: 1,
+      cupos_totales: 1
+    }
+  }
+]);
+```
+Esta agregación tiene como objetivo detectar los cursos que han superado el número de cupos permitidos, es decir, aquellos en los que la cantidad de estudiantes inscritos excede la capacidad establecida. En primer lugar, se utiliza $lookup para unir la colección inscripciones con sede_curso, lo que permite obtener la información completa de cada curso y su sede asociada. Luego, mediante $unwind, se descompone el arreglo resultante para analizar cada registro de inscripción de forma individual. A continuación, se aplica $group para agrupar los datos por curso y calcular dos valores importantes: el número total de inscripciones realizadas (inscripciones_count) y el número total de cupos disponibles (cupos_totales), usando las operaciones $sum y $first respectivamente. Posteriormente, con $match, se filtran aquellos cursos en los que la cantidad de inscripciones es mayor que el número de cupos permitidos, utilizando la expresión $expr y el operador $gt para realizar la comparación entre ambos valores. Después, se ejecuta otro $lookup para enlazar esta información con la colección cursos, con el propósito de identificar el curso específico que excedió su capacidad. Finalmente, la etapa $project selecciona los campos que se mostrarán en el resultado: el identificador del curso-sede, el número de inscripciones registradas y el total de cupos asignados.
 
 ## Creacion de roles
 
