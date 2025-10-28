@@ -2497,6 +2497,41 @@ db.inscripciones.aggregate([
 ```
 Esta agregación tiene como objetivo identificar qué profesor tiene la mayor cantidad de estudiantes asignados. En primer lugar se utiliza $lookup para unir la colección inscripciones con sede_curso, lo que permite relacionar cada inscripción con el curso y la sede correspondientes. Luego, mediante $unwind, se descompone el arreglo obtenido para trabajar cada registro de forma individual. A continuación, se realiza otro $lookup para enlazar la información con la colección cursos, con el fin de acceder a los datos del curso y, en particular, al identificador del profesor responsable. Nuevamente, con $unwind se organiza la información para facilitar su análisis. Posteriormente, se aplica $group para agrupar las inscripciones según el profesor y calcular el total de estudiantes asignados a cada uno utilizando $sum. Después, con $sort, se ordenan los resultados de forma descendente según el número de estudiantes, y con $limit, se selecciona únicamente el profesor con el valor más alto, es decir, el que tiene más estudiantes. En el siguiente paso, se ejecuta un nuevo $lookup para unir los datos obtenidos con la colección profesores, lo que permite recuperar el nombre y la especialidad del docente correspondiente Luego mediante $unwind, se descompone el resultado para dejar un documento por profesor. Finalmente, con $project, se muestran únicamente los campos relevantes: el nombre del profesor, su especialidad y el total de estudiantes asignados. El resultado final presenta de manera clara y precisa qué profesor tiene más estudiantes, junto con su área de especialidad y la cantidad total de alumnos que tiene a su cargo.
 
+### Quinta agregacion
+
+```js
+//  ¿Qué instrumento es el más reservado?
+
+db.reservas_instrumentos.aggregate([
+  {
+    $group: {
+      _id: "$instrumento_id",
+      total_reservas: { $sum: 1 }
+    }
+  },
+  { $sort: { total_reservas: -1 } },
+  { $limit: 1 },
+  {
+    $lookup: {
+      from: "instrumentos",
+      localField: "_id",
+      foreignField: "_id",
+      as: "instrumento"
+    }
+  },
+  { $unwind: "$instrumento" },
+  {
+    $project: {
+      _id: 0,
+      instrumento: { $concat: ["$instrumento.marca", " ", "$instrumento.modelo"] },
+      estado: "$instrumento.estado",
+      total_reservas: 1
+    }
+  }
+]);
+```
+Esta agregación tiene como propósito determinar qué instrumento es el más reservado. En primer lugar, se utiliza $group para agrupar todos los registros de la colección reservas_instrumentos según el identificador del instrumento, contando el número total de reservas realizadas para cada uno mediante $sum. Luego, con $sort, se ordenan los resultados en orden descendente, de modo que los instrumentos con más reservas aparezcan primero. Posteriormente, se aplica $limit para conservar únicamente el instrumento con el mayor número de reservas, es decir, el más solicitado. A continuación, mediante $lookup, se realiza una unión con la colección instrumentos, lo que permite acceder a la información completa del instrumento correspondiente, como su marca, modelo y estado. Con $unwind, se descompone el arreglo resultante para trabajar con un solo documento por instrumento. Finalmente, la etapa $project selecciona los campos que se mostrarán en el resultado: el nombre del instrumento (combinando marca y modelo), su estado actual y el total de reservas. El resultado final muestra de forma clara y resumida cuál es el instrumento más reservado, junto con sus características y la cantidad total de veces que ha sido solicitado.
+
 ## Creacion de roles
 
 La creación de roles en MongoDB es el proceso mediante el cual se definen conjuntos personalizados de permisos que determinan las acciones que un usuario puede realizar dentro de la base de datos. Cada rol agrupa privilegios específicos, los cuales se aplican a recursos concretos como bases de datos, colecciones o incluso comandos administrativos. Esto permite implementar un control de acceso más preciso y seguro, garantizando que cada usuario tenga únicamente los permisos necesarios para cumplir con sus funciones. Además de los roles predeterminados que ofrece MongoDB, como read, readWrite o dbAdmin, los administradores pueden crear roles personalizados para adaptarse a las necesidades particulares de una aplicación o entorno. Estos roles pueden luego asignarse a uno o varios usuarios mediante comandos como createUser o grantRolesToUser, facilitando la gestión de permisos de forma centralizada y escalable dentro del sistema.
