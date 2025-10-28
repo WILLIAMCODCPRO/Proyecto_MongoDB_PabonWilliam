@@ -2339,7 +2339,7 @@ db.inscripciones.aggregate([
   }
 ]);
 ```
-Esta agregación tiene como objetivo determinar cuántos estudiantes se inscribieron en cada sede durante el último mes. En primer lugar, se aplica la etapa $match para filtrar únicamente las inscripciones cuya fecha sea del último mes. Luego, mediante $lookup, se vincula la colección inscripciones con sede_curso, lo que permite obtener los datos de la sede y el curso asociados a cada registro. A continuación, con $unwind, se descompone el arreglo resultante para que cada documento tenga la información completa de una sola sede y curso. Posteriormente, se utiliza $group para agrupar los registros por sede y calcular el número total de estudiantes inscritos en cada una. Después, con un nuevo $lookup, se relaciona esta información con la colección sedes para obtener los datos específicos de cada sede, como su ciudad. Mediante otro $unwind, se organiza la información para facilitar su proyección. Finalmente, la etapa $project muestra únicamente los campos relevantes —la ciudad de la sede y el total de estudiantes—, generando un resultado claro y resumido que permite visualizar cuántos estudiantes se inscribieron por sede durante el último mes.
+Esta agregación tiene como objetivo determinar cuántos estudiantes se inscribieron en cada sede durante el último mes. En primer lugar, se aplica la etapa $match para filtrar únicamente las inscripciones cuya fecha sea del último mes. Luego, mediante $lookup, se vincula la colección inscripciones con sede_curso, lo que permite obtener los datos de la sede y el curso asociados a cada registro. A continuación, con $unwind, se descompone el arreglo resultante para que cada documento tenga la información completa de una sola sede y curso. Posteriormente, se utiliza $group para agrupar los registros por sede y calcular el número total de estudiantes inscritos en cada una. Después, con un nuevo $lookup, se relaciona esta información con la colección sedes para obtener los datos específicos de cada sede, como su ciudad. Mediante otro $unwind, se organiza la información para facilitar su proyección. Finalmente, la etapa $project muestra únicamente los campos relevantes la ciudad de la sede y el total de estudiantes
 
 ### Segunda agregacion
 
@@ -2401,7 +2401,7 @@ db.inscripciones.aggregate([
   }
 ]);
 ```
-Esta agregación tiene como propósito identificar cuáles son los cursos más demandados en cada sede. En primer lugar, se utiliza $lookup para unir la colección inscripciones con sede_curso, lo que permite obtener los datos del curso y la sede relacionados con cada inscripción. Luego, mediante $unwind, se descompone el arreglo resultante para trabajar con cada registro de manera individual. A continuación, se realiza otro $lookup que enlaza la información con la colección cursos, obteniendo así el nombre del curso correspondiente a cada inscripción, seguido de otro $unwind para aplanar la estructura de datos. Posteriormente, se aplica $group para agrupar las inscripciones según la sede y el curso, calculando con $sum el total de inscripciones de cada curso por sede. Después, con $sort, se ordenan los resultados primero por sede y luego por el número de inscripciones en orden descendente, de manera que el curso más popular quede en primer lugar. En la siguiente etapa, $group se utiliza nuevamente para conservar únicamente el curso con mayor número de inscripciones por sede. Luego, se ejecuta otro $lookup para unir los datos con la colección sedes y así obtener la ciudad correspondiente a cada una. Con $unwind, se organiza la información, y finalmente, la etapa $project selecciona los campos que se mostrarán en el resultado: la ciudad de la sede, el nombre del curso más demandado y el número total de inscripciones. El resultado final presenta de forma clara y resumida cuál es el curso con mayor demanda en cada sede, permitiendo analizar las preferencias de los estudiantes por ubicación.
+Esta agregación tiene como propósito identificar cuáles son los cursos más demandados en cada sede. En primer lugar, se utiliza $lookup para unir la colección inscripciones con sede_curso, lo que permite obtener los datos del curso y la sede relacionados con cada inscripción. Luego, mediante $unwind, se descompone el arreglo resultante para trabajar con cada registro de manera individual. A continuación, se realiza otro $lookup que enlaza la información con la colección cursos, obteniendo así el nombre del curso correspondiente a cada inscripción, seguido de otro $unwind para aplanar la estructura de datos. Posteriormente, se aplica $group para agrupar las inscripciones según la sede y el curso, calculando con $sum el total de inscripciones de cada curso por sede. Después, con $sort, se ordenan los resultados primero por sede y luego por el número de inscripciones en orden descendente, de manera que el curso más popular quede en primer lugar. En la siguiente etapa, $group se utiliza nuevamente para conservar únicamente el curso con mayor número de inscripciones por sede. Luego, se ejecuta otro $lookup para unir los datos con la colección sedes y así obtener la ciudad correspondiente a cada una. Con $unwind, se organiza la información, y finalmente, la etapa $project selecciona los campos que se mostrarán en el resultado: la ciudad de la sede, el nombre del curso más demandado y el número total de inscripciones. 
 
 ### Tercera agregacion
 
@@ -2442,7 +2442,7 @@ db.inscripciones.aggregate([
   }
 ]);
 ```
-Esta agregación tiene como finalidad calcular el ingreso total generado por las inscripciones en cada sede. En primer lugar, se utiliza $lookup para unir la colección inscripciones con sede_curso, lo que permite relacionar cada inscripción con la sede y el curso correspondientes. Luego, mediante $unwind, se descompone el arreglo resultante para que cada documento contenga los datos completos de una sola inscripción y su respectiva sede. Posteriormente, se aplica $group para agrupar las inscripciones por sede y calcular el ingreso total utilizando $sum sobre el campo costo, que representa el valor pagado por cada inscripción. A continuación, se realiza otro $lookup para enlazar esta información con la colección sedes, con el fin de obtener el nombre o la ciudad correspondiente a cada sede. Con $unwind, se organiza nuevamente la información para que cada registro quede individualizado. Finalmente, en la etapa $project, se seleccionan los campos que se mostrarán en el resultado: la ciudad de la sede y el ingreso total obtenido. El resultado final muestra de manera clara y resumida cuánto dinero generaron las inscripciones en cada sede, permitiendo evaluar el rendimiento económico de cada una.
+Esta agregación tiene como finalidad calcular el ingreso total generado por las inscripciones en cada sede. En primer lugar, se utiliza $lookup para unir la colección inscripciones con sede_curso, lo que permite relacionar cada inscripción con la sede y el curso correspondientes. Luego, mediante $unwind, se descompone el arreglo resultante para que cada documento contenga los datos completos de una sola inscripción y su respectiva sede. Posteriormente, se aplica $group para agrupar las inscripciones por sede y calcular el ingreso total utilizando $sum sobre el campo costo, que representa el valor pagado por cada inscripción. A continuación, se realiza otro $lookup para enlazar esta información con la colección sedes, con el fin de obtener el nombre o la ciudad correspondiente a cada sede. Con $unwind, se organiza nuevamente la información para que cada registro quede individualizado. Finalmente, en la etapa $project, se seleccionan los campos que se mostrarán en el resultado: la ciudad de la sede y el ingreso total obtenido. 
 
 ### Cuarta agregacion
 
@@ -2495,7 +2495,7 @@ db.inscripciones.aggregate([
   }
 ]);
 ```
-Esta agregación tiene como objetivo identificar qué profesor tiene la mayor cantidad de estudiantes asignados. En primer lugar se utiliza $lookup para unir la colección inscripciones con sede_curso, lo que permite relacionar cada inscripción con el curso y la sede correspondientes. Luego, mediante $unwind, se descompone el arreglo obtenido para trabajar cada registro de forma individual. A continuación, se realiza otro $lookup para enlazar la información con la colección cursos, con el fin de acceder a los datos del curso y, en particular, al identificador del profesor responsable. Nuevamente, con $unwind se organiza la información para facilitar su análisis. Posteriormente, se aplica $group para agrupar las inscripciones según el profesor y calcular el total de estudiantes asignados a cada uno utilizando $sum. Después, con $sort, se ordenan los resultados de forma descendente según el número de estudiantes, y con $limit, se selecciona únicamente el profesor con el valor más alto, es decir, el que tiene más estudiantes. En el siguiente paso, se ejecuta un nuevo $lookup para unir los datos obtenidos con la colección profesores, lo que permite recuperar el nombre y la especialidad del docente correspondiente Luego mediante $unwind, se descompone el resultado para dejar un documento por profesor. Finalmente, con $project, se muestran únicamente los campos relevantes: el nombre del profesor, su especialidad y el total de estudiantes asignados. El resultado final presenta de manera clara y precisa qué profesor tiene más estudiantes, junto con su área de especialidad y la cantidad total de alumnos que tiene a su cargo.
+Esta agregación tiene como objetivo identificar qué profesor tiene la mayor cantidad de estudiantes asignados. En primer lugar se utiliza $lookup para unir la colección inscripciones con sede_curso, lo que permite relacionar cada inscripción con el curso y la sede correspondientes. Luego, mediante $unwind, se descompone el arreglo obtenido para trabajar cada registro de forma individual. A continuación, se realiza otro $lookup para enlazar la información con la colección cursos, con el fin de acceder a los datos del curso y, en particular, al identificador del profesor responsable. Nuevamente, con $unwind se organiza la información para facilitar su análisis. Posteriormente, se aplica $group para agrupar las inscripciones según el profesor y calcular el total de estudiantes asignados a cada uno utilizando $sum. Después, con $sort, se ordenan los resultados de forma descendente según el número de estudiantes, y con $limit, se selecciona únicamente el profesor con el valor más alto, es decir, el que tiene más estudiantes. En el siguiente paso, se ejecuta un nuevo $lookup para unir los datos obtenidos con la colección profesores, lo que permite recuperar el nombre y la especialidad del docente correspondiente Luego mediante $unwind, se descompone el resultado para dejar un documento por profesor. Finalmente, con $project, se muestran únicamente los campos relevantes: el nombre del profesor, su especialidad y el total de estudiantes asignados. 
 
 ### Quinta agregacion
 
@@ -2533,6 +2533,45 @@ db.reservas_instrumentos.aggregate([
 Esta agregación tiene como propósito determinar qué instrumento es el más reservado. En primer lugar, se utiliza $group para agrupar todos los registros de la colección reservas_instrumentos según el identificador del instrumento, contando el número total de reservas realizadas para cada uno mediante $sum. Luego, con $sort, se ordenan los resultados en orden descendente, de modo que los instrumentos con más reservas aparezcan primero. Posteriormente, se aplica $limit para conservar únicamente el instrumento con el mayor número de reservas, es decir, el más solicitado. A continuación, mediante $lookup, se realiza una unión con la colección instrumentos, lo que permite acceder a la información completa del instrumento correspondiente, como su marca, modelo y estado. Con $unwind, se descompone el arreglo resultante para trabajar con un solo documento por instrumento. Finalmente, la etapa $project selecciona los campos que se mostrarán en el resultado: el nombre del instrumento (combinando marca y modelo), su estado actual y el total de reservas. El resultado final muestra de forma clara y resumida cuál es el instrumento más reservado, junto con sus características y la cantidad total de veces que ha sido solicitado.
 
 ### Sexta agregacion
+
+```js
+//  Listar los cursos actualmente en ejecución en cada sede
+
+db.sede_curso.aggregate([
+  { $match: { cupos_disponibles: { $gt: 0 } } },
+  {
+    $lookup: {
+      from: "cursos",
+      localField: "curso_id",
+      foreignField: "_id",
+      as: "curso"
+    }
+  },
+  { $unwind: "$curso" },
+  {
+    $lookup: {
+      from: "sedes",
+      localField: "sede_id",
+      foreignField: "_id",
+      as: "sede"
+    }
+  },
+  { $unwind: "$sede" },
+  {
+    $project: {
+      _id: 0,
+      sede: "$sede.ciudad",
+      curso: "$curso.nombre",
+      nivel: "$curso.nivel",
+      cupos_disponibles: 1,
+      horario: 1
+    }
+  }
+]);
+```
+Esta agregación tiene como propósito listar los cursos que se encuentran actualmente en ejecución en cada sede, mostrando información relevante sobre su disponibilidad y características. En primer lugar, se aplica $match para filtrar los documentos de la colección sede_curso, seleccionando únicamente aquellos cursos que aún tienen cupos disponibles mayores que cero, es decir, los que siguen activos y pueden recibir estudiantes. Luego, mediante $lookup, se realiza una unión con la colección cursos para obtener los datos completos de cada curso, como su nombre y nivel. Con $unwind, se descompone el arreglo resultante para trabajar con la información de cada curso de manera individual. A continuación, se ejecuta otro $lookup para enlazar la información con la colección sedes, lo que permite conocer la sede o ciudad donde se dicta cada curso, seguido nuevamente de $unwind para estructurar los datos de forma ordenada. Finalmente, en la etapa $project, se seleccionan los campos que se mostrarán en el resultado: la ciudad de la sede, el nombre del curso, su nivel, el número de cupos disponibles y el horario correspondiente.
+
+### Septima agregacion
 
 ```js
 //  Historial de cursos de un estudiante
