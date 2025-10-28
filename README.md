@@ -923,6 +923,15 @@ erDiagram
 
 #### Descripción Técnica
 
+Sí, **cumple con la Segunda Forma Normal (2FN)**, porque:
+
+- La clave primaria es **_id**, por lo que **no existen claves compuestas**.  
+- Todos los atributos (**nombre**, **documento**, **contacto**, **nivel_musical**) dependen **únicamente** del campo **_id**.  
+- No hay dependencias parciales ni atributos que dependan entre sí.  
+- Cada registro es independiente y está completamente determinado por su identificador único.
+
+**Conclusión:** La colección **ESTUDIANTES** está en **2FN**, ya que todos sus campos dependen totalmente del identificador principal y no existen dependencias parciales.
+
 #### Grafica Sedes
 
 ```mermaid
@@ -939,6 +948,17 @@ erDiagram
 
  #### Descripción Técnica
 
+
+Sí, **cumple con la Segunda Forma Normal (2FN)**, porque:
+
+- La clave primaria es **_id**, por lo que no existen **claves compuestas**.  
+- Todos los atributos (**ciudad**, **direccion**, **capacidad**) dependen completamente del campo **_id**.  
+- No hay dependencias parciales ni relaciones entre atributos no clave.  
+- Cada registro de sede es independiente y determinado únicamente por su identificador.
+
+**Conclusión:** La colección **SEDES** está en **2FN**, ya que todos sus atributos dependen por completo de la clave primaria y no presentan redundancias internas.
+
+
 #### Grafica Profesores
 
 ```mermaid
@@ -954,8 +974,17 @@ erDiagram
 
 ```
 
-
 #### Descripción Técnica
+
+
+Sí, **cumple con la Segunda Forma Normal (2FN)**, porque:
+
+- La clave primaria es **_id**, lo que elimina la posibilidad de **dependencias parciales**.  
+- Todos los atributos (**nombre**, **especialidad**, **experiencia_anios**, **contacto**) dependen **directamente** del identificador **_id**.  
+- No existen relaciones de dependencia entre los atributos no clave.  
+- Cada profesor se identifica de forma única mediante su **_id**, y sus datos son completamente independientes.
+
+**Conclusión:** La colección **PROFESORES** está en **2FN**, ya que todos los atributos dependen totalmente de la clave primaria sin dependencias parciales.
 
  #### Grafica Instrumentos 
 
@@ -974,6 +1003,16 @@ erDiagram
 ```
  #### Descripcion tecnica
 
+
+Sí, **cumple con la Segunda Forma Normal (2FN)**, porque:
+
+- La clave primaria es **_id**, por lo que no existen **claves compuestas** ni dependencias parciales.  
+- Todos los atributos (**codigo_unico**, **marca**, **modelo**, **estado**) dependen directamente del identificador **_id**.  
+- Las referencias **sede_id** y **tipo_id** son llaves foráneas independientes, sin dependencia entre sí ni con otros atributos no clave.  
+- No hay atributos que dependan parcialmente de otra columna distinta de la clave principal.
+
+**Conclusión:** La colección **INSTRUMENTOS** está en **2FN**, dado que todos sus campos dependen completamente del identificador principal y no existen dependencias parciales.
+
 #### Grafica CURSOS
 
 ```mermaid
@@ -990,6 +1029,15 @@ erDiagram
 
 ```
 #### Descripcion tecnica 
+
+Sí, **cumple con la Segunda Forma Normal (2FN)**, porque:
+
+- La clave primaria es **_id**, por lo que no existen **claves compuestas** ni dependencias parciales.  
+- Todos los atributos (**nombre**, **nivel**, **duracion_horas**) dependen directamente del identificador **_id**.  
+- Las llaves foráneas **tipo_instrumento_id** y **profesor_id** son campos independientes que no generan dependencias parciales con otros atributos.  
+- No hay relaciones de dependencia entre atributos no clave dentro de la entidad.
+
+**Conclusión:** La colección **CURSOS** está en **2FN**, ya que todos los atributos dependen totalmente de la clave primaria y no presentan redundancias ni dependencias parciales.
 
 #### Grafica SEDE_CURSO
 
@@ -1010,6 +1058,15 @@ erDiagram
 
 #### Descripcion tecnica 
 
+Sí, **cumple con la Segunda Forma Normal (2FN)**, porque:
+
+- La clave primaria es **_id**, lo que evita la existencia de **claves compuestas**.  
+- Todos los atributos (**sede_id**, **curso_id**, **horario**, **costo**, **cupos_totales**, **cupos_disponibles**) dependen directamente del campo **_id**.  
+- No hay dependencias parciales ni relaciones entre los atributos no clave.  
+- Las referencias **sede_id** y **curso_id** funcionan como llaves foráneas independientes, asegurando integridad referencial sin redundancia.
+
+**Conclusión:** La colección **SEDE_CURSO** está en **2FN**, ya que todos sus atributos dependen completamente de la clave primaria y no existen dependencias parciales.
+
 #### Grafica INSCRIPCIONES
 ```mermaid
 erDiagram
@@ -1023,6 +1080,15 @@ erDiagram
     }
 ```
  #### Descripcion tecnica 
+
+ Sí, **cumple con la Segunda Forma Normal (2FN)**, porque:
+
+- La clave primaria es **_id**, por lo tanto **no existen claves compuestas** ni dependencias parciales.  
+- Todos los atributos (**estudiante_id**, **sede_curso_id**, **fecha_inscripcion**, **costo**) dependen directamente del campo **_id**.  
+- Las llaves foráneas **estudiante_id** y **sede_curso_id** son campos independientes y no generan dependencias entre sí.  
+- No hay atributos que dependan de otros atributos no clave dentro del documento.
+
+**Conclusión:** La colección **INSCRIPCIONES** está en **2FN**, ya que todos sus atributos dependen completamente del identificador principal y no existen dependencias parciales.
 
  #### Grafica RESERVAS_INSTRUMENTOS 
 ```mermaid
@@ -1039,6 +1105,15 @@ erDiagram
 
  #### Descripcion tecnica 
 
+ Sí, **cumple con la Segunda Forma Normal (2FN)**, porque:
+
+- La clave primaria es **_id**, lo que elimina la posibilidad de **dependencias parciales**.  
+- Todos los atributos (**instrumento_id**, **estudiante_id**, **fecha_reserva**, **fecha_devolucion**) dependen completamente del campo **_id**.  
+- Las llaves foráneas **instrumento_id** y **estudiante_id** son independientes y no presentan dependencias entre sí.  
+- No existen relaciones de dependencia entre atributos no clave dentro del documento.
+
+**Conclusión:** La colección **RESERVAS_INSTRUMENTOS** está en **2FN**, ya que todos los atributos dependen únicamente de la clave primaria y no existen dependencias parciales.
+
   #### Grafica CATEGORIAS_INSTRUMENTO 
  ```mermaid
 erDiagram
@@ -1050,6 +1125,16 @@ erDiagram
 
 ```
  #### Descripcion tecnica 
+
+ Sí, **cumple con la Segunda Forma Normal (2FN)**, porque:
+
+- La clave primaria es **_id**, por lo que **no existen claves compuestas**.  
+- Todos los atributos (**nombre**) dependen directamente del identificador **_id**.  
+- No hay dependencias parciales ni relaciones entre atributos no clave.  
+- Cada documento se identifica de forma única y mantiene independencia respecto a otros registros.
+
+**Conclusión:** La colección **CATEGORIAS_INSTRUMENTO** está en **2FN**, ya que todos sus campos dependen completamente de la clave primaria y no presentan dependencias parciales.
+
 
   #### Grafica TIPOS_INSTRUMENTO
 ```mermaid
@@ -1063,6 +1148,15 @@ erDiagram
     }
 ```
  #### Descripcion tecnica 
+
+ Sí, **cumple con la Segunda Forma Normal (2FN)**, porque:
+
+- La clave primaria es **_id**, por lo que **no existen claves compuestas** ni dependencias parciales.  
+- Todos los atributos (**nombre_tipo**, **descripcion**, **categoria_id**) dependen directamente del identificador **_id**.  
+- La llave foránea **categoria_id** es independiente y no genera dependencia con los demás atributos.  
+- No hay relaciones de dependencia entre atributos no clave dentro del documento.
+
+**Conclusión:** La colección **TIPOS_INSTRUMENTO** está en **2FN**, ya que todos los campos dependen totalmente de la clave primaria y no existen dependencias parciales.
 
 ### Tercera Forma Normal (3FN)
 
