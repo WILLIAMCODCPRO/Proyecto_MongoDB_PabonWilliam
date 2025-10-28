@@ -897,8 +897,6 @@ erDiagram
 
 #### Descripción Técnica
 
-
-
 Sí, **cumple con la Segunda Forma Normal (2FN)**, porque:
 
 - La clave primaria es el campo **_id**, por lo que **no existen claves compuestas**.  
@@ -1167,22 +1165,172 @@ La Tercera Forma Normal (3FN) se alcanza cuando se eliminan las dependencias tra
 El objetivo es asegurar que todos los campos dependan únicamente del identificador principal (_id) y no entre sí, evitando redundancias y actualizaciones inconsistentes.
 
 En MongoDB, esto se logra estructurando las colecciones de manera que cada documento almacene solo la información directamente relacionada con su propósito, mientras las dependencias se gestionan mediante referencias (ObjectId) entre colecciones independientes.
-#### Gráfica
 
-#### Descripción Técnica
+A continuación, se analiza cada una de las entidades del modelo para verificar su cumplimiento con la Primera Forma Normal (3FN).
 
-En el modelo actual, la 3FN se cumple debido a la separación clara entre los datos principales y los datos derivados:
+#### Gráfica USUARIOS  
+```mermaid
+erDiagram
+    direction TB
+    USUARIOS {
+        string _id PK ""
+        string nombre ""
+        string correo ""
+        string password ""
+        string rol "enum: ['administrador', 'empleado', 'estudiante']"
+        string sede_id FK "ref -> SEDES._id (solo empleados)"
+        string estudiante_id FK "ref -> ESTUDIANTES._id (solo estudiantes)"
+    }
 
-En la colección Cursos, atributos como nombre, nivel, duracion_horas, costo y horario dependen directamente del identificador del curso (_id), y no de otros atributos como profesor_id o sede_id.
-La información del profesor o la sede no se repite dentro del curso, sino que se consulta por referencia.
+```
+ #### Descripcion tecnica 
 
-En Estudiantes y Profesores, los campos almacenan únicamente datos propios de cada entidad (nombre, contacto, documento, especialidad, etc.), evitando dependencias con otros documentos.
 
-En Instrumentos, el atributo tipo_id hace referencia a la colección Tipos_Instrumento, eliminando dependencias transitivas con atributos como categoria o descripcion, que se mantienen centralizados en su propia colección.
+ #### Gráfica ESTUDIANTES
 
-En Inscripciones y Reservas_Instrumentos, cada documento se limita a enlazar entidades por medio de sus identificadores (estudiante_id, curso_id, instrumento_id), sin almacenar información redundante de dichas colecciones.
+```erDiagram
+    direction TB
+    ESTUDIANTES {
+        string _id PK ""
+        string nombre ""
+        string documento ""
+        string contacto ""
+        string nivel_musical "enum: ['básico', 'intermedio', 'avanzado']"
+    }
+```
 
-Gracias a este diseño, los datos se mantienen sin redundancia, sin dependencias transitivas y con una estructura coherente, garantizando la Tercera Forma Normal (3FN) dentro del modelo lógico basado en MongoDB.
+ #### Gráfica SEDES
+ ```erDiagram
+    direction TB
+    SEDES {
+        string _id PK ""
+        string ciudad ""
+        string direccion ""
+        int capacidad ""
+    }
+```
+
+ #### Descripcion tecnica 
+
+
+ #### Gráfica PROFESORES
+
+```erDiagram
+    direction TB
+    PROFESORES {
+        string _id PK ""
+        string nombre ""
+        string especialidad ""
+        int experiencia_anios ""
+        string contacto ""
+    }
+  ```
+ #### Descripcion tecnica 
+
+
+ #### Gráfica INSTRUMENTOS
+
+```erDiagram
+    direction TB
+    INSTRUMENTOS {
+        string _id PK ""
+        string codigo_unico "ej: 'GTR-001'"
+        string marca ""
+        string modelo ""
+        string estado "enum: ['disponible', 'reservado', 'en mantenimiento']"
+        string sede_id FK "ref -> SEDES._id"
+        string tipo_id FK "ref -> TIPOS_INSTRUMENTO._id"
+    }
+  ```
+
+  #### Descripcion tecnica 
+
+ #### Gráfica CURSOS
+
+ ```erDiagram
+    direction TB
+    CURSOS {
+        string _id PK ""
+        string nombre ""
+        string nivel "enum: ['básico', 'intermedio', 'avanzado']"
+        int duracion_horas ""
+        string tipo_instrumento_id FK "ref -> TIPOS_INSTRUMENTO._id"
+        string profesor_id FK "ref -> PROFESORES._id"
+    }
+
+   ```
+ #### Descripcion tecnica 
+
+#### Gráfica SEDE_CURSO
+```erDiagram
+    direction TB
+    SEDE_CURSO {
+        string _id PK ""
+        string sede_id FK "ref -> SEDES._id"
+        string curso_id FK "ref -> CURSOS._id"
+        string horario ""
+        double costo ""
+        int cupos_totales ""
+        int cupos_disponibles ""
+    }
+  ```
+
+ #### Descripcion tecnica 
+
+#### Gráfica INSCRIPCIONES
+
+```erDiagram
+    direction TB
+    INSCRIPCIONES {
+        string _id PK ""
+        string estudiante_id FK "ref -> ESTUDIANTES._id"
+        string sede_curso_id FK "ref -> SEDE_CURSO._id"
+        date fecha_inscripcion ""
+        double costo ""
+    }
+```
+
+#### Descripcion tecnica 
+
+#### Gráfica RESERVAS_INSTRUMENTOS
+
+```erDiagram
+    direction TB
+    RESERVAS_INSTRUMENTOS {
+        string _id PK ""
+        string instrumento_id FK "ref -> INSTRUMENTOS._id"
+        string estudiante_id FK "ref -> ESTUDIANTES._id"
+        date fecha_reserva ""
+        date fecha_devolucion ""
+    }
+```
+
+#### Descripcion tecnica 
+
+#### Gráfica CATEGORIAS_INSTRUMENTO
+
+```erDiagram
+    direction TB
+    CATEGORIAS_INSTRUMENTO {
+        string _id PK ""
+        string nombre ""
+    }
+```
+
+#### Descripcion tecnica 
+
+#### Gráfica TIPOS_INSTRUMENTO
+
+```erDiagram
+    direction TB
+    TIPOS_INSTRUMENTO {
+        string _id PK ""
+        string nombre_tipo "ej: Guitarra, Piano, Violín"
+        string descripcion ""
+        string categoria_id FK "ref -> CATEGORIAS_INSTRUMENTO._id"
+    }
+```
+#### Descripcion tecnica 
 
 ## Construcción del Modelo Físico
 
