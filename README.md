@@ -2060,6 +2060,85 @@ const inscripciones = db.inscripciones.insertMany([
   { estudiante_id: estudiantes.insertedIds[14], sede_curso_id: sede_curso.insertedIds[0], fecha_inscripcion: new Date("2025-02-19"), costo: 400000, forma_pago: "transferencia", estado: "activa" }
 ]);
 ```
+### Inserción de Datos en SEDE_CURSO
+
+El siguiente fragmento de código inserta varios registros en la colección sede_curso de la base de datos Campus Music.
+Cada documento representa una relacion entre las sedes y los cursos, incluye el id de cursos y sedes, el horario, costo, los cupos totales y los cupos disponibles.
+
+Para realizar la inserción se utiliza el método insertMany(), que permite agregar varios documentos al mismo tiempo.
+El resultado se guarda en la constante sede_curso la cual permite guardar el id de cada insercion de SEDE_CUROS registradA
+ya que queresmos usarlas mas adelante para poder llenar los campos de otras coleciones que piden el id de SEDE_CURSO.
+
+```js
+// ====================== SEDE_CURSO ======================
+const sede_curso = db.sede_curso.insertMany([
+  // Bogotá (5)
+  { sede_id: sedes.insertedIds[0], curso_id: cursos.insertedIds[0], horario: "Lun-Mie 08:00-10:00", costo: 400000, cupos_totales: 20, cupos_disponibles: 15, activo: true },
+  { sede_id: sedes.insertedIds[0], curso_id: cursos.insertedIds[1], horario: "Mar-Jue 10:00-12:00", costo: 450000, cupos_totales: 18, cupos_disponibles: 12, activo: true },
+  { sede_id: sedes.insertedIds[0], curso_id: cursos.insertedIds[2], horario: "Vie 17:00-20:00", costo: 520000, cupos_totales: 10, cupos_disponibles: 4, activo: true },
+  { sede_id: sedes.insertedIds[0], curso_id: cursos.insertedIds[3], horario: "Sab 09:00-12:00", costo: 250000, cupos_totales: 25, cupos_disponibles: 18, activo: true },
+  { sede_id: sedes.insertedIds[0], curso_id: cursos.insertedIds[4], horario: "Mie-Vie 17:00-19:00", costo: 300000, cupos_totales: 15, cupos_disponibles: 6, activo: true },
+
+  // Medellín (5)
+  { sede_id: sedes.insertedIds[1], curso_id: cursos.insertedIds[5], horario: "Lun-Mie 17:00-19:00", costo: 400000, cupos_totales: 18, cupos_disponibles: 9, activo: true },
+  { sede_id: sedes.insertedIds[1], curso_id: cursos.insertedIds[6], horario: "Mar-Jue 18:00-20:00", costo: 370000, cupos_totales: 16, cupos_disponibles: 5, activo: true },
+  { sede_id: sedes.insertedIds[1], curso_id: cursos.insertedIds[7], horario: "Vie 16:00-19:00", costo: 500000, cupos_totales: 10, cupos_disponibles: 3, activo: true },
+  { sede_id: sedes.insertedIds[1], curso_id: cursos.insertedIds[8], horario: "Sab 10:00-12:00", costo: 230000, cupos_totales: 20, cupos_disponibles: 16, activo: true },
+  { sede_id: sedes.insertedIds[1], curso_id: cursos.insertedIds[9], horario: "Mar-Vie 18:00-20:00", costo: 310000, cupos_totales: 14, cupos_disponibles: 7, activo: true },
+
+  // Cali (5)
+  { sede_id: sedes.insertedIds[2], curso_id: cursos.insertedIds[10], horario: "Lun-Mie 18:00-20:00", costo: 410000, cupos_totales: 16, cupos_disponibles: 10, activo: true },
+  { sede_id: sedes.insertedIds[2], curso_id: cursos.insertedIds[11], horario: "Mar-Jue 17:00-19:00", costo: 350000, cupos_totales: 20, cupos_disponibles: 14, activo: true },
+  { sede_id: sedes.insertedIds[2], curso_id: cursos.insertedIds[12], horario: "Vie 15:00-17:00", costo: 360000, cupos_totales: 12, cupos_disponibles: 6, activo: true },
+  { sede_id: sedes.insertedIds[2], curso_id: cursos.insertedIds[13], horario: "Sab 10:00-13:00", costo: 270000, cupos_totales: 18, cupos_disponibles: 11, activo: true },
+  { sede_id: sedes.insertedIds[2], curso_id: cursos.insertedIds[14], horario: "Dom 09:00-12:00", costo: 320000, cupos_totales: 15, cupos_disponibles: 9, activo: true }
+]);
+```
+### Inserción de Datos en usuarios
+
+El siguiente fragmento de código inserta varios registros en la colección usuarios de la base de datos Campus Music.
+Cada documento representa los usuarios qe tenemos registrados en la base de datos, incluye el nombre, correo, contraseña, el rol y en que fehca fue creado.
+
+Para realizar la inserción se utiliza el método insertMany(), que permite agregar varios documentos al mismo tiempo.
+El resultado se guarda en la constante usuarios la cual permite guardar el id de cada insercion de usuarios
+ya que queresmos usarlas mas adelante para poder llenar los campos de otras coleciones que piden el id de los usuarios.
+
+```js
+// ====================== USUARIOS ======================
+// empleados, admin y algunos estudiantes como usuarios
+const usuarios = db.usuarios.insertMany([
+  { nombre: "Admin Principal", correo: "admin@campusmusic.com", password: "hash_admin", rol: "administrador", creado_en: new Date(), activo: true },
+  { nombre: "Laura Gómez", correo: "laura.gomez@campusmusic.com", password: "hash_emp_bog", rol: "empleado", sede_id: sedes.insertedIds[0], creado_en: new Date(), activo: true },
+  { nombre: "Carlos Ramírez", correo: "carlos.ramirez@campusmusic.com", password: "hash_emp_med", rol: "empleado", sede_id: sedes.insertedIds[1], creado_en: new Date(), activo: true },
+  { nombre: "Camila Torres", correo: "camila.torres@gmail.com", password: "hash_est_1", rol: "estudiante", estudiante_id: estudiantes.insertedIds[0], creado_en: new Date(), activo: true },
+  { nombre: "Andrés López", correo: "andres.lopez@gmail.com", password: "hash_est_2", rol: "estudiante", estudiante_id: estudiantes.insertedIds[1], creado_en: new Date(), activo: true }
+]);
+```
+### Inserción de Datos en reservas_instrumentos
+
+El siguiente fragmento de código inserta varios registros en la colección reservas de la base de datos Campus Music.
+Cada documento representa las reservas de instrumentos realizadas por los estudiantes , incluye la fehca de reserva, la fecha de devolucion, y las referencias de las colecciones instrumentos y estudiantes.
+
+Para realizar la inserción se utiliza el método insertMany(), que permite agregar varios documentos al mismo tiempo.
+El resultado se guarda en la constante reserva la cual permite guardar el id de cada reserva realizada
+ya que queresmos usarlas mas adelante para poder llenar los campos de otras coleciones que piden el id de reservas.
+
+```js
+// ====================== RESERVAS (10) ======================
+const reservas = db.reservas_instrumentos.insertMany([
+  { instrumento_id: instrumentos.insertedIds[0], estudiante_id: estudiantes.insertedIds[0], fecha_reserva: new Date("2025-03-01"), fecha_devolucion: new Date("2025-03-08"), observaciones: "Práctica semanal", estado: "finalizada" },
+  { instrumento_id: instrumentos.insertedIds[1], estudiante_id: estudiantes.insertedIds[1], fecha_reserva: new Date("2025-03-02"), fecha_devolucion: new Date("2025-03-09"), observaciones: "Ensayo banda", estado: "finalizada" },
+  { instrumento_id: instrumentos.insertedIds[2], estudiante_id: estudiantes.insertedIds[2], fecha_reserva: new Date("2025-03-03"), fecha_devolucion: null, observaciones: "Prestado temporal", estado: "activa" },
+  { instrumento_id: instrumentos.insertedIds[3], estudiante_id: estudiantes.insertedIds[3], fecha_reserva: new Date("2025-03-04"), fecha_devolucion: null, observaciones: null, estado: "activa" },
+  { instrumento_id: instrumentos.insertedIds[4], estudiante_id: estudiantes.insertedIds[4], fecha_reserva: new Date("2025-03-05"), fecha_devolucion: null, observaciones: "Necesita afinación", estado: "activa" },
+  { instrumento_id: instrumentos.insertedIds[5], estudiante_id: estudiantes.insertedIds[5], fecha_reserva: new Date("2025-03-06"), fecha_devolucion: new Date("2025-03-13"), observaciones: null, estado: "finalizada" },
+  { instrumento_id: instrumentos.insertedIds[6], estudiante_id: estudiantes.insertedIds[6], fecha_reserva: new Date("2025-03-07"), fecha_devolucion: null, observaciones: "Proyecto final", estado: "activa" },
+  { instrumento_id: instrumentos.insertedIds[7], estudiante_id: estudiantes.insertedIds[7], fecha_reserva: new Date("2025-03-08"), fecha_devolucion: new Date("2025-03-15"), observaciones: null, estado: "finalizada" },
+  { instrumento_id: instrumentos.insertedIds[8], estudiante_id: estudiantes.insertedIds[8], fecha_reserva: new Date("2025-03-09"), fecha_devolucion: null, observaciones: "Ensayo solista", estado: "activa" },
+  { instrumento_id: instrumentos.insertedIds[9], estudiante_id: estudiantes.insertedIds[9], fecha_reserva: new Date("2025-03-10"), fecha_devolucion: null, observaciones: null, estado: "activa" }
+]);
+```
+
 
 ## Creacion de roles
 
