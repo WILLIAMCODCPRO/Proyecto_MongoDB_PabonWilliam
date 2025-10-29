@@ -23,6 +23,8 @@
 
 </div>
 
+[Documentacion en latex](https://drive.google.com/file/d/1pAuPpGHO_wtCNF2rnSt3JQ40molGVB5E/view?usp=sharing)
+
 
 ## Tabla de Contenido
 - [Introducción](#introducción)

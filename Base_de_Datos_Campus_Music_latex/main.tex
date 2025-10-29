@@ -1,0 +1,1410 @@
+\documentclass{article}
+\usepackage{graphicx} % Required for inserting images
+\usepackage[colorlinks=true,urlcolor=black]{hyperref}
+\usepackage{listings}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{1em}
+
+
+
+\begin{document}
+
+\begin{titlepage}
+\centering
+\large \bfseries DOCUMENTACIÓN PROYECTO MONGODB\par
+\vspace{5cm}
+\large \bfseries WILLIAM SANTIAGO PABON ARDILA\par
+\large \bfseries JUAN ESTEBAN VELANDIA BELTRAN\par
+\large \bfseries RENE VILLAZON BASTIDAS\par
+\vspace{0.9cm}
+\large S2\par
+\vspace{0.9cm}
+\large \bfseries PEDRO FELIPE GÓMEZ BONILLA\par
+
+
+\vfill
+\large \bfseries CAMPUSLANDS\par
+\large \bfseries CAJASAN\par
+\large \bfseries RUTA NODE\par
+\large \bfseries BUCARAMANGA\par
+\large \bfseries 2025
+\end{titlepage}
+\renewcommand{\contentsname}{Tabla de contenido}
+\tableofcontents
+
+\newpage
+
+\section{Introducción}
+
+El presente documento tiene como propósito exponer el proceso de análisis, diseño y planificación de la base de datos para Campus Music, un sistema orientado a optimizar la gestión de información relacionada con profesores, estudiantes, cursos, sedes e instrumentos. Este proyecto busca ofrecer una solución estructurada y eficiente para el manejo de los datos.
+
+Para la creación de esta base de datos se optó por utilizar MongoDB, debido a su flexibilidad y capacidad para manejar grandes volúmenes de información de manera eficiente. A lo largo del documento se describen las etapas que conforman el desarrollo de la base de datos, desde la elaboración de los modelos conceptual y lógico hasta la definición del modelo físico. De esta forma, se garantiza una base sólida que permita almacenar y gestionar los datos de manera adecuada.
+
+
+
+
+\newpage
+
+
+\section{Caso de estudio}
+Actualmente, se utilizan hojas de cálculo para registrar la información relacionada con estudiantes, profesores, cursos e inscripciones.
+Este método manual ha generado duplicación de datos, errores frecuentes en los registros y dificultades para mantener la información actualizada.
+
+Con el fin de resolver esta problemática, se propone el desarrollo de una base de datos implementada en MongoDB, que permita centralizar la información y garantizar la coherencia de los datos.
+
+El modelo busca optimizar la gestión académica y administrativa mediante una estructura organizada y escalable, reduciendo la redundancia y los errores derivados del registro manual.
+
+\section{Planificación}
+
+\subsection{Construcción del Modelo Conceptual}
+Un modelo conceptual es una representación abstracta que permite comprender la estructura y funcionamiento de un sistema, en este caso la base de datos que se esta contruyendo para Campus Music . Se basa en la identificación de conceptos principales y sus relaciones, con el fin de ilustrar cómo interactúan las distints entidades entre si.
+
+\subsubsection{Descripción}
+
+El \textbf{modelo conceptual} del sistema de gestión musical representa la estructura general de la información y las relaciones que existen dentro de la institución educativa.  
+Su objetivo es mostrar de manera clara y comprensible cómo interactúan los distintos elementos del entorno académico y administrativo sin considerar aún aspectos técnicos o de implementación.  
+
+En este nivel de diseño, el sistema se compone de entidades que reflejan los componentes reales del proceso educativo, tales como \textbf{estudiantes}, \textbf{profesores}, \textbf{cursos}, \textbf{sedes} e \textbf{instrumentos}.  
+Cada una de estas entidades contiene atributos que describen sus características principales, mientras que las relaciones permiten entender cómo se conecta la información entre sí.  
+
+Por ejemplo, los \textbf{estudiantes} pueden \textbf{matricularse} en diferentes cursos y \textbf{rentar} instrumentos; los \textbf{profesores} son quienes \textbf{dictan} dichos cursos; las \textbf{sedes} representan los espacios físicos donde se desarrollan las clases y donde se \textbf{poseen} instrumentos disponibles para uso académico.  
+
+De esta manera, el modelo conceptual permite visualizar el funcionamiento general del sistema y las dependencias entre las entidades principales.  
+Su función es servir como base para la creación del \textbf{modelo lógico}, donde las relaciones, atributos y restricciones se formalizan con mayor precisión.  
+
+En conjunto, este modelo garantiza una comprensión global del dominio del sistema, facilitando la comunicación entre los diseñadores, desarrolladores y demás involucrados en la construcción de la base de datos musical.  
+
+\subsubsection{Gráfica Modelo Conceptual}
+\begin{center}
+ \includegraphics[width=12cm]{modeloConceptualCompleto.png}\par
+\href{https://drive.google.com/file/d/12tJTWAUj4n_V74DwxGXaAy46qfQcjsvY/view?usp=sharing}{Link Modelo Conceptual}
+\end{center}
+
+\subsubsection{Descripción Técnica}
+El \textbf{modelo conceptual} del sistema de gestión musical representa de forma abstracta la estructura de información y las relaciones existentes entre los distintos componentes académicos, administrativos y operativos de la institución.  
+
+En este modelo se identifican las \textbf{entidades principales}, sus \textbf{atributos más relevantes} y las \textbf{relaciones} que definen la interacción entre ellas, sirviendo como base para el diseño lógico posterior.  
+
+\begin{itemize}
+    \item \textbf{PROFESORES}:Representan las personas encargadas de impartir los cursos
+    \begin{itemize}
+        \item \textit{\_id}: Identificador único del profesor (PK)
+        \item \textit{nombre}: Nombre del profesor.
+        \item \textit{especialidad}: Área o instrumento de especialización.
+        \item \textit{experiencia\_anios}:Años de experiencia profesional.
+        \item \textit{contacto}:Medio de contacto del profesor..
+    \end{itemize}
+\end{itemize}
+
+\begin{itemize}
+    \item \textbf{TIPOS\_INSTRUMENTO}: Representa las diferentes clasificaciones generales de los instrumentos disponibles en la institución.
+    \begin{itemize}
+        \item \textit{\_id}: Identificador único del tipo de instrumento (PK).
+        \item \textit{nombre\_tipo}: Nombre general del instrumento (por ejemplo: Guitarra, Piano, Violín).
+        \item \textit{descripcion}: Breve descripción del tipo de instrumento.
+        \item \textit{categoria}: Categoría del instrumento (cuerda, viento, percusión, teclado).
+    \end{itemize}
+\end{itemize}
+
+\begin{itemize}
+    \item \textbf{CATEGORIAS\_INSTRUMENTO}: Clasifica los instrumentos musicales según su tipo o naturaleza, permitiendo mantener una organización general por categoría.
+    \begin{itemize}
+        \item \textit{\_id}: Identificador único de la categoría (PK).
+        \item \textit{nombre}: Nombre de la categoría (por ejemplo: Cuerda, Viento, Percusión, Teclado).
+    \end{itemize}
+    \item \textbf{Relaciones}:
+    \begin{itemize}
+        \item \textbf{1:N} con \textbf{TIPOS\_INSTRUMENTO}, ya que una categoría puede agrupar varios tipos de instrumentos.
+    \end{itemize}
+\end{itemize}
+
+\begin{itemize}
+    \item \textbf{SEDES}: Representa el lugar donde se imparten los cursos.
+    \begin{itemize}
+        \item \textit{\_id}: Identificador único de la sede (PK).
+        \item \textit{ciudad}: Ciudad donde se encuentra la sede.
+        \item \textit{direccion}: Dirección física de la sede.
+        \item \textit{capacidad}: Capacidad máxima de estudiantes o instrumentos.
+    \end{itemize}
+\end{itemize}
+
+\begin{itemize}
+    \item \textbf{SEDE\_CURSO}: Asigna cursos a una sede específica, indicando dónde y bajo qué condiciones se imparten.
+    \begin{itemize}
+        \item \textit{\_id}: Identificador único del registro (PK).
+        \item \textit{sede\_id}: Sede donde se dicta (FK → SEDES.\_id).
+        \item \textit{curso\_id}: Curso ofrecido (FK → CURSOS.\_id).
+        \item \textit{horario}: Horario del curso.
+        \item \textit{costo}: Valor del curso en la sede.
+        \item \textit{cupos\_totales}: Cupos disponibles en total.
+        \item \textit{cupos\_disponibles}: Cupos restantes.
+    \end{itemize}
+    \item \textbf{Relaciones}:
+    \begin{itemize}
+        \item \textbf{N:M} entre \textbf{SEDES} y \textbf{CURSOS}.
+        \item Relacionado con \textbf{INSCRIPCIONES}.
+    \end{itemize}
+\end{itemize}
+
+\begin{itemize}
+    \item \textbf{CURSOS}: Representan los cursos que tienen disponibles las sedes.
+    \begin{itemize}
+        \item \textit{\_id}: Identificador único del curso (PK).
+        \item \textit{nombre}: Nombre del curso.
+        \item \textit{nivel}: Nivel académico del curso (básico, intermedio, avanzado).
+        \item \textit{duracion\_horas}: Duración total del curso en horas.
+        \item \textit{cupos}: Número máximo de estudiantes permitidos.
+        \item \textit{horario}: Días y horas del curso.
+        \item \textit{costo}: Valor monetario del curso.
+        \item \textit{sede\_id}: Identificador de la sede donde se imparte el curso (FK → SEDES.\_id).
+        \item \textit{profesor\_id}: Identificador del profesor que dicta el curso (FK → PROFESORES.\_id).
+        \item \textit{tipo\_instrumento\_id}: Identificador del tipo de instrumento asociado (FK → TIPOS\_INSTRUMENTO.\_id).
+    \end{itemize}
+\end{itemize}
+
+\begin{itemize}
+    \item \textbf{ESTUDIANTES}: Representa a la persona interesada en tomar los cursos.
+    \begin{itemize}
+        \item \textit{\_id}: Identificador único del estudiante (PK).
+        \item \textit{nombre}: Nombre completo del estudiante.
+        \item \textit{documento}: Documento de identificación del estudiante.
+        \item \textit{contacto}: Medio de contacto del estudiante.
+        \item \textit{nivel\_musical}: Nivel musical del estudiante (básico, intermedio, avanzado).
+    \end{itemize}
+\end{itemize}
+
+\begin{itemize}
+    \item \textbf{INSTRUMENTOS}: Representa los instrumentos disponibles en el sistema.
+    \begin{itemize}
+        \item \textit{\_id}: Identificador único del instrumento (PK).
+        \item \textit{codigo\_unico}: Código interno o serial del instrumento.
+        \item \textit{marca}: Marca del instrumento.
+        \item \textit{modelo}: Modelo o referencia del instrumento.
+        \item \textit{estado}: Estado actual del instrumento (disponible, reservado, en mantenimiento).
+        \item \textit{sede\_id}: Identificador de la sede donde se encuentra (FK → SEDES.\_id).
+        \item \textit{tipo\_id}: Identificador del tipo de instrumento (FK → TIPOS\_INSTRUMENTO.\_id).
+    \end{itemize}
+\end{itemize}
+
+\begin{itemize}
+    \item \textbf{INSCRIPCIONES}: Representa el registro de estudiantes en los cursos ofrecidos por las sedes.
+    \begin{itemize}
+        \item \textit{\_id}: Identificador único de la inscripción (PK).
+        \item \textit{estudiante\_id}: Identificador del estudiante (FK → ESTUDIANTES.\_id).
+        \item \textit{curso\_id}: Identificador del curso (FK → CURSOS.\_id).
+        \item \textit{sede\_id}: Identificador de la sede (FK → SEDES.\_id).
+        \item \textit{profesor\_id}: Identificador del profesor (FK → PROFESORES.\_id).
+        \item \textit{fecha\_inscripcion}: Fecha de inscripción del estudiante en el curso.
+        \item \textit{costo}: Valor pagado por la inscripción.
+    \end{itemize}
+\end{itemize}
+
+\begin{itemize}
+    \item \textbf{RESERVAS\_INSTRUMENTOS}: Representa las reservas de instrumentos que realizan los estudiantes.
+    \begin{itemize}
+        \item \textit{\_id}: Identificador único de la reserva (PK).
+        \item \textit{instrumento\_id}: Identificador del instrumento reservado (FK → INSTRUMENTOS.\_id).
+        \item \textit{estudiante\_id}: Identificador del estudiante que realiza la reserva (FK → ESTUDIANTES.\_id).
+        \item \textit{fecha\_reserva}: Fecha en la que se realiza la reserva del instrumento.
+        \item \textit{fecha\_devolucion}: Fecha prevista para la devolución del instrumento.
+    \end{itemize}
+\end{itemize}
+
+\begin{itemize}
+    \item \textbf{USUARIOS}: Representan los diferentes roles que existen dentro de la base de datos.
+    \begin{itemize}
+        \item \textit{\_id}: Identificador único del usuario (PK).
+        \item \textit{nombre}: Nombre completo del usuario.
+        \item \textit{correo}: Correo electrónico del usuario.
+        \item \textit{password}: Contraseña de acceso al sistema.
+        \item \textit{rol}: Rol asignado (administrador, empleado, estudiante).
+        \item \textit{sede\_id}: Identificador de la sede a la que pertenece (FK → SEDES.\_id).
+        \item \textit{estudiante\_id}: Identificador del estudiante vinculado (FK → ESTUDIANTES.\_id).
+    \end{itemize}
+\end{itemize}
+
+
+\subsection{Construcción del Modelo Lógico}
+
+El modelo lógico  es una representación detallada que traduce el modelo conceptual a una estructura orientada a sistemas de gestión de bases de datos. En este nivel se definen las entidades como tablas, los atributos como columnas con tipos de datos específicos y las relaciones mediante claves primarias y claves foráneas. El modelo lógico permite establecer cómo se almacenará y relacionará la información sin depender todavía de un motor de base de datos en particular, constituyendo así un paso intermedio entre el diseño conceptual y la implementación física.
+
+\subsubsection{Descripción}
+
+El modelo lógico es una representación detallada del diseño de una base de datos que traduce el modelo conceptual a una estructura más cercana a la implementación. En este nivel, las entidades se transforman en tablas, los atributos en columnas con tipos de datos definidos, y las relaciones se establecen mediante claves primarias y claves foráneas.
+
+Este modelo especifica cómo se organizará y relacionará la información dentro del sistema, sin depender aún de un motor de base de datos en particular. De esta forma, el modelo lógico actúa como un puente entre el modelo conceptual y el modelo físico, garantizando la integridad y coherencia de los datos antes de su implementación definitiva.
+
+\subsubsection{Gráfico Modelo Lógico}
+
+\begin{center}
+ \includegraphics[width=12cm]{modeloLogico.png}\par
+\href{https://www.mermaidchart.com/d/e85456e4-8a51-4717-996b-28fe822a3364}{Link Modelo Logico}
+\end{center}
+
+\subsubsection{Descripción Técnica}
+
+\begin{itemize}
+    \item \textbf{PROFESORES}: 
+    \begin{itemize}
+    \item \textit{\_id (string)}: Identificador único del profesor (PK).
+    \item \textit{nombre (string)}: Nombre completo del profesor.
+    \item \textit{especialidad (string))}: Área o instrumento de especialización.
+     \item \textit{experiencia\_anios (int))}: Años de experiencia profesional.
+     \item \textit{contacto (string)}: Medio de contacto (correo o teléfono).
+    \end{itemize}
+\end{itemize}
+
+\begin{itemize}
+    \item \textbf{CURSOS}: 
+    \begin{itemize}
+        \item \textit{\_id (string)}: Identificador único del curso (PK).
+        \item \textit{nombre (string)}: Nombre del curso.
+        \item \textit{nivel (string)}: Nivel académico del curso (\textit{básico}, \textit{intermedio}, \textit{avanzado}).
+        \item \textit{duracion\_horas (int)}: Duración total del curso en horas.
+        \item \textit{profesor\_id (string)}: Identificador del profesor asignado (FK → PROFESORES).
+        \item \textit{tipo\_instrumento\_id (string)}: Identificador del tipo de instrumento asociado (FK → TIPOS\_INSTRUMENTO).
+    \end{itemize}
+
+    \item \textbf{TIPOS\_INSTRUMENTO}: 
+    \begin{itemize}
+        \item \textit{\_id (string)}: Identificador único del tipo de instrumento (PK).
+        \item \textit{nombre\_tipo (string)}: Nombre general del instrumento (ejemplo: Guitarra, Piano, Violín).
+        \item \textit{descripcion (string)}: Breve descripción del instrumento.
+        \item \textit{categoria\_id (string)}: Llave foránea que referencia la llave primaria de CATEGORIAS\_INSTRUMENTOS.
+    \end{itemize}
+
+    \item \textbf{CATEGORIAS\_INSTRUMENTOS}: 
+    \begin{itemize}
+        \item \textit{\_id (string)}: Identificador único de la categoría (PK).
+        \item \textit{nombre (string)}: Nombre asignado a la categoría del instrumento (por ejemplo, “Cuerda”, “Viento”, “Percusión”).
+    \end{itemize}
+
+    \item \textbf{SEDES}: 
+    \begin{itemize}
+        \item \textit{\_id (string)}: Identificador único de la sede (PK).
+        \item \textit{ciudad (string)}: Ciudad donde se encuentra la sede.
+        \item \textit{direccion (string)}: Dirección física de la sede.
+        \item \textit{capacidad (int)}: Capacidad máxima de estudiantes o instrumentos.
+    \end{itemize}
+
+    \item \textbf{ESTUDIANTES}: 
+    \begin{itemize}
+        \item \textit{\_id (string)}: Identificador único del estudiante (PK).
+        \item \textit{nombre (string)}: Nombre completo del estudiante.
+        \item \textit{documento (string)}: Documento de identificación único.
+        \item \textit{contacto (string)}: Información de contacto (correo o teléfono).
+        \item \textit{nivel\_musical (string)}: Nivel musical del estudiante (\textit{básico}, \textit{intermedio}, \textit{avanzado}).
+    \end{itemize}
+
+    \item \textbf{INSTRUMENTOS}: 
+    \begin{itemize}
+        \item \textit{\_id (string)}: Identificador único del instrumento (PK).
+        \item \textit{codigo\_unico (string)}: Código interno o serial del instrumento (ejemplo: GTR-001).
+        \item \textit{marca (string)}: Marca del instrumento.
+        \item \textit{modelo (string)}: Modelo o referencia.
+        \item \textit{estado (string)}: Estado actual del instrumento (\textit{disponible}, \textit{reservado}, \textit{en mantenimiento}).
+        \item \textit{sede\_id (string)}: Identificador de la sede donde está ubicado (FK → SEDES).
+        \item \textit{tipo\_id (string)}: Identificador del tipo de instrumento (FK → TIPOS\_INSTRUMENTO).
+    \end{itemize}
+
+    \item \textbf{INSCRIPCIONES}: 
+    \begin{itemize}
+        \item \textit{\_id (string)}: Identificador único de la inscripción (PK).
+        \item \textit{estudiante\_id (string)}: Identificador del estudiante (FK → ESTUDIANTES).
+        \item \textit{sede\_curso (string)}: Llave foránea que representa el \_id de SEDE\_CURSO.
+        \item \textit{fecha\_inscripcion (date)}: Fecha en la que se realiza la inscripción.
+        \item \textit{costo (double)}: Costo total de la inscripción.
+    \end{itemize}
+
+    \item \textbf{RESERVAS\_INSTRUMENTOS}: 
+    \begin{itemize}
+        \item \textit{\_id (string)}: Identificador único de la reserva (PK).
+        \item \textit{instrumento\_id (string)}: Identificador del instrumento reservado (FK → INSTRUMENTOS).
+        \item \textit{estudiante\_id (string)}: Identificador del estudiante (FK → ESTUDIANTES).
+        \item \textit{fecha\_reserva (date)}: Fecha de la reserva del instrumento.
+        \item \textit{fecha\_devolucion (date)}: Fecha prevista para la devolución del instrumento.
+    \end{itemize}
+
+    \item \textbf{USUARIOS}: 
+    \begin{itemize}
+        \item \textit{\_id (string)}: Identificador único del usuario (PK).
+        \item \textit{nombre (string)}: Nombre completo del usuario.
+        \item \textit{correo (string)}: Correo electrónico único.
+        \item \textit{password (string)}: Contraseña cifrada del usuario.
+        \item \textit{rol (string)}: Rol del usuario dentro del sistema (\textit{administrador}, \textit{empleado}, \textit{estudiante}).
+        \item \textit{sede\_id (string)}: Identificador de la sede a la que pertenece (FK → SEDES, opcional).
+        \item \textit{estudiante\_id (string)}: Identificador del estudiante vinculado (FK → ESTUDIANTES, opcional).
+    \end{itemize}
+
+    \item \textbf{SEDE\_CURSO}: 
+    \begin{itemize}
+        \item \textit{\_id (string)}: Identificador único de la relación (PK).
+        \item \textit{sede\_id (string)}: Llave foránea que referencia al \_id de SEDES.
+        \item \textit{curso\_id (string)}: Llave foránea que referencia al \_id de CURSOS.
+        \item \textit{horario (string)}: Días y horas en que se dicta el curso.
+        \item \textit{costo (double)}: Valor monetario del curso.
+        \item \textit{cupos\_totales (int)}: Número máximo de estudiantes que pueden inscribirse en el curso.
+        \item \textit{cupos\_disponibles (int)}: Número de cupos aún libres para nuevos estudiantes.
+    \end{itemize}
+\end{itemize}
+
+\subsection{Normalización del Modelo Lógico}
+
+El proceso de \textbf{normalización} aplicado al modelo lógico tiene como objetivo \textbf{organizar los datos} de manera que se reduzca la redundancia, se eliminen las dependencias innecesarias y se garantice la coherencia entre las colecciones.  
+
+Aunque el sistema está implementado en \textbf{MongoDB}, que utiliza una estructura NoSQL basada en documentos, el modelo fue diseñado siguiendo los principios de normalización propios de los sistemas relacionales.  
+De esta forma, cada colección representa una entidad independiente, con relaciones claramente definidas mediante referencias (\texttt{ObjectId}), evitando la duplicación de información.  
+
+La normalización del modelo lógico permite:
+\begin{itemize}
+    \item Mantener una estructura \textbf{clara y modular}, separando las entidades principales en colecciones específicas.  
+    \item Reducir los \textbf{errores y la redundancia} de datos al evitar almacenar información repetida en diferentes documentos.  
+    \item Garantizar una \textbf{mayor integridad y consistencia} en los registros a través de relaciones bien establecidas.  
+\end{itemize}
+
+A continuación, se describe cómo el modelo cumple con las tres primeras formas normales (1FN, 2FN y 3FN), aplicadas a nivel lógico dentro del esquema de \textbf{MongoDB}.
+
+
+\subsubsection{Primera Forma Normal (1FN)}
+
+La Primera Forma Normal (1FN) se centra en garantizar que cada campo de una entidad contenga únicamente valores atómicos, es decir, que no existan listas, conjuntos ni datos repetitivos dentro de una misma fila o documento.
+En otras palabras, cada atributo debe almacenar un único valor y cada registro debe poder identificarse de forma única mediante una clave primaria.
+
+Aplicar esta forma normal permite mantener una estructura de datos coherente, ordenada y sin redundancias internas, facilitando la integridad y consistencia de la información.
+
+A continuación, se analiza cada una de las entidades del modelo para verificar su cumplimiento con la Primera Forma Normal (1FN).
+.
+
+\begin{center}
+ \includegraphics[width=12cm]{usuarios.png}\par
+\end{center}
+
+Sí, \textbf{cumple con la Primera Forma Normal (1FN)}, porque:
+
+\begin{itemize}
+    \item Todos los atributos contienen \textbf{valores atómicos} (un solo valor por campo).  
+    \item No hay \textbf{grupos repetitivos} ni listas dentro de los documentos.  
+    \item Cada registro es \textbf{único} gracias al campo \textbf{\_id} (clave primaria).  
+    \item Las referencias \textbf{sede\_id} y \textbf{estudiante\_id} se manejan como \textbf{ObjectId únicos}, no como arreglos.  
+\end{itemize}
+
+\textbf{Conclusión:} La colección \textbf{USUARIOS} está en \textbf{1FN}.
+
+
+\begin{center}
+ \includegraphics[width=12cm]{estudiantes.png}\par
+\end{center}
+
+Sí, \textbf{cumple con la Primera Forma Normal (1FN)}, porque:
+
+\begin{itemize}
+    \item Todos los campos almacenan \textbf{valores atómicos}, sin listas ni grupos repetitivos.  
+    \item Cada estudiante se identifica de forma única mediante el campo \textbf{\_id} (clave primaria).  
+    \item Los atributos \textbf{nombre}, \textbf{documento} y \textbf{contacto} representan valores únicos y simples.  
+    \item El campo \textbf{nivel\_musical} utiliza un \textbf{enum}, garantizando la consistencia de los valores permitidos.  
+\end{itemize}
+
+\textbf{Conclusión:} La colección \textbf{ESTUDIANTES} está en \textbf{1FN}, manteniendo atomicidad e integridad en todos sus campos.
+
+\begin{center}
+ \includegraphics[width=12cm]{profesores.png}\par
+\end{center}
+
+Sí, \textbf{cumple con la Primera Forma Normal (1FN)}, porque:
+
+\begin{itemize}
+    \item Todos los atributos son \textbf{atómicos} y almacenan un único valor por campo.  
+    \item No existen \textbf{campos compuestos} ni listas de valores repetidos.  
+    \item Cada documento está identificado de forma única mediante el campo \textbf{\_id} (clave primaria).  
+    \item Los campos como \textbf{nombre}, \textbf{especialidad}, \textbf{experiencia\_anios} y \textbf{contacto} son independientes y no presentan dependencias internas.
+\end{itemize}
+
+\textbf{Conclusión:} La colección \textbf{PROFESORES} está en \textbf{1FN}, con todos sus valores definidos de manera individual y sin redundancia estructural.
+
+
+\begin{center}
+    \includegraphics[width=12cm]{SEDES.png}
+\end{center}
+
+Sí, \textbf{cumple con la Primera Forma Normal (1FN)}, porque:
+
+\begin{itemize}
+    \item Todos los campos almacenan \textbf{valores atómicos}, sin listas ni grupos repetitivos.  
+    \item Cada sede se identifica de manera única mediante el campo \textbf{\_id} (clave primaria).  
+    \item Los atributos \textbf{ciudad}, \textbf{direccion} y \textbf{capacidad} son independientes entre sí y no contienen estructuras anidadas.  
+\end{itemize}
+
+\textbf{Conclusión:} La colección \textbf{SEDES} está en \textbf{1FN}, manteniendo una estructura simple, sin redundancia ni valores múltiples por campo.
+
+
+\begin{center}
+    \includegraphics[width=12cm]{INSTRUMENTOS.png}
+\end{center}
+
+Sí, \textbf{cumple con la Primera Forma Normal (1FN)}, porque:
+
+\begin{itemize}
+    \item Todos los atributos contienen \textbf{valores atómicos}, sin listas ni grupos repetitivos.  
+    \item No existen \textbf{campos multivaluados} ni estructuras anidadas.  
+    \item Cada documento se identifica de forma única mediante el campo \textbf{\_id} (clave primaria).  
+    \item Las referencias \textbf{sede\_id} y \textbf{tipo\_id} se representan mediante \textbf{ObjectId individuales}, garantizando independencia y consistencia.  
+    \item El campo \textbf{estado} usa un \textbf{enum}, lo que asegura valores únicos y válidos.  
+\end{itemize}
+
+\textbf{Conclusión:} La colección \textbf{INSTRUMENTOS} está en \textbf{1FN}, con una estructura uniforme y campos atómicos correctamente definidos.
+
+
+\begin{center}
+    \includegraphics[width=12cm]{CURSOS.png}
+\end{center}
+
+Sí, \textbf{cumple con la Primera Forma Normal (1FN)}, porque:
+
+\begin{itemize}
+    \item Todos los atributos son \textbf{atómicos} y almacenan un único valor por campo.  
+    \item No hay \textbf{listas} ni \textbf{campos repetitivos} dentro del documento.  
+    \item Cada curso se identifica de forma única mediante el campo \textbf{\_id} (clave primaria).  
+    \item Los campos \textbf{tipo\_instrumento\_id} y \textbf{profesor\_id} se manejan como \textbf{ObjectId únicos}, asegurando referencias individuales.  
+    \item El campo \textbf{nivel} utiliza un \textbf{enum} que controla los valores permitidos, evitando inconsistencias.  
+\end{itemize}
+
+\textbf{Conclusión:} La colección \textbf{CURSOS} está en \textbf{1FN}, ya que todos sus campos son indivisibles y cumplen con los principios de atomicidad.
+
+
+\begin{center}
+    \includegraphics[width=12cm]{SEDE_CURSO.png}
+\end{center}
+
+Sí, \textbf{cumple con la Primera Forma Normal (1FN)}, porque:
+
+\begin{itemize}
+    \item Todos los campos almacenan \textbf{valores atómicos}, sin listas ni grupos repetitivos.  
+    \item Cada registro es \textbf{único} mediante el campo \textbf{\_id} (clave primaria).  
+    \item Las referencias \textbf{sede\_id} y \textbf{curso\_id} se gestionan con \textbf{ObjectId individuales}, garantizando independencia entre documentos.  
+    \item Los atributos \textbf{horario}, \textbf{costo}, \textbf{cupos\_totales} y \textbf{cupos\_disponibles} son valores simples y directos.  
+\end{itemize}
+
+\textbf{Conclusión:} La colección \textbf{SEDE\_CURSO} está en \textbf{1FN}, manteniendo integridad y atomicidad en todos sus campos.
+
+
+\begin{center}
+    \includegraphics[width=12cm]{INSCRIPCIONES.png}
+\end{center}
+
+Sí, \textbf{cumple con la Primera Forma Normal (1FN)}, porque:
+
+\begin{itemize}
+    \item Todos los campos contienen \textbf{valores atómicos}, sin listas ni repeticiones dentro del documento.  
+    \item Cada registro es \textbf{único} gracias al identificador \textbf{\_id} (clave primaria).  
+    \item Las referencias \textbf{estudiante\_id} y \textbf{sede\_curso\_id} se manejan como \textbf{ObjectId individuales}, asegurando independencia entre entidades.  
+    \item Los campos \textbf{fecha\_inscripcion} y \textbf{costo} son valores simples y directos.  
+\end{itemize}
+
+\textbf{Conclusión:} La colección \textbf{INSCRIPCIONES} está en \textbf{1FN}, manteniendo atomicidad e integridad en todos sus atributos.
+
+
+\begin{center}
+    \includegraphics[width=12cm]{RESERVAS_INSTRUMENTOS.png}
+\end{center}
+
+Sí, \textbf{cumple con la Primera Forma Normal (1FN)}, porque:
+
+\begin{itemize}
+    \item Todos los atributos son \textbf{atómicos} y almacenan un único valor por campo.  
+    \item No hay \textbf{listas}, \textbf{campos compuestos} ni \textbf{grupos repetitivos}.  
+    \item Cada documento se identifica de forma única mediante el campo \textbf{\_id} (clave primaria).  
+    \item Las referencias \textbf{instrumento\_id} y \textbf{estudiante\_id} se manejan como \textbf{ObjectId individuales}, garantizando independencia entre documentos.  
+    \item Los campos de tipo \textbf{date} (\textbf{fecha\_reserva}, \textbf{fecha\_devolucion}) representan valores simples y únicos.  
+\end{itemize}
+
+\textbf{Conclusión:} La colección \textbf{RESERVAS\_INSTRUMENTOS} está en \textbf{1FN}, cumpliendo con la atomicidad y unicidad de los datos.
+
+
+\begin{center}
+    \includegraphics[width=12cm]{CATEGORIAS_INSTRUMENTO.png}
+\end{center}
+
+Sí, \textbf{cumple con la Primera Forma Normal (1FN)}, porque:
+
+\begin{itemize}
+    \item Todos los campos contienen \textbf{valores atómicos}, sin listas ni repeticiones.  
+    \item No existen \textbf{campos multivaluados} ni dependencias internas entre los atributos.  
+    \item Cada documento está identificado de forma única mediante el campo \textbf{\_id} (clave primaria).  
+    \item El atributo \textbf{nombre} representa un valor único y simple por cada categoría.  
+\end{itemize}
+
+\textbf{Conclusión:} La colección \textbf{CATEGORIAS\_INSTRUMENTO} está en \textbf{1FN}, manteniendo una estructura simple y correctamente normalizada.
+
+
+\begin{center}
+    \includegraphics[width=12cm]{TIPOS_INSTRUMENTO.png}
+\end{center}
+
+Sí, \textbf{cumple con la Primera Forma Normal (1FN)}, porque:
+
+\begin{itemize}
+    \item Cada campo contiene \textbf{un solo valor atómico}, sin listas ni repeticiones.  
+    \item No hay \textbf{campos compuestos} ni estructuras anidadas dentro del documento.  
+    \item Cada tipo de instrumento se identifica de forma única mediante el campo \textbf{\_id} (clave primaria).  
+    \item La relación con \textbf{CATEGORIAS\_INSTRUMENTO} se maneja mediante el campo \textbf{categoria\_id}, representado como un \textbf{ObjectId individual}.  
+\end{itemize}
+
+\textbf{Conclusión:} La colección \textbf{TIPOS\_INSTRUMENTO} está en \textbf{1FN}, asegurando datos atómicos y correctamente estructurados.
+
+
+
+\subsubsection{Segunda Forma Normal (2FN)}
+
+La \textbf{Segunda Forma Normal (2FN)} se centra en eliminar las \textbf{dependencias parciales}, es decir, cuando un atributo depende solo de una parte de la clave principal y no de toda ella.  
+Este principio se aplica en estructuras con \textbf{claves compuestas}, garantizando que cada atributo dependa únicamente del identificador completo del registro o documento principal.
+
+A continuación, se analiza cada una de las entidades del modelo para verificar su cumplimiento con la \textbf{Primera Forma Normal (2FN)}.
+
+\begin{center}
+    \includegraphics[width=12cm]{USUARIOS.png}
+\end{center}
+
+Sí, \textbf{cumple con la Segunda Forma Normal (2FN)}, porque:
+
+\begin{itemize}
+    \item La clave primaria es el campo \textbf{\_id}, por lo que \textbf{no existen claves compuestas}.  
+    \item Todos los atributos dependen \textbf{únicamente del identificador \_id} y no entre sí.  
+    \item Las referencias \textbf{sede\_id} y \textbf{estudiante\_id} son \textbf{llaves foráneas independientes}, que no provocan dependencias parciales ni redundancia.  
+    \item No hay atributos que dependan solo de una parte de la clave (ya que solo hay una).  
+\end{itemize}
+
+\textbf{Conclusión:} La colección \textbf{USUARIOS} está en \textbf{2FN}, con dependencias completas respecto a su clave primaria y sin redundancias internas.
+
+
+\begin{center}
+    \includegraphics[width=12cm]{ESTUDIANTES.png}
+\end{center}
+
+Sí, \textbf{cumple con la Segunda Forma Normal (2FN)}, porque:
+
+\begin{itemize}
+    \item La clave primaria es \textbf{\_id}, por lo que \textbf{no existen claves compuestas}.  
+    \item Todos los atributos (\textbf{nombre}, \textbf{documento}, \textbf{contacto}, \textbf{nivel\_musical}) dependen \textbf{únicamente} del campo \textbf{\_id}.  
+    \item No hay dependencias parciales ni atributos que dependan entre sí.  
+    \item Cada registro es independiente y está completamente determinado por su identificador único.  
+\end{itemize}
+
+\textbf{Conclusión:} La colección \textbf{ESTUDIANTES} está en \textbf{2FN}, ya que todos sus campos dependen totalmente del identificador principal y no existen dependencias parciales.
+
+
+\begin{center}
+    \includegraphics[width=12cm]{SEDES.png}
+\end{center}
+
+Sí, \textbf{cumple con la Segunda Forma Normal (2FN)}, porque:
+
+\begin{itemize}
+    \item La clave primaria es \textbf{\_id}, por lo que no existen \textbf{claves compuestas}.  
+    \item Todos los atributos (\textbf{ciudad}, \textbf{direccion}, \textbf{capacidad}) dependen completamente del campo \textbf{\_id}.  
+    \item No hay dependencias parciales ni relaciones entre atributos no clave.  
+    \item Cada registro de sede es independiente y determinado únicamente por su identificador.  
+\end{itemize}
+
+\textbf{Conclusión:} La colección \textbf{SEDES} está en \textbf{2FN}, ya que todos sus atributos dependen por completo de la clave primaria y no presentan redundancias internas.
+
+
+\begin{center}
+    \includegraphics[width=12cm]{PROFESORES.png}
+\end{center}
+
+Sí, \textbf{cumple con la Segunda Forma Normal (2FN)}, porque:
+
+\begin{itemize}
+    \item La clave primaria es \textbf{\_id}, lo que elimina la posibilidad de \textbf{dependencias parciales}.  
+    \item Todos los atributos (\textbf{nombre}, \textbf{especialidad}, \textbf{experiencia\_anios}, \textbf{contacto}) dependen \textbf{directamente} del identificador \textbf{\_id}.  
+    \item No existen relaciones de dependencia entre los atributos no clave.  
+    \item Cada profesor se identifica de forma única mediante su \textbf{\_id}, y sus datos son completamente independientes.  
+\end{itemize}
+
+\textbf{Conclusión:} La colección \textbf{PROFESORES} está en \textbf{2FN}, ya que todos los atributos dependen totalmente de la clave primaria sin dependencias parciales.
+
+
+\begin{center}
+    \includegraphics[width=12cm]{INSTRUMENTOS.png}
+\end{center}
+
+Sí, \textbf{cumple con la Segunda Forma Normal (2FN)}, porque:
+
+\begin{itemize}
+    \item La clave primaria es \textbf{\_id}, por lo que no existen \textbf{claves compuestas} ni dependencias parciales.  
+    \item Todos los atributos (\textbf{codigo\_unico}, \textbf{marca}, \textbf{modelo}, \textbf{estado}) dependen directamente del identificador \textbf{\_id}.  
+    \item Las referencias \textbf{sede\_id} y \textbf{tipo\_id} son llaves foráneas independientes, sin dependencia entre sí ni con otros atributos no clave.  
+    \item No hay atributos que dependan parcialmente de otra columna distinta de la clave principal.  
+\end{itemize}
+
+\textbf{Conclusión:} La colección \textbf{INSTRUMENTOS} está en \textbf{2FN}, dado que todos sus campos dependen completamente del identificador principal y no existen dependencias parciales.
+
+
+\begin{center}
+    \includegraphics[width=12cm]{CURSOS.png}
+\end{center}
+
+Sí, \textbf{cumple con la Segunda Forma Normal (2FN)}, porque:
+
+\begin{itemize}
+    \item La clave primaria es \textbf{\_id}, por lo que no existen \textbf{claves compuestas} ni dependencias parciales.  
+    \item Todos los atributos (\textbf{nombre}, \textbf{nivel}, \textbf{duracion\_horas}) dependen directamente del identificador \textbf{\_id}.  
+    \item Las llaves foráneas \textbf{tipo\_instrumento\_id} y \textbf{profesor\_id} son campos independientes que no generan dependencias parciales con otros atributos.  
+    \item No hay relaciones de dependencia entre atributos no clave dentro de la entidad.  
+\end{itemize}
+
+\textbf{Conclusión:} La colección \textbf{CURSOS} está en \textbf{2FN}, ya que todos los atributos dependen totalmente de la clave primaria y no presentan redundancias ni dependencias parciales.
+
+
+\begin{center}
+    \includegraphics[width=12cm]{SEDE_CURSO.png}
+\end{center}
+
+Sí, \textbf{cumple con la Segunda Forma Normal (2FN)}, porque:
+
+\begin{itemize}
+    \item La clave primaria es \textbf{\_id}, lo que evita la existencia de \textbf{claves compuestas}.  
+    \item Todos los atributos (\textbf{sede\_id}, \textbf{curso\_id}, \textbf{horario}, \textbf{costo}, \textbf{cupos\_totales}, \textbf{cupos\_disponibles}) dependen directamente del campo \textbf{\_id}.  
+    \item No hay dependencias parciales ni relaciones entre los atributos no clave.  
+    \item Las referencias \textbf{sede\_id} y \textbf{curso\_id} funcionan como llaves foráneas independientes, asegurando integridad referencial sin redundancia.  
+\end{itemize}
+
+\textbf{Conclusión:} La colección \textbf{SEDE\_CURSO} está en \textbf{2FN}, ya que todos sus atributos dependen completamente de la clave primaria y no existen dependencias parciales.
+
+
+\begin{center}
+    \includegraphics[width=12cm]{INSCRIPCIONES.png}
+\end{center}
+
+Sí, \textbf{cumple con la Segunda Forma Normal (2FN)}, porque:
+
+\begin{itemize}
+    \item La clave primaria es \textbf{\_id}, por lo tanto \textbf{no existen claves compuestas} ni dependencias parciales.  
+    \item Todos los atributos (\textbf{estudiante\_id}, \textbf{sede\_curso\_id}, \textbf{fecha\_inscripcion}, \textbf{costo}) dependen directamente del campo \textbf{\_id}.  
+    \item Las llaves foráneas \textbf{estudiante\_id} y \textbf{sede\_curso\_id} son campos independientes y no generan dependencias entre sí.  
+    \item No hay atributos que dependan de otros atributos no clave dentro del documento.  
+\end{itemize}
+
+\textbf{Conclusión:} La colección \textbf{INSCRIPCIONES} está en \textbf{2FN}, ya que todos sus atributos dependen completamente del identificador principal y no existen dependencias parciales.
+
+
+\begin{center}
+    \includegraphics[width=12cm]{RESERVAS_INSTRUMENTOS.png}
+\end{center}
+
+Sí, \textbf{cumple con la Segunda Forma Normal (2FN)}, porque:
+
+\begin{itemize}
+    \item La clave primaria es \textbf{\_id}, lo que elimina la posibilidad de \textbf{dependencias parciales}.  
+    \item Todos los atributos (\textbf{instrumento\_id}, \textbf{estudiante\_id}, \textbf{fecha\_reserva}, \textbf{fecha\_devolucion}) dependen completamente del campo \textbf{\_id}.  
+    \item Las llaves foráneas \textbf{instrumento\_id} y \textbf{estudiante\_id} son independientes y no presentan dependencias entre sí.  
+    \item No existen relaciones de dependencia entre atributos no clave dentro del documento.  
+\end{itemize}
+
+\textbf{Conclusión:} La colección \textbf{RESERVAS\_INSTRUMENTOS} está en \textbf{2FN}, ya que todos los atributos dependen únicamente de la clave primaria y no existen dependencias parciales.
+
+
+\begin{center}
+    \includegraphics[width=12cm]{CATEGORIAS_INSTRUMENTO.png}
+\end{center}
+
+Sí, \textbf{cumple con la Segunda Forma Normal (2FN)}, porque:
+
+\begin{itemize}
+    \item La clave primaria es \textbf{\_id}, por lo que \textbf{no existen claves compuestas}.  
+    \item Todos los atributos (\textbf{nombre}) dependen directamente del identificador \textbf{\_id}.  
+    \item No hay dependencias parciales ni relaciones entre atributos no clave.  
+    \item Cada documento se identifica de forma única y mantiene independencia respecto a otros registros.  
+\end{itemize}
+
+\textbf{Conclusión:} La colección \textbf{CATEGORIAS\_INSTRUMENTO} está en \textbf{2FN}, ya que todos sus campos dependen completamente de la clave primaria y no presentan dependencias parciales.
+
+
+\begin{center}
+    \includegraphics[width=12cm]{TIPOS_INSTRUMENTO.png}
+\end{center}
+
+Sí, \textbf{cumple con la Segunda Forma Normal (2FN)}, porque:
+
+\begin{itemize}
+    \item La clave primaria es \textbf{\_id}, por lo que \textbf{no existen claves compuestas} ni dependencias parciales.  
+    \item Todos los atributos (\textbf{nombre\_tipo}, \textbf{descripcion}, \textbf{categoria\_id}) dependen directamente del identificador \textbf{\_id}.  
+    \item La llave foránea \textbf{categoria\_id} es independiente y no genera dependencia con los demás atributos.  
+    \item No hay relaciones de dependencia entre atributos no clave dentro del documento.  
+\end{itemize}
+
+\textbf{Conclusión:} La colección \textbf{TIPOS\_INSTRUMENTO} está en \textbf{2FN}, ya que todos los campos dependen totalmente de la clave primaria y no existen dependencias parciales.
+
+
+
+\subsubsection{Tercera Forma Normal (3FN)}
+
+La Tercera Forma Normal (3FN) se alcanza cuando se eliminan las dependencias transitivas, es decir, cuando ningún atributo no clave depende de otro atributo no clave dentro de una misma colección.
+El objetivo es asegurar que todos los campos dependan únicamente del identificador principal (\_id) y no entre sí, evitando redundancias y actualizaciones inconsistentes.
+
+En MongoDB, esto se logra estructurando las colecciones de manera que cada documento almacene solo la información directamente relacionada con su propósito, mientras las dependencias se gestionan mediante referencias (ObjectId) entre colecciones independientes.
+
+A continuación, se analiza cada una de las entidades del modelo para verificar su cumplimiento con la Primera Forma Normal (3FN).
+
+\begin{center}
+    \includegraphics[width=12cm]{USUARIOS.png}
+\end{center}
+
+Sí, la entidad \textbf{USUARIOS} cumple con la \textbf{Tercera Forma Normal (3FN)} porque:
+
+\begin{itemize}
+    \item Todos los \textbf{atributos dependen directamente} de la clave primaria (\_id) y no de otros atributos no clave.  
+    \item No existen \textbf{dependencias transitivas}, ya que \textbf{sede\_id} y \textbf{estudiante\_id} son referencias externas (FK) hacia otras colecciones, sin contener información adicional.  
+    \item Los datos son \textbf{atómicos} y las relaciones están correctamente separadas mediante identificadores únicos.  
+\end{itemize}
+
+\textbf{Conclusión:} La colección \textbf{USUARIOS} está en \textbf{3FN}, garantizando independencia, integridad y ausencia de redundancias entre atributos.
+
+
+\begin{center}
+    \includegraphics[width=12cm]{ESTUDIANTES.png}
+\end{center}
+
+Sí, la entidad \textbf{ESTUDIANTES} cumple con la \textbf{Tercera Forma Normal (3FN)} porque:
+
+\begin{itemize}
+    \item Todos los atributos (\textbf{nombre}, \textbf{documento}, \textbf{contacto}, \textbf{nivel\_musical}) dependen directamente del identificador principal (\_id), sin depender entre ellos.  
+    \item No existen \textbf{dependencias transitivas}; por ejemplo, \textbf{nivel\_musical} no depende de \textbf{nombre} o \textbf{documento}.  
+    \item Los valores son \textbf{atómicos}, ya que cada campo almacena un único dato.  
+    \item No hay información redundante o derivada; cualquier relación con otras entidades se maneja mediante referencias externas.  
+\end{itemize}
+
+\textbf{Conclusión:} La colección \textbf{ESTUDIANTES} está en \textbf{3FN}, garantizando estructura clara, sin dependencias transitivas ni duplicaciones.
+
+
+\begin{center}
+    \includegraphics[width=12cm]{SEDES.png}
+\end{center}
+
+Sí, la entidad \textbf{SEDES} cumple con la \textbf{Tercera Forma Normal (3FN)} porque:
+
+\begin{itemize}
+    \item Todos los atributos dependen directamente de la clave primaria (\_id).  
+    \item No existen dependencias transitivas; \textbf{ciudad}, \textbf{direccion} y \textbf{capacidad} son independientes.  
+    \item Los valores son \textbf{atómicos} y no hay agrupaciones o repeticiones de datos.  
+    \item La información relacionada se mantiene en otras colecciones, evitando redundancia.  
+\end{itemize}
+
+\textbf{Conclusión:} La colección \textbf{SEDES} está en \textbf{3FN}, asegurando que cada campo dependa exclusivamente del identificador de la sede.
+
+
+\begin{center}
+    \includegraphics[width=12cm]{PROFESORES.png}
+\end{center}
+
+Sí, la entidad \textbf{PROFESORES} cumple con la \textbf{Tercera Forma Normal (3FN)} porque:
+
+\begin{itemize}
+    \item Todos los atributos (\textbf{nombre}, \textbf{especialidad}, \textbf{experiencia\_anios}, \textbf{contacto}) dependen directamente de la clave primaria (\_id).  
+    \item No existen dependencias transitivas; ningún atributo depende de otro atributo no clave.  
+    \item Los datos son \textbf{atómicos}.  
+    \item Las relaciones con otras entidades se manejan mediante claves foráneas externas.  
+\end{itemize}
+
+\textbf{Conclusión:} La colección \textbf{PROFESORES} está en \textbf{3FN}, asegurando independencia y ausencia de redundancia.
+
+
+\begin{center}
+    \includegraphics[width=12cm]{INSTRUMENTOS.png}
+\end{center}
+
+Sí, la entidad \textbf{INSTRUMENTOS} cumple con la \textbf{Tercera Forma Normal (3FN)} porque:
+
+\begin{itemize}
+    \item Todos los atributos (\textbf{codigo\_unico}, \textbf{marca}, \textbf{modelo}, \textbf{estado}, \textbf{sede\_id}, \textbf{tipo\_id}) dependen directamente de la clave primaria (\_id).  
+    \item No existen dependencias transitivas; \textbf{tipo\_id} y \textbf{sede\_id} son referencias externas.  
+    \item Cada campo es \textbf{atómico}.  
+    \item La información relacionada con sede o tipo de instrumento se mantiene en sus propias colecciones.  
+\end{itemize}
+
+\textbf{Conclusión:} La colección \textbf{INSTRUMENTOS} está en \textbf{3FN}, garantizando consistencia y separación de datos.
+
+
+\begin{center}
+    \includegraphics[width=12cm]{CURSOS.png}
+\end{center}
+
+Sí, la entidad \textbf{CURSOS} cumple con la \textbf{Tercera Forma Normal (3FN)} porque:
+
+\begin{itemize}
+    \item Todos los atributos dependen directamente del identificador principal (\_id).  
+    \item No existen dependencias transitivas; \textbf{tipo\_instrumento\_id} y \textbf{profesor\_id} son referencias externas.  
+    \item Los valores son \textbf{atómicos}.  
+    \item La separación de entidades evita redundancia.  
+\end{itemize}
+
+\textbf{Conclusión:} La colección \textbf{CURSOS} está en \textbf{3FN}, asegurando integridad referencial y consistencia.
+
+
+\begin{center}
+    \includegraphics[width=12cm]{SEDE_CURSO.png}
+\end{center}
+
+Sí, la entidad \textbf{SEDE\_CURSO} cumple con la \textbf{Tercera Forma Normal (3FN)} porque:
+
+\begin{itemize}
+    \item Todos los atributos dependen directamente del identificador principal (\_id).  
+    \item No existen dependencias transitivas; \textbf{sede\_id} y \textbf{curso\_id} son claves foráneas.  
+    \item Los campos \textbf{horario}, \textbf{costo}, \textbf{cupos\_totales} y \textbf{cupos\_disponibles} son propios de la relación.  
+\end{itemize}
+
+\textbf{Conclusión:} La colección \textbf{SEDE\_CURSO} está en \textbf{3FN}, manteniendo independencia y evitando redundancias.
+
+
+\begin{center}
+    \includegraphics[width=12cm]{INSCRIPCIONES.png}
+\end{center}
+
+Sí, la entidad \textbf{INSCRIPCIONES} cumple con la \textbf{Tercera Forma Normal (3FN)} porque:
+
+\begin{itemize}
+    \item Todos los atributos dependen directamente del identificador único (\_id).  
+    \item No existen dependencias transitivas; \textbf{estudiante\_id} y \textbf{sede\_curso\_id} son referencias externas.  
+    \item Los atributos \textbf{fecha\_inscripcion} y \textbf{costo} pertenecen exclusivamente a la inscripción.  
+\end{itemize}
+
+\textbf{Conclusión:} La colección \textbf{INSCRIPCIONES} está en \textbf{3FN}, manteniendo independencia total y eliminando redundancia.
+
+
+\begin{center}
+    \includegraphics[width=12cm]{RESERVAS_INSTRUMENTOS.png}
+\end{center}
+
+Sí, la entidad \textbf{RESERVAS\_INSTRUMENTOS} cumple con la \textbf{Tercera Forma Normal (3FN)} porque:
+
+\begin{itemize}
+    \item Cada atributo depende directamente del identificador único (\_id).  
+    \item No existen dependencias transitivas; \textbf{instrumento\_id} y \textbf{estudiante\_id} son referencias externas.  
+    \item Los campos \textbf{fecha\_reserva} y \textbf{fecha\_devolucion} son propios de la reserva.  
+\end{itemize}
+
+\textbf{Conclusión:} La colección \textbf{RESERVAS\_INSTRUMENTOS} está en \textbf{3FN}, garantizando registros únicos sin redundancia.
+
+
+\begin{center}
+    \includegraphics[width=12cm]{CATEGORIAS_INSTRUMENTO.png}
+\end{center}
+
+Sí, la entidad \textbf{CATEGORIAS\_INSTRUMENTO} cumple con la \textbf{Tercera Forma Normal (3FN)} porque:
+
+\begin{itemize}
+    \item Todos los atributos dependen directamente del identificador único (\_id).  
+    \item No existen dependencias transitivas; \textbf{nombre} depende únicamente de \_id.  
+    \item Los valores son \textbf{atómicos}.  
+\end{itemize}
+
+\textbf{Conclusión:} La colección \textbf{CATEGORIAS\_INSTRUMENTO} cumple plenamente con la \textbf{3FN}.
+
+
+\begin{center}
+    \includegraphics[width=12cm]{TIPOS_INSTRUMENTO.png}
+\end{center}
+
+Sí, la entidad \textbf{TIPOS\_INSTRUMENTO} cumple con la \textbf{Tercera Forma Normal (3FN)} porque:
+
+\begin{itemize}
+    \item Todos los atributos dependen directamente del identificador único (\_id).  
+    \item No existen dependencias transitivas; \textbf{categoria\_id} es una FK hacia \textbf{CATEGORIAS\_INSTRUMENTO}.  
+    \item Los atributos \textbf{nombre\_tipo} y \textbf{descripcion} no dependen entre sí ni de otros campos.  
+\end{itemize}
+
+\textbf{Conclusión:} La colección \textbf{TIPOS\_INSTRUMENTO} está en \textbf{3FN}, garantizando independencia entre entidades y evitando redundancia mediante referencias externas.
+
+
+\subsection{Construcción modelo físico}
+
+El modelo físico es la última fase del proceso de diseño de una base de datos y representa la forma en que la información será almacenada y gestionada de manera concreta dentro de un sistema de administración de bases de datos específico (En este caso MongoDB). A diferencia del modelo conceptual, que trabaja en un nivel abstracto de entidades y relaciones, y del modelo lógico, que organiza los datos en tablas, el modelo físico define cómo se materializan realmente esos datos en el motor elegido.
+
+\subsubsection{Descripción}
+El presente script implementa el \textbf{modelo físico} de la base de datos \textbf{Campus Music}, utilizando el sistema de gestión de bases de datos \textbf{MongoDB}.  
+En esta etapa, el diseño lógico previamente definido se materializa mediante la creación de \textbf{colecciones}, \textbf{validaciones}, \textbf{relaciones} y \textbf{reglas de integridad}.
+
+Cada colección es creada utilizando el comando \textbf{db.createCollection()}, acompañado de un \textbf{validador \$jsonSchema}, el cual define la \textbf{estructura de los documentos}, los \textbf{tipos de datos permitidos}, los \textbf{campos requeridos} y las \textbf{restricciones específicas} de cada entidad.  
+Además, se implementan \textbf{índices (createIndex)} para garantizar la \textbf{unicidad de registros clave} y optimizar la \textbf{eficiencia en las consultas}.
+
+La base de datos se denomina \textbf{campus\_music}, y centraliza toda la información relacionada con \textbf{usuarios}, \textbf{profesores}, \textbf{estudiantes}, \textbf{sedes}, \textbf{cursos}, \textbf{instrumentos}, \textbf{reservas}, \textbf{categorías} y \textbf{tipos de instrumento}, así como las \textbf{inscripciones a los cursos}.
+
+
+\begin{verbatim}
+use("campus_music");
+//
+// Colección: usuarios
+//
+db.createCollection("usuarios", {
+  validator: {
+    $jsonSchema: {
+      bsonType: "object",
+      required: ["nombre", "correo", "password", "rol"],
+      properties: {
+        _id: { bsonType: "objectId" },
+        nombre: { bsonType: "string", description: "Nombre completo del usuario" },
+        correo: {
+          bsonType: "string",
+          pattern: "^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$",
+          description: "Email válido"
+        },
+        password: { bsonType: "string", description: "Hash de la contraseña" },
+        rol: {
+          enum: ["administrador", "empleado", "estudiante"],
+          description: "Rol del usuario"
+        },
+        .....
+    }
+  },
+  validationLevel: "strict"
+});
+
+// Índices para usuarios
+db.usuarios.createIndex({ correo: 1 }, { unique: true, name: "u_correo" });
+db.usuarios.createIndex({ nombre: 1 }, { name: "i_nombre" });
+db.usuarios.createIndex({ sede_id: 1 }, { name: "i_sede" });
+
+......
+\end{verbatim}
+\href{https://drive.google.com/file/d/1hI-kb60W7BPwaIww9NVPsHNthY_7USZR/view?usp=sharing}{Código completo de la configuración de la base de datos}
+
+\subsubsection{Descripción Técnica}
+
+\subsubsection{Colecciones de la Base de Datos \texttt{campus\_music}}
+
+\subsubsection{Colección: USUARIOS}
+
+\textbf{Descripción General:} Crea la colección \texttt{usuarios}, que almacena los datos de todas las personas con acceso al sistema, incluyendo administradores, empleados y estudiantes. Centraliza la gestión de credenciales, roles y relaciones con otras entidades.
+
+\textbf{Descripción Técnica:}
+\begin{itemize}
+    \item \textbf{Base de datos:} \texttt{campus\_music}
+    \item \textbf{Colección:} \texttt{usuarios}
+    \item \textbf{Tipo de documento:} \texttt{object}
+\end{itemize}
+
+\textbf{Campos y restricciones:}
+\begin{itemize}
+    \item \textit{\_id:} \texttt{objectId}. Identificador único del usuario.
+    \item \textit{nombre:} \texttt{string}. Nombre completo del usuario.
+    \item \textit{correo:} \texttt{string}. Validado mediante expresión regular para formato de correo electrónico.
+    \item \textit{password:} \texttt{string}. Hash o contraseña con longitud mínima de 6 caracteres.
+    \item \textit{rol:} \texttt{enum}. Valores permitidos: \texttt{administrador}, \texttt{empleado}, \texttt{estudiante}.
+    \item \textit{sede\_id:} \texttt{objectId | null}. Referencia a \textbf{SEDES} (solo empleados).
+    \item \textit{estudiante\_id:} \texttt{objectId | null}. Referencia a \textbf{ESTUDIANTES} (solo estudiantes).
+    \item \textit{creado\_en:} \texttt{date}. Fecha de creación del usuario.
+    \item \textit{activo:} \texttt{bool}. Indica si el usuario está activo en el sistema.
+\end{itemize}
+
+\textbf{Índices:}
+\begin{itemize}
+    \item \texttt{correo} → Único.
+    \item \texttt{nombre}, \texttt{sede\_id} → Búsqueda rápida.
+\end{itemize}
+
+\textbf{Propósito:}
+\begin{itemize}
+    \item Gestionar roles, accesos y vínculos con estudiantes o sedes.
+    \item Validar formato y unicidad de correos electrónicos.
+    \item Asegurar integridad en los registros de usuarios.
+\end{itemize}
+
+
+
+\subsubsection{Colección: PROFESORES}
+
+\textbf{Descripción General:} Registra la información del personal docente que imparte cursos dentro de la institución.
+
+\textbf{Descripción Técnica:}
+\begin{itemize}
+    \item \textbf{Colección:} \texttt{profesores}
+    \item \textbf{Tipo de documento:} \texttt{object}
+\end{itemize}
+
+\textbf{Campos y restricciones:}
+\begin{itemize}
+    \item \textit{\_id:} \texttt{objectId}. Identificador único del profesor.
+    \item \textit{nombre:} \texttt{string}. Nombre completo del profesor.
+    \item \textit{especialidad:} \texttt{string}. Área o instrumento de especialización.
+    \item \textit{experiencia\_anios:} \texttt{int}. Años de experiencia profesional (≥ 0).
+    \item \textit{contacto:} \texttt{string}. Medio de contacto (teléfono o correo).
+    \item \textit{documento:} \texttt{string | null}. Documento de identidad (opcional).
+    \item \textit{activo:} \texttt{bool}. Estado del profesor.
+\end{itemize}
+
+\textbf{Índices:}
+\begin{itemize}
+    \item \texttt{nombre} → Búsqueda rápida.
+    \item \texttt{documento} → Permite búsqueda por documento (no único).
+\end{itemize}
+
+\textbf{Propósito:}
+\begin{itemize}
+    \item Mantener la información profesional y de contacto del personal docente.
+    \item Facilitar la asignación de profesores a cursos.
+    \item Garantizar consistencia mediante validaciones y tipos definidos.
+\end{itemize}
+
+
+
+\subsubsection{Colección: ESTUDIANTES}
+
+\textbf{Descripción General:} Contiene los datos personales y académicos de los estudiantes registrados en Campus Music.
+
+\textbf{Descripción Técnica:}
+\begin{itemize}
+    \item \textbf{Colección:} \texttt{estudiantes}
+    \item \textbf{Tipo de documento:} \texttt{object}
+\end{itemize}
+
+\textbf{Campos y restricciones:}
+\begin{itemize}
+    \item \textit{\_id:} \texttt{objectId}. Identificador único del estudiante.
+    \item \textit{nombre:} \texttt{string}. Nombre completo del estudiante.
+    \item \textit{documento:} \texttt{string}. Documento de identidad.
+    \item \textit{contacto:} \texttt{string}. Información de contacto.
+    \item \textit{nivel\_musical:} \texttt{enum}. Valores: \texttt{básico}, \texttt{intermedio}, \texttt{avanzado}.
+    \item \textit{fecha\_nacimiento:} \texttt{date | null}. Fecha de nacimiento (opcional).
+    \item \textit{activo:} \texttt{bool}. Estado del estudiante.
+\end{itemize}
+
+\textbf{Índices:}
+\begin{itemize}
+    \item \texttt{documento} → Único.
+    \item \texttt{nombre} → Búsqueda rápida.
+\end{itemize}
+
+\textbf{Propósito:}
+\begin{itemize}
+    \item Registrar la información académica y personal de los estudiantes.
+    \item Evitar duplicados mediante índice único en documento.
+    \item Mantener control del estado de los alumnos activos.
+\end{itemize}
+
+
+
+\subsubsection{Colección: SEDES}
+
+\textbf{Descripción General:} Representa las diferentes sedes donde la institución ofrece sus servicios y cursos.
+
+\textbf{Descripción Técnica:}
+\begin{itemize}
+    \item \textbf{Colección:} \texttt{sedes}
+    \item \textbf{Tipo de documento:} \texttt{object}
+\end{itemize}
+
+\textbf{Campos y restricciones:}
+\begin{itemize}
+    \item \textit{\_id:} \texttt{objectId}. Identificador único de la sede.
+    \item \textit{ciudad:} \texttt{string}. Ciudad donde se ubica la sede.
+    \item \textit{direccion:} \texttt{string}. Dirección exacta.
+    \item \textit{capacidad:} \texttt{int}. Capacidad máxima mayor o igual a 0.
+    \item \textit{telefono:} \texttt{string | null}. Teléfono de contacto (opcional).
+    \item \textit{responsable:} \texttt{string | null}. Persona encargada de la sede.
+\end{itemize}
+
+\textbf{Índices:}
+\begin{itemize}
+    \item (\texttt{ciudad}, \texttt{direccion}) → Único.
+    \item \texttt{ciudad} → Búsqueda rápida.
+\end{itemize}
+
+\textbf{Propósito:}
+\begin{itemize}
+    \item Gestionar las sedes físicas de la institución.
+    \item Evitar duplicación por ciudad y dirección.
+    \item Relacionarse con cursos, usuarios e instrumentos.
+\end{itemize}
+
+
+
+\subsubsection{Colección: CURSOS}
+
+\textbf{Descripción General:} Define los programas académicos y clases musicales ofrecidos.
+
+\textbf{Descripción Técnica:}
+\begin{itemize}
+    \item \textbf{Colección:} \texttt{cursos}
+    \item \textbf{Tipo de documento:} \texttt{object}
+\end{itemize}
+
+\textbf{Campos y restricciones:}
+\begin{itemize}
+    \item \textit{\_id:} \texttt{objectId}. Identificador único del curso.
+    \item \textit{nombre:} \texttt{string}. Nombre del curso.
+    \item \textit{nivel:} \texttt{enum}. Nivel de enseñanza (\texttt{básico}, \texttt{intermedio}, \texttt{avanzado}).
+    \item \textit{duracion\_horas:} \texttt{int}. Total de horas mayor o igual a 1.
+    \item \textit{tipo\_instrumento\_id:} \texttt{objectId | null}. Relación con \textbf{TIPOS\_INSTRUMENTO}.
+    \item \textit{profesor\_id:} \texttt{objectId | null}. Relación con \textbf{PROFESORES}.
+    \item \textit{descripcion:} \texttt{string | null}. Descripción opcional.
+\end{itemize}
+
+\textbf{Índices:}
+\begin{itemize}
+    \item (\texttt{nombre}, \texttt{nivel}) → Búsqueda combinada.
+    \item \texttt{profesor\_id} → Filtrado rápido.
+\end{itemize}
+
+\textbf{Propósito:}
+\begin{itemize}
+    \item Gestionar los cursos ofrecidos.
+    \item Asociar profesores y tipos de instrumentos.
+    \item Facilitar búsquedas por nombre o nivel.
+\end{itemize}
+
+
+
+\subsubsection{Colección: SEDE\_CURSO}
+
+\textbf{Descripción General:} Modela la relación N:M entre sedes y cursos, permitiendo ofrecer un mismo curso en distintas sedes con horarios y costos diferentes.
+
+\textbf{Descripción Técnica:}
+\begin{itemize}
+    \item \textbf{Colección:} \texttt{sede\_curso}
+    \item \textbf{Tipo de documento:} \texttt{object}
+\end{itemize}
+
+\textbf{Campos y restricciones:}
+\begin{itemize}
+    \item \textit{\_id:} \texttt{objectId}.
+    \item \textit{sede\_id:} \texttt{objectId}. Referencia a \textbf{SEDES}.
+    \item \textit{curso\_id:} \texttt{objectId}. Referencia a \textbf{CURSOS}.
+    \item \textit{horario:} \texttt{string}.
+    \item \textit{costo:} \texttt{double}. Valor económico mayor o igual a 0.
+    \item \textit{cupos\_totales:} \texttt{int}. Cupos máximos mayor o igual a 0.
+    \item \textit{cupos\_disponibles:} \texttt{int}. Cupos restantes mayor o igual a 0.
+    \item \textit{activo:} \texttt{bool}. Estado del curso en la sede.
+\end{itemize}
+
+\textbf{Índices:}
+\begin{itemize}
+    \item (\texttt{sede\_id}, \texttt{curso\_id}) → Único.
+    \item \texttt{curso\_id}, \texttt{sede\_id} → Búsqueda rápida.
+\end{itemize}
+
+\textbf{Propósito:}
+\begin{itemize}
+    \item Controlar la disponibilidad y costos de cursos por sede.
+    \item Evitar duplicación de combinaciones sede–curso.
+    \item Gestionar cupos en tiempo real.
+\end{itemize}
+
+
+\subsubsection{Colección: INSCRIPCIONES}
+
+\textbf{Descripción General:} Administra las matrículas de los estudiantes a los cursos ofertados.
+
+\textbf{Descripción Técnica:}
+\begin{itemize}
+    \item \textbf{Colección:} \texttt{inscripciones}
+    \item \textbf{Tipo de documento:} \texttt{object}
+\end{itemize}
+
+\textbf{Campos y restricciones:}
+\begin{itemize}
+    \item \textit{\_id:} \texttt{objectId}.
+    \item \textit{estudiante\_id:} \texttt{objectId}. Referencia a \textbf{ESTUDIANTES}.
+    \item \textit{sede\_curso\_id:} \texttt{objectId}. Referencia a \textbf{SEDE\_CURSO}.
+    \item \textit{fecha\_inscripcion:} \texttt{date}.
+    \item \textit{costo:} \texttt{double}. Valor pagado  mayor o igual a 0.
+    \item \textit{forma\_pago:} \texttt{string | null}.
+    \item \textit{estado:} \texttt{enum}. Valores: \texttt{activa}, \texttt{anulada}, \texttt{finalizada}.
+\end{itemize}
+
+\textbf{Índices:}
+\begin{itemize}
+    \item (\texttt{estudiante\_id}, \texttt{sede\_curso\_id}) → Único.
+    \item \texttt{fecha\_inscripcion} → Orden cronológico.
+\end{itemize}
+
+\textbf{Propósito:}
+\begin{itemize}
+    \item Registrar las inscripciones.
+    \item Controlar duplicados mediante índice compuesto.
+    \item Mantener trazabilidad de pagos y estados.
+\end{itemize}
+
+
+
+\subsubsection{Colección: INSTRUMENTOS}
+
+\textbf{Descripción General:} Contiene los instrumentos musicales administrados por la institución.
+
+\textbf{Descripción Técnica:}
+\begin{itemize}
+    \item \textbf{Colección:} \texttt{instrumentos}
+    \item \textbf{Tipo de documento:} \texttt{object}
+\end{itemize}
+
+\textbf{Campos y restricciones:}
+\begin{itemize}
+    \item \textit{\_id:} \texttt{objectId}.
+    \item \textit{codigo\_unico:} \texttt{string}.
+    \item \textit{marca:} \texttt{string}.
+    \item \textit{modelo:} \texttt{string}.
+    \item \textit{estado:} \texttt{enum}. Valores: \texttt{disponible}, \texttt{reservado}, \texttt{en mantenimiento}.
+    \item \textit{sede\_id:} \texttt{objectId}. Relación con \textbf{SEDES}.
+    \item \textit{tipo\_id:} \texttt{objectId}. Relación con \textbf{TIPOS\_INSTRUMENTO}.
+    \item \textit{ubicacion:} \texttt{string | null}.
+    \item \textit{fecha\_ingreso:} \texttt{date | null}.
+\end{itemize}
+
+\textbf{Índices:}
+\begin{itemize}
+    \item \texttt{codigo\_unico} → Único.
+    \item \texttt{sede\_id}, \texttt{estado} → Filtrado rápido.
+\end{itemize}
+
+\textbf{Propósito:}
+\begin{itemize}
+    \item Controlar el inventario de instrumentos.
+    \item Asociar cada instrumento a una sede y tipo.
+    \item Mantener trazabilidad de estado y disponibilidad.
+\end{itemize}
+
+
+
+\subsubsection{Colección: RESERVAS\_INSTRUMENTOS}
+
+\textbf{Descripción General:} Gestiona las reservas y préstamos de instrumentos a estudiantes.
+
+\textbf{Descripción Técnica:}
+\begin{itemize}
+    \item \textbf{Colección:} \texttt{reservas\_instrumentos}
+    \item \textbf{Tipo de documento:} \texttt{object}
+\end{itemize}
+
+\textbf{Campos y restricciones:}
+\begin{itemize}
+    \item \textit{\_id:} \texttt{objectId}.
+    \item \textit{instrumento\_id:} \texttt{objectId}. Referencia a \textbf{INSTRUMENTOS}.
+    \item \textit{estudiante\_id:} \texttt{objectId}. Referencia a \textbf{ESTUDIANTES}.
+    \item \textit{fecha\_reserva:} \texttt{date}.
+    \item \textit{fecha\_devolucion:} \texttt{date | null}.
+    \item \textit{observaciones:} \texttt{string | null}.
+    \item \textit{estado:} \texttt{enum}. Valores: \texttt{activa}, \texttt{finalizada}, \texttt{cancelada}.
+\end{itemize}
+
+\textbf{Índices:}
+\begin{itemize}
+    \item \texttt{instrumento\_id}, \texttt{estudiante\_id}, \texttt{fecha\_reserva} → Optimización de consultas.
+\end{itemize}
+
+\textbf{Propósito:}
+\begin{itemize}
+    \item Controlar las reservas de instrumentos.
+    \item Evitar conflictos de uso simultáneo.
+    \item Registrar observaciones y estados de préstamo.
+\end{itemize}
+
+
+
+\subsubsection{Colección: CATEGORIAS\_INSTRUMENTO}
+
+\textbf{Descripción General:} Define las categorías generales para clasificar los instrumentos musicales.
+
+\textbf{Descripción Técnica:}
+\begin{itemize}
+    \item \textbf{Colección:} \texttt{categorias\_instrumento}
+    \item \textbf{Tipo de documento:} \texttt{object}
+\end{itemize}
+
+\textbf{Campos y restricciones:}
+\begin{itemize}
+    \item \textit{\_id:} \texttt{objectId}.
+    \item \textit{nombre:} \texttt{string}.
+    \item \textit{descripcion:} \texttt{string | null}.
+\end{itemize}
+
+\textbf{Índice:}
+\begin{itemize}
+    \item \texttt{nombre} → Único.
+\end{itemize}
+
+\textbf{Propósito:}
+\begin{itemize}
+    \item Clasificar los instrumentos en categorías (cuerda, viento, percusión, teclado).
+    \item Evitar duplicación de nombres.
+    \item Mantener jerarquía de clasificación.
+\end{itemize}
+
+
+
+\subsubsection{Colección: TIPOS\_INSTRUMENTO}
+
+\textbf{Descripción General:} Especifica los tipos de instrumentos asociados a una categoría.
+
+\textbf{Descripción Técnica:}
+\begin{itemize}
+    \item \textbf{Colección:} \texttt{tipos\_instrumento}
+    \item \textbf{Tipo de documento:} \texttt{object}
+\end{itemize}
+
+\textbf{Campos y restricciones:}
+\begin{itemize}
+    \item \textit{\_id:} \texttt{objectId}.
+    \item \textit{nombre\_tipo:} \texttt{string}.
+    \item \textit{descripcion:} \texttt{string | null}.
+    \item \textit{categoria\_id:} \texttt{objectId}. Referencia a \textbf{CATEGORIAS\_INSTRUMENTO}.
+\end{itemize}
+
+\textbf{Índice:}
+\begin{itemize}
+    \item (\texttt{nombre\_tipo}, \texttt{categoria\_id}) → Único.
+\end{itemize}
+
+\textbf{Propósito:}
+\begin{itemize}
+    \item Asociar tipos de instrumentos a su categoría.
+    \item Evitar duplicación tipo–categoría.
+    \item Facilitar relación entre cursos, instrumentos y categorías.
+\end{itemize}
+
+\subsubsection{Inserción de Datos}
+
+A continuación, se presentan los datos de prueba que insertamos en la base de datos, los cuales se utilizaron para verificar el correcto funcionamiento de las colecciones. 
+
+\subsubsection{Inserción de Datos en sedes}
+
+El siguiente fragmento de código inserta varios registros en la colección sedes de la base de datos Campus Music.
+Cada registro representa una sede e incluye la ciudad, la dirección y la capacidad (número máximo de estudiantes que puede tener).
+
+Para realizar la inserción se utiliza el método insertMany(), que permite agregar varios documentos al mismo tiempo.
+El resultado se guarda en la constante sedes, la cual permite guardar el id de cada sede registrada
+ya que queresmos usarlas mas adelante para poder llenar los campos de otras colleciones que piden el id de sedes.
+
+\begin{verbatim}
+// ====================== SEDES ======================
+const sedes = db.sedes.insertMany([
+  { ciudad: "Bogotá", direccion: "Cra 15 #45-10", capacidad: 200 },
+  { ciudad: "Medellín", direccion: "Cll 70 #45-25", capacidad: 150 },
+  { ciudad: "Cali", direccion: "Av. Roosevelt #30-20", capacidad: 180 }
+]);
+\end{verbatim}
+
+
+
+\subsubsection{Inserción de Datos en Categorias}
+El siguiente fragmento de código inserta varios registros en la colección categorias\_instrumento de la base de datos Campus Music.
+Cada documento representa una categoría musical, que permite clasificar los instrumentos según su tipo: cuerdas, teclado, viento, percusión y voz.
+
+Para realizar esta operación se utiliza el método insertMany(), el cual permite agregar varios documentos al mismo tiempo.
+El resultado se guarda en la constante categorias\_instrumento, la cual permite guardar el id de cada categoria instrumento registrada
+ya que queresmos usarlas mas adelante para poder llenar los campos de otras colleciones que piden el id de CATEGORIAS\_INSTRUMENTO.
+
+\begin{verbatim}
+// ====================== CATEGORIAS_INSTRUMENTO ======================
+const categorias_instrumento = db.categorias_instrumento.insertMany([
+  { nombre: "Cuerdas" },
+  { nombre: "Teclado" },
+  { nombre: "Viento" },
+  { nombre: "Percusión" },
+  { nombre: "Voz" }
+]);
+\end{verbatim}
+
+
+
+
+\end{document}
+
