@@ -2930,4 +2930,174 @@ Este código crea un usuario llamado "WilliamEstudiante" con la contraseña "jgo
 Al usuario se le asigna el rol "Estudiante" previamente definido en la base de datos "campus_music", 
 lo que le otorga los permisos correspondientes dentro de esa base de datos.
 
-# Referencias
+
+# Transacciones en MongoDB 
+Las transacciones en MongoDB permiten ejecutar varias operaciones de lectura o escritura como una sola unidad atómica, garantizando que todas se completen correctamente o ninguna se aplique.
+Esto asegura la integridad y consistencia de los datos cuando se modifican múltiples colecciones relacionadas.
+
+En el proyecto Campus Music, las transacciones se usan para operaciones dependientes, como registrar una inscripción y actualizar los cupos disponibles de un curso al mismo tiempo.
+Si una de las operaciones falla, la transacción se revierte completamente, evitando errores o datos inconsistentes.
+
+
+
+# Bloque: Selección de la Base de Datos
+
+```js
+
+use("campus_music");
+
+```
+
+Este comando selecciona la base de datos campus_music como contexto activo dentro de MongoDB.
+Todas las operaciones que se ejecuten posteriormente (creación de colecciones, inserciones, consultas o transacciones) se aplicarán sobre esta base de datos.
+
+Si la base de datos no existe, MongoDB la crea automáticamente al momento de realizar la primera operación de escritura.
+
+# Inicio de sesión y transacción
+
+```js
+
+session = db.getMongo().startSession();
+session.startTransaction();
+
+```
+Aquí se inicia una sesión y se abre una transacción.
+MongoDB permite agrupar varias operaciones (insertar, actualizar, eliminar) en una sola transacción, asegurando que todas se ejecuten correctamente o que ninguna lo haga si ocurre un error.
+Esto mantiene la atomicidad de las operaciones.
+
+# Definición de colecciones utilizadas
+
+```js
+const campusMusic = session.getDatabase("campus_music");
+const inscripciones = campusMusic.inscripciones;
+const sedeCurso = campusMusic.sede_curso;
+const estudiantes = campusMusic.estudiantes;
+const cursos = campusMusic.cursos;
+const sedes = campusMusic.sedes;
+```
+
+En esta sección se definen las colecciones que participarán en la transacción:
+
+- estudiantes: almacena la información de los alumnos.
+
+- cursos: contiene los cursos ofertados por la institución.
+
+- sede_curso: gestiona la relación entre sedes y cursos, junto con los cupos y horarios.
+
+- inscripciones: registra las inscripciones de los estudiantes en los cursos.
+
+- sedes: almacena los datos de cada sede académica.
+
+De esta forma, cada variable apunta a una colección específica dentro de la base de datos seleccionada.
+
+#  Búsqueda y validación de datos
+
+```js 
+const estudiante = estudiantes.findOne({ nombre: "Camila Torres" });
+const curso = cursos.findOne({ nombre: "Guitarra Intermedia" });
+const sCurso = sedeCurso.findOne({ curso_id: curso._id });
+
+if (!estudiante || !sCurso || !curso) {
+    throw new Error("No se encontró estudiante o curso");
+}
+```
+En este bloque se buscan los documentos correspondientes al estudiante y al curso deseados.
+Se valida que ambos existan antes de continuar, así como la relación entre el curso y su sede (sede_curso).
+
+Si alguno de estos registros no existe, se lanza un error y la transacción se aborta.
+
+Esto evita insertar una inscripción con referencias inexistentes, garantizando integridad referencial entre las colecciones.
+
+# Inserción del registro de inscripción
+
+```js
+inscripciones.insertOne({
+    estudiante_id: estudiante._id,
+    sede_curso_id: sCurso._id,
+    fecha_inscripcion: new Date(),
+    costo: sCurso.costo,
+    activo: true
+});
+```
+
+En este paso se crea el documento de inscripción dentro de la colección inscripciones.
+El documento incluye:
+
+estudiante_id → referencia al estudiante inscrito.
+sede_curso_id → identifica el curso y la sede en la que se imparte.
+fecha_inscripcion → registra la fecha exacta del proceso.
+costo → toma automáticamente el costo definido en la tabla sede_curso.
+activo → indica si la inscripción está vigente.
+Este paso representa la acción principal del proceso: registrar la nueva inscripción.
+
+# Actualización del cupo disponible
+
+```js
+sedeCurso.updateOne(
+    { _id: sCurso._id },
+    { $inc: { cupos_disponibles: -1 } }
+);
+```
+Luego de realizar la inscripción, se actualiza el número de cupos disponibles en la colección sede_curso, reduciendo en 1 la cantidad.
+
+Esta acción evita que se inscriban más estudiantes de los cupos permitidos.
+
+Al hacerse dentro de la misma transacción, se garantiza que ambos cambios (inscripción + actualización de cupo) sean atómicos y consistentes.
+
+# Confirmación o cancelación de la transacción
+```js
+session.commitTransaction();
+print("Transacción completada correctamente");
+
+```
+Si todas las operaciones fueron exitosas, se confirma la transacción con commitTransaction().
+Esto aplica permanentemente todos los cambios en la base de datos.
+
+Si ocurre un error durante cualquiera de las operaciones, se ejecuta el bloque catch:
+
+```js
+catch (e) {
+    print("Error en la transacción: " + e);
+    session.abortTransaction();
+}
+```
+Con esto, la transacción se revierte completamente, dejando la base de datos en el estado anterior al inicio.
+Esto garantiza consistencia e integridad de los datos, evitando resultados parciales o registros incompletos.
+
+# Cierre de la sesión
+
+```js
+finally {
+    session.endSession();
+}
+```
+
+Finaliza la sesión abierta con endSession(), liberando los recursos utilizados.
+Es una buena práctica cerrar la sesión después de cualquier operación transaccional para evitar bloqueos o fugas de memoria.
+
+#  Conclusión del proceso
+
+Este script demuestra el uso de transacciones en MongoDB para controlar procesos que afectan múltiples colecciones de manera coordinada.
+En este caso, se asegura que:
+
+La inscripción se inserta correctamente.
+
+El cupo disponible se actualiza en el mismo momento.
+
+Si algo falla, ningún cambio se aplica (principio de atomicidad).
+
+El resultado es un sistema más seguro, confiable y coherente, donde los registros reflejan siempre el estado real de la base de datos.
+
+# Conclusión General
+
+El desarrollo del proyecto Campus Music permitió consolidar el proceso completo de diseño, normalización y construcción de una base de datos orientada a documentos utilizando MongoDB.
+
+A lo largo del trabajo se aplicaron los principios fundamentales del modelado de datos, comenzando con la elaboración del modelo conceptual, donde se identificaron las entidades principales del sistema, sus atributos y relaciones. Este modelo fue la base para estructurar el modelo lógico, garantizando una representación clara, coherente y libre de redundancias.
+
+Posteriormente, mediante la aplicación de las formas normales (1FN, 2FN y 3FN), se aseguraron las propiedades de atomicidad, integridad y consistencia de los datos. Este proceso permitió eliminar dependencias parciales y transitivas, obteniendo una estructura sólida y optimizada para su posterior implementación.
+
+En la fase de modelo físico, se tradujo la estructura lógica al entorno de MongoDB, utilizando validaciones con $jsonSchema, creación de índices, y definición de claves foráneas mediante referencias (ObjectId). Además, se implementaron transacciones y agregaciones, lo que permitió mantener la integridad entre colecciones y realizar consultas analíticas de forma eficiente.
+
+El resultado final es una base de datos robusta, escalable y consistente, capaz de gestionar de forma eficiente los procesos de inscripción, administración de cursos, sedes, profesores, estudiantes e instrumentos musicales dentro del sistema Campus Music.
+
+En conclusión, este proyecto no solo evidenció la importancia de una correcta planificación y normalización en el diseño de bases de datos, sino también la aplicabilidad práctica de estos conceptos en un entorno NoSQL moderno, garantizando una estructura flexible y alineada con las necesidades reales de la institución.
