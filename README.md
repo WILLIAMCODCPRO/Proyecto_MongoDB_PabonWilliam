@@ -20,93 +20,59 @@
 
 Tabla de Contenidos
 
->[Introducción 4](#introducción)
->
->[Caso de Estudio 5](#caso-de-estudio)
->
->[Planificación 5](#planificación)
->
-> [Construcción del Modelo Conceptual](#construcción-del-modelo-conceptual)
->
-> [Descripción 5](#descripción)
->
-> [Gráfica 5](#gráfica)
->
-> [Descripción Técnica 6](#descripción-técnica)
->
-> [Construcción del Modelo Lógico 6](#construcción-del-modelo-lógico)
->
-> [Descripción 6](#descripción-1)
->
-> [Gráfica 6](#gráfica-1)
->
-> [Descripción Técnica 6](#descripción-técnica-1)
->
-> [Normalización del Modelo Lógico 6](#normalización-del-modelo-lógico)
->
-> [Primera Forma Normal (1FN) 7](#primera-forma-normal-1fn)
->
-> [Descripción 7](#descripción-2)
->
-> [Gráfica 7](#gráfica-2)
->
-> [Descripción Técnica 7](#descripción-técnica-2)
->
-> [Segunda Forma Normal (2FN) 7](#segunda-forma-normal-2fn)
->
-> [Descripción 8](#descripción-3)
->
-> [Gráfica 8](#gráfica-3)
->
-> [Descripción Técnica 8](#descripción-técnica-3)
->
-> [Tercera Forma Normal (3FN) 8](#tercera-forma-normal-3fn)
->
-> [Descripción 8](#descripción-4)
->
-> [Gráfica 8](#gráfica-4)
->
-> [Descripción Técnica 8](#descripción-técnica-4)
->
-> [Construcción del Modelo Físico 9](#construcción-del-modelo-físico)
->
-> [Descripción 9](#descripción-5)
->
-> [Código 9](#código)
->
-> [Descripción Técnica 10](#descripción-técnica-5)
->
-> [Diagrama E-R 10](#diagrama-e-r)
->
-> [Descripción 10](#descripción-6)
->
-> [Gráfica 10](#gráfica-5)
->
-> [Descripción Técnica 10](#descripción-técnica-6)
->
-> [Tablas 11](#tablas)
->
-> [Descripción 11](#descripción-7)
->
-> [Gráfica 11](#gráfica-6)
->
-> [Descripción Técnica 11](#descripción-técnica-7)
->
-> [Relaciones entre Tablas 11](#relaciones-entre-tablas)
->
-> [Descripción 11](#descripción-8)
->
-> [Gráfica 12](#gráfica-7)
->
-> [Descripción Técnica 12](#descripción-técnica-8)
->
-> [Inserción de Datos 12](#inserción-de-datos)
->
-> [Descripción 12](#descripción-9)
->
-> [Gráfica 12](#gráfica-8)
->
-> [Descripción Técnica 12](#descripción-técnica-9)
+## Tabla de Contenido
+
+- [Introducción](#introducción)
+- [Caso de Estudio](#caso-de-estudio)
+
+- [Construcción del Modelo Conceptual](#construcción-del-modelo-conceptual)
+  - [Descripción](#descripción)
+  - [Gráfica](#gráfica)
+  - [Descripción Técnica](#descripción-técnica)
+
+- [Construcción del Modelo Lógico](#construcción-del-modelo-lógico)
+  - [Descripción](#descripción-1)
+  - [Gráfica](#gráfica-1)
+  - [Descripción Técnica](#descripción-técnica-1)
+
+- [Normalización del Modelo Lógico](#normalización-del-modelo-lógico)
+  - [Primera Forma Normal (1FN)](#primera-forma-normal-1fn)
+    - [Descripción](#descripción-2)
+  - [Segunda Forma Normal (2FN)](#segunda-forma-normal-2fn)
+    - [Descripción](#descripción-3)
+  - [Tercera Forma Normal (3FN)](#tercera-forma-normal-3fn)
+    - [Descripción](#descripción-4)
+
+- [Construcción del Modelo Físico](#construcción-del-modelo-físico)
+  - [Descripción](#descripción-5)
+  - [Código](#código)
+  - [Descripción Técnica](#descripción-técnica-2)
+  - [Inserción de Datos](#inserción-de-datos)
+  - [Inserción de Datos en sedes](#inserción-de-datos-en-sedes)
+  - [Inserción de Datos en Categorias](#inserción-de-datos-en-categorias)
+  - [Inserción de Datos en tipos_instrumento](#inserción-de-datos-en-tipos_instrumento)
+  - [Inserción de Datos en profesores](#inserción-de-datos-en-profesores)
+  - [Inserción de Datos en Estudiantes](#inserción-de-datos-en-estudiantes)
+  - [Inserción de Datos en instrumentos](#inserción-de-datos-en-instrumentos)
+  - [Inserción de Datos en cursos](#inserción-de-datos-en-cursos)
+  - [Inserción de Datos en inscripciones](#inserción-de-datos-en-inscripciones)
+  - [Inserción de Datos en SEDE_CURSO](#inserción-de-datos-en-sede_curso)
+  - [Inserción de Datos en usuarios](#inserción-de-datos-en-usuarios)
+  - [Inserción de Datos en reservas_instrumentos](#inserción-de-datos-en-reservas_instrumentos)
+
+- [Agregaciones](#agregaciones)
+  - [Primera agregacion](#primera-agregacion)
+  - [Segunda agregacion](#segunda-agregacion)
+  - [Tercera agregacion](#tercera-agregacion)
+  - [Cuarta agregacion](#cuarta-agregacion)
+  - [Quinta agregacion](#quinta-agregacion)
+  - [Sexta agregacion](#sexta-agregacion)
+  - [Septima agregacion](#septima-agregacion)
+  - [Octava agregacion](#octava-agregacion)
+
+- [Creacion de roles](#creacion-de-roles)
+  - [Descripción](#descripción-6)
+
 >
 >[Referencias 13](#referencias)
 
@@ -132,7 +98,6 @@ Con el fin de resolver esta problemática, se propone el desarrollo de una **bas
 
 El modelo busca optimizar la gestión académica y administrativa mediante una estructura organizada y escalable, reduciendo la redundancia y los errores derivados del registro manual.  
 
-# Planificación
 
 ## Construcción del Modelo Conceptual
 
@@ -320,6 +285,9 @@ El modelo lógico  es una representación detallada que traduce el modelo concep
 
 ### Descripción
 
+El modelo lógico es una representación detallada del diseño de una base de datos que traduce el modelo conceptual a una estructura más cercana a la implementación. En este nivel, las entidades se transforman en tablas, los atributos en columnas con tipos de datos definidos, y las relaciones se establecen mediante claves primarias y claves foráneas.
+
+Este modelo especifica cómo se organizará y relacionará la información dentro del sistema, sin depender aún de un motor de base de datos en particular. De esta forma, el modelo lógico actúa como un puente entre el modelo conceptual y el modelo físico, garantizando la integridad y coherencia de los datos antes de su implementación definitiva.
 
 
 ### Gráfica
@@ -866,7 +834,6 @@ Sí, **cumple con la Primera Forma Normal (1FN)**, porque:
 
 
 ### Segunda Forma Normal (2FN)
-
 
 
 #### Descripción
