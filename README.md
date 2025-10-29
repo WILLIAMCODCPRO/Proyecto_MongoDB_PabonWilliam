@@ -65,20 +65,29 @@
   - [Inserción de Datos en reservas_instrumentos](#inserción-de-datos-en-reservas_instrumentos)
 
 - [Agregaciones](#agregaciones)
-  - [Primera agregacion](#primera-agregacion)
-  - [Segunda agregacion](#segunda-agregacion)
-  - [Tercera agregacion](#tercera-agregacion)
-  - [Cuarta agregacion](#cuarta-agregacion)
-  - [Quinta agregacion](#quinta-agregacion)
-  - [Sexta agregacion](#sexta-agregacion)
-  - [Septima agregacion](#septima-agregacion)
-  - [Octava agregacion](#octava-agregacion)
+  - [Primera agregación](#primera-agregación)
+  - [Segunda agregación](#segunda-agregación)
+  - [Tercera agregación](#tercera-agregación)
+  - [Cuarta agregación](#cuarta-agregación)
+  - [Quinta agregación](#quinta-agregación)
+  - [Sexta agregación](#sexta-agregación)
+  - [Séptima agregación](#séptima-agregación)
+  - [Octava agregación](#octava-agregación)
 
-- [Creacion de roles](#creacion-de-roles)
+- [Creación de roles](#creación-de-roles)
   - [Descripción](#descripción-6)
 
->
->[Referencias 13](#referencias)
+- [Transacciones](#transacciones)
+  - [Descripción](#descripción-7)
+  - [Código](#código-1)
+  - [Bloque 1: Inicio de Sesión y Base de Datos](#bloque-1-inicio-de-sesión-y-base-de-datos)
+  - [Bloque 2: Validación y Lógica de Inserción](#bloque-2-validación-y-lógica-de-inserción)
+  - [Bloque 3: Actualización y Confirmación](#bloque-3-actualización-y-confirmación)
+  - [Bloque 4: Manejo de Errores y Cierre](#bloque-4-manejo-de-errores-y-cierre)
+
+- [Conclusiones](#conclusiones)
+  - [Conclusión del proceso](#conclusión-del-proceso)
+  - [Conclusión General](#conclusión-general)
 
 #
 
