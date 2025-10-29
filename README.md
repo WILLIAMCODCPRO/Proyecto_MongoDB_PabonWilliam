@@ -25,7 +25,6 @@
 
 
 ## Tabla de Contenido
-
 - [Introducción](#introducción)
 - [Caso de Estudio](#caso-de-estudio)
 
@@ -77,13 +76,15 @@
 - [Creación de roles](#creación-de-roles)
   - [Descripción](#descripción-6)
 
-- [Transacciones](#transacciones)
-  - [Descripción](#descripción-7)
-  - [Código](#código-1)
-  - [Bloque 1: Inicio de Sesión y Base de Datos](#bloque-1-inicio-de-sesión-y-base-de-datos)
-  - [Bloque 2: Validación y Lógica de Inserción](#bloque-2-validación-y-lógica-de-inserción)
-  - [Bloque 3: Actualización y Confirmación](#bloque-3-actualización-y-confirmación)
-  - [Bloque 4: Manejo de Errores y Cierre](#bloque-4-manejo-de-errores-y-cierre)
+- [Transacciones en MongoDB](#transacciones-en-mongodb)
+  - [Bloque: Selección de la Base de Datos](#bloque-selección-de-la-base-de-datos)
+  - [Inicio de sesión y transacción](#inicio-de-sesión-y-transacción)
+  - [Definición de colecciones utilizadas](#definición-de-colecciones-utilizadas)
+  - [Búsqueda y validación de datos](#búsqueda-y-validación-de-datos)
+  - [Inserción del registro de inscripción](#inserción-del-registro-de-inscripción)
+  - [Actualización del cupo disponible](#actualización-del-cupo-disponible)
+  - [Confirmación o cancelación de la transacción](#confirmación-o-cancelación-de-la-transacción)
+  - [Cierre de la sesión](#cierre-de-la-sesión)
 
 - [Conclusiones](#conclusiones)
   - [Conclusión del proceso](#conclusión-del-proceso)
