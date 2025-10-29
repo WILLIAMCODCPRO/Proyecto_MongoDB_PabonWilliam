@@ -2062,12 +2062,127 @@ Especifica los tipos de instrumentos asociados a una categoría.
 
 
 
+### Indices
 
-### Inserción de Datos
+
+```js
+// Índices para usuarios
+db.usuarios.createIndex({ correo: 1 }, { unique: true, name: "u_correo" });
+db.usuarios.createIndex({ nombre: 1 }, { name: "i_nombre" });
+db.usuarios.createIndex({ sede_id: 1 }, { name: "i_sede" });
+
+
+
+// Índices para profesores
+db.profesores.createIndex({ nombre: 1 }, { name: "i_prof_nombre" });
+db.profesores.createIndex({ documento: 1 }, { unique: false, sparse: true, name: "i_prof_documento" });
+
+// Índices para estudiantes
+db.estudiantes.createIndex({ documento: 1 }, { unique: true, name: "u_est_documento" });
+db.estudiantes.createIndex({ nombre: 1 }, { name: "i_est_nombre" });
+
+// Índices para sedes
+db.sedes.createIndex({ ciudad: 1, direccion: 1 }, { unique: true, name: "u_sede_ciudad_direccion" });
+db.sedes.createIndex({ ciudad: 1 }, { name: "i_sede_ciudad" });
+
+// Índices para cursos
+db.cursos.createIndex({ nombre: 1, nivel: 1 }, { name: "i_curso_nombre_nivel" });
+db.cursos.createIndex({ profesor_id: 1 }, { name: "i_curso_profesor" });
+
+// Índice compuesto para evitar duplicados sede+curso
+db.sede_curso.createIndex({ sede_id: 1, curso_id: 1 }, { unique: true, name: "u_sede_curso" });
+db.sede_curso.createIndex({ curso_id: 1 }, { name: "i_sedecurso_curso" });
+db.sede_curso.createIndex({ sede_id: 1 }, { name: "i_sedecurso_sede" });
+
+// Índices importantes en inscripciones
+db.inscripciones.createIndex({ estudiante_id: 1 }, { name: "i_insc_estudiante" });
+db.inscripciones.createIndex({ sede_curso_id: 1 }, { name: "i_insc_sedecurso" });
+// Evitar doble inscripción del mismo estudiante en el mismo SEDE_CURSO
+db.inscripciones.createIndex({ estudiante_id: 1, sede_curso_id: 1 }, { unique: true, name: "u_insc_est_sedecurso" });
+db.inscripciones.createIndex({ fecha_inscripcion: -1 }, { name: "i_insc_fecha" });
+
+// Índices en instrumentos
+db.instrumentos.createIndex({ codigo_unico: 1 }, { unique: true, name: "u_instr_codigo" });
+db.instrumentos.createIndex({ sede_id: 1 }, { name: "i_instr_sede" });
+db.instrumentos.createIndex({ estado: 1 }, { name: "i_instr_estado" });
+
+// Índices en categorías de instrumentos
+db.categorias_instrumento.createIndex({ nombre: 1 }, { unique: true, name: "u_cat_nombre" });
+
+// Índices en tipos de instrumento
+db.tipos_instrumento.createIndex({ nombre_tipo: 1, categoria_id: 1 }, { unique: true, name: "u_tipo_categoria" });
+
+// Índices en reservas
+db.reservas_instrumentos.createIndex({ instrumento_id: 1 }, { name: "i_res_instr" });
+db.reservas_instrumentos.createIndex({ estudiante_id: 1 }, { name: "i_res_est" });
+db.reservas_instrumentos.createIndex({ fecha_reserva: -1 }, { name: "i_res_fecha" });
+
+```
+#  Índices para usuarios descripcion tecnica 
+
+## Indice correo
+El indice `({ correo: 1 })` es unica simple ya que el objetivo es evitar que se repita el mismo correo y evita duplicados y ademas se filtran de manera ascendente y se define con el nombre `u_correo`
+
+## Indice Nombre 
+El indice `({ nombre: 1 })`es simple y no importa si se repiten los datos, ya que pueden existir muchos ej: Juan y ademas se filtran de manera ascendente y se define con el nombre `i_nombre`
+
+## Indice sede_id
+
+EL indice `({ sede_id: 1 })` es simple y no importa si se repiten los datos ya que muchos usuarios pueden estar en la misma sede y ademas se filtran de manera ascendente y se define con el nombre `i_sede`
+
+
+#  Índices para profesores descripcion tecnica 
+
+## Indice Nombre 
+
+El indice `({ nombre: 1 })` es simple y no importa si se repiten los datos, ya que pueden existir muchos ej: Juan y ademas se filtran de manera ascendente y se define con el nombre `i_prof_nombre`
+
+## Indice documento 
+
+El indice `({ documento: 1 })` ,es unica simple ya que el objetivo es evitar que se repita el mismo documento y evita duplicados y ademas se filtran de manera ascendente y se define con el nombre `i_prof_documento`
+
+#  Índices para estudiantes descripcion tecnica 
+
+## Indice documento 
+El indice `({ documento: 1 })` ,es unica simple ya que el objetivo es evitar que se repita el mismo documento y evita duplicados y ademas se filtran de manera ascendente y se define con el nombre `u_est_documento`
+
+## Indice nombre 
+
+El indice `({ nombre: 1 })` es simple y no importa si se repiten los datos, ya que pueden existir muchos ej: Juan y ademas se filtran de manera ascendente y se define con el nombre `i_est_nombre`
+
+#  Índices para sedes descripcion tecnica 
+
+## Indice ciudad,  direccion
+El indice `({ ciudad: 1, direccion: 1 })` es compuesta unica ya que el objetivo es evitar que se repita la ciudad y la direccion de la sede por ejemplo: la sede ubicada en bogota, tiene una direccion unica y ademas se filtran de manera ascendente y se define con el nombre `u_sede_ciudad_direccion`
+
+
+## Indice ciudad
+
+El indice `({ ciudad: 1 })` es simple ya que pueden existir diversas sedes en una misma ciudad y ademas se filtran de manera ascendente y se define con el nombre `i_sede_ciudad`
+
+
+#  Índices para cursos descripcion tecnica 
+
+
+## Indice nombre, nivel
+
+El indice `({ nombre: 1, nivel: 1 })` es compuesta ya que pueden existir diversos nombres para los cursos y pueden haber diferentes niveles para el mismo, se filtran de manera ascendente y se define con el nombre `i_curso_nombre_nivel`
+
+## Indice profesor_id
+
+El indice `({ profesor_id: 1 })` es simple ya que un profesor puede estar en diferentes cursos, se filtran de manera ascendente a descendente y se define con el nombre `i_curso_profesor`
+
+#  Índices para sede_curso descripcion tecnica
+
+El indice `({ sede_id: 1, curso_id: 1 })` al ser una relacion entre sede y curso y que aunque pueden haber muchas sedes y muchos cursos unicamente debe de quedar un solo registro y se define con el nombre `u_sede_curso`
+
+
+
+# Inserción de Datos
 
 A continuación, se presentan los datos de prueba que insertamos en la base de datos, los cuales se utilizaron para verificar el correcto funcionamiento de las colecciones. 
 
-### Inserción de Datos en sedes
+## Inserción de Datos en sedes
 
 El siguiente fragmento de código inserta varios registros en la colección sedes de la base de datos Campus Music.
 Cada registro representa una sede e incluye la ciudad, la dirección y la capacidad (número máximo de estudiantes que puede tener).
