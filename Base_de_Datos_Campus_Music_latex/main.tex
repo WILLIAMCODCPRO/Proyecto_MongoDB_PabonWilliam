@@ -1026,7 +1026,7 @@ db.usuarios.createIndex({ sede_id: 1 }, { name: "i_sede" });
     \item \textit{\_id:} \texttt{objectId}. Identificador único del profesor.
     \item \textit{nombre:} \texttt{string}. Nombre completo del profesor.
     \item \textit{especialidad:} \texttt{string}. Área o instrumento de especialización.
-    \item \textit{experiencia\_anios:} \texttt{int}. Años de experiencia profesional (≥ 0).
+    \item \textit{experiencia\_anios:} \texttt{int}. Años de experiencia profesional mayor o igual a 0.
     \item \textit{contacto:} \texttt{string}. Medio de contacto (teléfono o correo).
     \item \textit{documento:} \texttt{string | null}. Documento de identidad (opcional).
     \item \textit{activo:} \texttt{bool}. Estado del profesor.
@@ -1364,6 +1364,8 @@ db.usuarios.createIndex({ sede_id: 1 }, { name: "i_sede" });
 
 A continuación, se presentan los datos de prueba que insertamos en la base de datos, los cuales se utilizaron para verificar el correcto funcionamiento de las colecciones. 
 
+\href{https://drive.google.com/file/d/17B_WeUIpWTpingb4MkI9PrwJW4S0s_FL/view?usp=sharing}{Código completo de la Inserción de Datos}
+
 \subsubsection{Inserción de Datos en sedes}
 
 El siguiente fragmento de código inserta varios registros en la colección sedes de la base de datos Campus Music.
@@ -1403,8 +1405,1393 @@ const categorias_instrumento = db.categorias_instrumento.insertMany([
 ]);
 \end{verbatim}
 
+\subsubsection{Inserción de Datos en tipos\_instrumento}
+El siguiente fragmento de código inserta varios registros en la colección tiposinstrumento de la base de datos Campus Music.
+Cada documento representa un tipo específico de instrumento, incluyendo su nombre, una breve descripción, y la categoría a la que pertenece mediante el campo categoria\_id que referencia a categorias\_instrumento.
+
+Para realizar la inserción se utiliza el método insertMany(), que permite agregar varios documentos al mismo tiempo.
+El resultado se guarda en la constante TIPOS\_INSTRUMENTO, la cual permite guardar el id de cada tipo de instrumento registrado
+ya que queresmos usarlas mas adelante para poder llenar los campos de otras coleciones que piden el id de TIPOS\_INSTRUMENTOS.
+
+\begin{verbatim}
+// ====================== TIPOS_INSTRUMENTO ======================
+const tipos_instrumento = db.tipos_instrumento.insertMany([
+{ nombre_tipo: "Guitarra", descripcion: "Instrumento de cuerdas", 
+categoria_id: categorias_instrumento.insertedIds[0] },
+{ nombre_tipo: "Piano", descripcion: "Instrumento de teclado", 
+categoria_id: categorias_instrumento.insertedIds[1] },
+{ nombre_tipo: "Violín", descripcion: "Instrumento de cuerdas", 
+categoria_id: categorias_instrumento.insertedIds[0] },
+{ nombre_tipo: "Flauta", descripcion: "Instrumento de viento", 
+categoria_id: categorias_instrumento.insertedIds[2] },
+{ nombre_tipo: "Batería", descripcion: "Instrumento de percusión", 
+categoria_id: categorias_instrumento.insertedIds[3] },
+{ nombre_tipo: "Canto", descripcion: "Entrenamiento vocal", 
+categoria_id: categorias_instrumento.insertedIds[4] }
+]);
+\end{verbatim}
+
+\subsubsection{Inserción de Datos en profesores}
+El siguiente fragmento de código inserta varios registros en la colección profesores de la base de datos Campus Music.
+Cada documento representa a un profesor e incluye información relevante como su nombre, especialidad musical, años de experiencia y correo de contacto.
+
+El resultado se guarda en la constante profesores, la cual permite guardar el id de cada profesor registrado
+ya que queresmos usarlas mas adelante para poder llenar los campos de otras colleciones que piden el id de profesores.
+
+Esta información servirá para asociar a los profesores con los cursos que imparten, lo que facilita la gestion de la base de datos de Campus Music.
+
+\begin{verbatim}
+// ====================== PROFESORES ======================
+// ====================== PROFESORES ======================
+const profesores = db.profesores.insertMany([
+  { nombre: "Laura Gómez", especialidad: "Piano", 
+  experiencia_anios: 8, contacto: "laura.gomez@campusmusic.com" },
+  { nombre: "Carlos Ramírez", especialidad: "Guitarra", 
+  experiencia_anios: 10, contacto: "carlos.ramirez@campusmusic.com" },
+  { nombre: "Ana Torres", especialidad: "Violín", 
+  experiencia_anios: 7, contacto: "ana.torres@campusmusic.com" },
+  { nombre: "Luis Herrera", especialidad: "Canto", 
+  experiencia_anios: 12, contacto: "luis.herrera@campusmusic.com" },
+  { nombre: "Marta Díaz", especialidad: "Teoría Musical", 
+  experiencia_anios: 9, contacto: "marta.diaz@campusmusic.com" },
+  { nombre: "Javier Ruiz", especialidad: "Flauta", 
+  experiencia_anios: 11, contacto: "javier.ruiz@campusmusic.com" },
+  { nombre: "Paola Fernández", especialidad: "Batería", 
+  experiencia_anios: 6, contacto: "paola.fernandez@campusmusic.com" },
+  { nombre: "Diego Castro", especialidad: "Guitarra", 
+  experiencia_anios: 5, contacto: "diego.castro@campusmusic.com" },
+  { nombre: "Sara López", especialidad: "Canto", 
+  experiencia_anios: 8, contacto: "sara.lopez@campusmusic.com" },
+  { nombre: "Juan Pérez", especialidad: "Violín", 
+  experiencia_anios: 9, contacto: "juan.perez@campusmusic.com" }
+]);
+\end{verbatim}
+
+\subsubsection{Inserción de Datos en Estudiantes}
+El siguiente fragmento de código inserta varios registros en la colección estudiantes de la base de datos Campus Music.
+Cada documento representa a un estudiante e incluye información básica como su nombre completo, número de documento, correo de contacto y nivel musical (básico, intermedio o avanzado).
+
+El resultado se guarda en la constante estudiantes, la cual permite guardar el id de cada estudiante registrado
+ya que queresmos usarlas mas adelante para poder llenar los campos de otras colleciones que piden el id de estudiantes.
+
+Estos datos sirven como base para gestionar la información académica de los estudiantes, permitiendo luego asociarlos con sus inscripciones, cursos y reservas de instrumentos dentro de la base de datos.
 
 
+\begin{verbatim}
+// ====================== ESTUDIANTES (15) ======================
+const estudiantes = db.estudiantes.insertMany([
+  { nombre: "Camila Torres", documento: "1001234567", 
+  contacto: "camila.torres@gmail.com", nivel_musical: "básico", 
+  fecha_nacimiento: new Date("2004-05-12"), activo: true },
+  { nombre: "Andrés López", documento: "1009876543", 
+  contacto: "andres.lopez@gmail.com", nivel_musical: "intermedio", 
+  fecha_nacimiento: new Date("2001-11-22"), activo: true },
+  { nombre: "Valentina Ríos", documento: "1012345678", 
+  contacto: "valentina.rios@gmail.com", nivel_musical: "avanzado", 
+  fecha_nacimiento: new Date("1998-07-05"), activo: true },
+  { nombre: "Mateo Gómez", documento: "1003456789", 
+  contacto: "mateo.gomez@gmail.com", nivel_musical: "básico", 
+  fecha_nacimiento: new Date("2006-01-30"), activo: true },
+  { nombre: "Daniela Ruiz", documento: "1015678901", 
+  contacto: "daniela.ruiz@gmail.com", nivel_musical: "intermedio", 
+  fecha_nacimiento: new Date("2003-05-18"), activo: true },
+  { nombre: "Sebastián Herrera", documento: "1016789012", 
+  contacto: "sebastian.herrera@gmail.com", nivel_musical: "avanzado", 
+  fecha_nacimiento: new Date("1995-09-09"), activo: true },
+  { nombre: "Sofía Martínez", documento: "1017890123", 
+  contacto: "sofia.martinez@gmail.com", nivel_musical: "básico", 
+  fecha_nacimiento: new Date("2007-12-02"), activo: true },
+  { nombre: "Tomás Castro", documento: "1018901234", 
+  contacto: "tomas.castro@gmail.com", nivel_musical: "intermedio", 
+  fecha_nacimiento: new Date("2002-06-14"), activo: true },
+  { nombre: "Isabella Díaz", documento: "1019012345", 
+  contacto: "isabella.diaz@gmail.com", nivel_musical: "avanzado", 
+  fecha_nacimiento: new Date("1999-03-21"), activo: true },
+  { nombre: "Felipe Morales", documento: "1010123456", 
+  contacto: "felipe.morales@gmail.com", nivel_musical: "básico", 
+  fecha_nacimiento: new Date("2008-08-08"), activo: true },
+  { nombre: "Lucía Ramírez", documento: "1011123457", 
+  contacto: "lucia.ramirez@gmail.com", nivel_musical: "intermedio", 
+  fecha_nacimiento: new Date("2004-10-30"), activo: true },
+  { nombre: "Juan Pablo Fernández", documento: "1012123458", 
+  contacto: "juan.fernandez@gmail.com", nivel_musical: "avanzado", 
+  fecha_nacimiento: new Date("1997-02-17"), activo: true },
+  { nombre: "Natalia Torres", documento: "1013123459", 
+  contacto: "natalia.torres@gmail.com", nivel_musical: "básico", 
+  fecha_nacimiento: new Date("2006-07-27"), activo: true },
+  { nombre: "David Salazar", documento: "1014123460", 
+  contacto: "david.salazar@gmail.com", nivel_musical: "intermedio", 
+  fecha_nacimiento: new Date("2000-12-11"), activo: true },
+  { nombre: "Mariana Vega", documento: "1015123461", 
+  contacto: "mariana.vega@gmail.com", nivel_musical: "avanzado", 
+  fecha_nacimiento: new Date("1996-04-03"), activo: true }
+]);
+\end{verbatim}
+
+\subsubsection{Inserción de Datos en instrumentos}
+En este bloque de código se realiza la inserción de múltiples registros en la colección instrumentos de la base de datos.
+Cada documento representa un instrumento físico disponible en las diferentes sedes , e incluye información detallada como su código único, marca, modelo, estado, fecha\_ingreso y las referencias a la sede y al tipo de instrumento correspondiente.
+
+Para esta operación se emplea el método insertMany(), que permite agregar todos los instrumentos de una sola.
+Los campos sede\_id y tipo\_id se asocian con los identificadores generados previamente en las colecciones sedes y tipos\_instrumento, lo que nos asegura la integridad referencial entre las diferentes colecciones.
+
+El resultado se guarda en la constante instrumentos, la cual permite guardar el id de cada instrumento registrado
+ya que queresmos usarlas mas adelante para poder llenar los campos de otras coleciones que piden el id de instrumentos.
+
+
+\begin{verbatim}
+// ====================== INSTRUMENTOS ======================
+// ====================== INSTRUMENTOS (20) ======================
+const instrumentos = db.instrumentos.insertMany([
+  { codigo_unico: "GTR-BOG-001", 
+  marca: "Yamaha", modelo: "F310", 
+  estado: "disponible", 
+  sede_id: sedes.insertedIds[0], tipo_id: 
+  tipos_instrumento.insertedIds[0], 
+  ubicacion: "Sala A", fecha_ingreso: new Date("2024-01-10") },
+  { codigo_unico: "GTR-BOG-002", 
+  marca: "Fender", modelo: "CD-60", 
+  estado: "disponible", 
+  sede_id: sedes.insertedIds[0], tipo_id: 
+  tipos_instrumento.insertedIds[0], 
+  ubicacion: "Sala B", fecha_ingreso: new Date("2024-02-12") },
+  { codigo_unico: "GTR-MED-003", 
+  marca: "Cordoba", modelo: "C5", 
+  estado: "disponible", 
+  sede_id: sedes.insertedIds[1], tipo_id: 
+  tipos_instrumento.insertedIds[0], 
+  ubicacion: "Sala 1", fecha_ingreso: new Date("2024-03-20") },
+  { codigo_unico: "GTR-CAL-004", 
+  marca: "Cordoba", modelo: "C3M", 
+  estado: "disponible", 
+  sede_id: sedes.insertedIds[2], tipo_id: 
+  tipos_instrumento.insertedIds[0], 
+  ubicacion: "Sala Principal", fecha_ingreso: new Date("2024-04-15") },
+  { codigo_unico: "VLN-BOG-005", 
+  marca: "Stentor", modelo: "Student II", 
+  estado: "disponible", 
+  sede_id: sedes.insertedIds[0], tipo_id: 
+  tipos_instrumento.insertedIds[2], 
+  ubicacion: "Armario 1", fecha_ingreso: new Date("2024-01-30") },
+  { codigo_unico: "VLN-MED-006", 
+  marca: "Thomastik", modelo: "Pro", 
+  estado: "disponible", 
+  sede_id: sedes.insertedIds[1], tipo_id: tipos_instrumento.insertedIds[2], 
+  ubicacion: "Armario 2", fecha_ingreso: new Date("2024-05-10") },
+  { codigo_unico: "PNO-BOG-007", 
+  marca: "Yamaha", modelo: "U1", 
+  estado: "disponible", 
+  sede_id: sedes.insertedIds[0], tipo_id: 
+  tipos_instrumento.insertedIds[1], 
+  ubicacion: "Sala Piano", fecha_ingreso: new Date("2023-11-01") },
+  { codigo_unico: "PNO-MED-008", 
+  marca: "Roland", modelo: "FP-30X", 
+  estado: "disponible", 
+  sede_id: sedes.insertedIds[1], tipo_id: 
+  tipos_instrumento.insertedIds[1], 
+  ubicacion: "Sala 2", fecha_ingreso: new Date("2024-06-01") },
+  { codigo_unico: "FLT-BOG-009", 
+  marca: "Yamaha", modelo: "YFL-222", 
+  estado: "disponible", 
+  sede_id: sedes.insertedIds[0], tipo_id: 
+  tipos_instrumento.insertedIds[3], 
+  ubicacion: "Sala Viento", fecha_ingreso: new Date("2024-02-25") },
+  { codigo_unico: "SAX-MED-010", 
+  marca: "Selmer", modelo: "AS42", 
+  estado: "en mantenimiento", 
+  sede_id: sedes.insertedIds[1], tipo_id: 
+  tipos_instrumento.insertedIds[4], 
+  ubicacion: "Taller", fecha_ingreso: new Date("2024-04-05") },
+  { codigo_unico: "BAT-CAL-011", 
+  marca: "Pearl", modelo: "Export", 
+  estado: "disponible", 
+  sede_id: sedes.insertedIds[2], tipo_id: 
+  tipos_instrumento.insertedIds[4], 
+  ubicacion: "Sala Percusión", fecha_ingreso: new Date("2024-03-01") },
+  { codigo_unico: "CAJ-BOG-012", 
+  marca: "Meinl", modelo: "HCAJ1NT", 
+  estado: "disponible", 
+  sede_id: sedes.insertedIds[0], tipo_id: 
+  tipos_instrumento.insertedIds[4], 
+  ubicacion: "Sala A", fecha_ingreso: new Date("2024-07-01") },
+  { codigo_unico: "GTR-BOG-013", 
+  marca: "Takamine", modelo: "GD30", 
+  estado: "disponible", 
+  sede_id: sedes.insertedIds[0], tipo_id: 
+  tipos_instrumento.insertedIds[0], 
+  ubicacion: "Sala B", fecha_ingreso: new Date("2024-08-12") },
+  { codigo_unico: "GTR-MED-014", 
+  marca: "Martin", modelo: "LX1", 
+  estado: "disponible", sede_id: 
+  sedes.insertedIds[1], tipo_id: 
+  tipos_instrumento.insertedIds[0], 
+  ubicacion: "Sala 1", fecha_ingreso: new Date("2024-09-05") },
+  { codigo_unico: "VLN-CAL-015", 
+  marca: "Yamaha", modelo: "Student", 
+  estado: "disponible", 
+  sede_id: sedes.insertedIds[2], tipo_id: 
+  tipos_instrumento.insertedIds[2], 
+  ubicacion: "Armario 3", fecha_ingreso: new Date("2024-10-10") },
+  { codigo_unico: "PNO-CAL-016", 
+  marca: "Casio", modelo: "PX-S1100", 
+  estado: "disponible", 
+  sede_id: sedes.insertedIds[2], tipo_id: 
+  tipos_instrumento.insertedIds[1], 
+  ubicacion: "Sala Piano", fecha_ingreso: new Date("2024-11-20") },
+  { codigo_unico: "FLT-MED-017", 
+  marca: "Yamaha", modelo: "YFL-222", 
+  estado: "disponible", 
+  sede_id: sedes.insertedIds[1], tipo_id: 
+  tipos_instrumento.insertedIds[3], 
+  ubicacion: "Sala 3", fecha_ingreso: new Date("2025-01-05") },
+  { codigo_unico: "GTR-CAL-018", 
+  marca: "Fender", modelo: "PM-1", 
+  estado: "disponible", 
+  sede_id: sedes.insertedIds[2], tipo_id: 
+  tipos_instrumento.insertedIds[0], 
+  ubicacion: "Sala Principal", fecha_ingreso: new Date("2025-02-15") },
+  { codigo_unico: "BAT-BOG-019", 
+  marca: "Ludwig", modelo: "Accent", 
+  estado: "disponible", 
+  sede_id: sedes.insertedIds[0], tipo_id: 
+  tipos_instrumento.insertedIds[4], 
+  ubicacion: "Sala Percusión", fecha_ingreso: new Date("2025-03-01") },
+  { codigo_unico: "GTR-BOG-020", 
+  marca: "Ibanez", modelo: "AW54", 
+  estado: "disponible", 
+  sede_id: sedes.insertedIds[0], tipo_id: 
+  tipos_instrumento.insertedIds[0], 
+  ubicacion: "Sala B", fecha_ingreso: new Date("2025-03-15") }
+]);
+\end{verbatim}
+
+\subsubsection{Inserción de Datos en cursos}
+En este bloque se realiza la inserción de los diferentes cursos musicales ofrecidos por Campus Music en sus sedes de Bogotá, Medellín y Cali.
+Cada documento dentro de la colección cursos representa una clase o programa musical con información clave como su nombre, nivel,descripcion, duración en horas,  y las referencias a profesor y al tipo de instrumento asociados.
+
+Para registrar estos datos, se utiliza el método insertMany(), que permite agregar varios cursos al mismo tiempo, optimizando el proceso de insersiones.
+Los campos se profesor\_id y tipo\_instrumento\_id establecen relaciones directas con las colecciones  profesores y tipos\_instrumento, garantizando la integridad referencial entre las diferentes coleciones.
+
+La información registrada en esta colección permite a la academia organizar su oferta académica, controlar cupos disponibles, y mantener una relación clara entre los cursos, los profesores que los dictan y los instrumentos utilizados.
+El resultado se guarda en la constante cursos, la cual permite guardar el id de cada curo registrado
+ya que queresmos usarlas mas adelante para poder llenar los campos de otras colleciones que piden el id de cursos.
+
+
+\begin{verbatim}
+// ====================== CURSOS (15 — 5 por sede) ======================
+// Se asignaron tipos válidos a todos los cursos (ninguno queda null)
+const cursos = db.cursos.insertMany([
+  // Bogotá
+  { nombre: "Piano Básico", nivel: "básico", duracion_horas: 40, 
+  tipo_instrumento_id: 
+  tipos_instrumento.insertedIds[1], profesor_id: 
+  profesores.insertedIds[0], 
+  descripcion: "Fundamentos de piano, lectura y técnica." },
+  { nombre: "Guitarra Intermedia", 
+  nivel: "intermedio", duracion_horas: 50, 
+  tipo_instrumento_id: 
+  tipos_instrumento.insertedIds[0], profesor_id: profesores.insertedIds[1], 
+  descripcion: "Acordes complejos, arpegios y acompañamiento." },
+  { nombre: "Violín Avanzado", nivel: "avanzado", duracion_horas: 60, 
+  tipo_instrumento_id: 
+  tipos_instrumento.insertedIds[2], 
+  profesor_id: profesores.insertedIds[2], 
+  descripcion: "Repertorio avanzado y técnica de arco." },
+  { nombre: "Teoría Musical", 
+  nivel: "básico", duracion_horas: 30, 
+  tipo_instrumento_id: 
+  tipos_instrumento.insertedIds[1], 
+  profesor_id: profesores.insertedIds[4], 
+  descripcion: "Armonía, análisis y dictado." },
+  { nombre: "Canto Expresivo", 
+  nivel: "intermedio", duracion_horas: 45, 
+  tipo_instrumento_id: 
+  tipos_instrumento.insertedIds[5], 
+  profesor_id: profesores.insertedIds[3], 
+  descripcion: "Técnicas de respiración y proyección vocal." },
+
+  // Medellín
+  { nombre: "Guitarra Básica", nivel: "básico", duracion_horas: 35, 
+  tipo_instrumento_id: 
+  tipos_instrumento.insertedIds[0], 
+  profesor_id: profesores.insertedIds[7], 
+  descripcion: "Acordes, rasgueos y ritmo." },
+  { nombre: "Piano Avanzado", nivel: "avanzado", duracion_horas: 70, 
+  tipo_instrumento_id: tipos_instrumento.insertedIds[1], 
+  profesor_id: profesores.insertedIds[0], 
+  descripcion: "Técnica avanzada y repertorio." },
+  { nombre: "Canto Profesional", 
+  nivel: "avanzado", duracion_horas: 55, 
+  tipo_instrumento_id: tipos_instrumento.insertedIds[5], 
+  profesor_id: profesores.insertedIds[8], 
+  descripcion: "Interpretación y preparación escénica." },
+  { nombre: "Flauta Intermedia", 
+  nivel: "intermedio", duracion_horas: 40, 
+  tipo_instrumento_id: tipos_instrumento.insertedIds[3], 
+  profesor_id: profesores.insertedIds[5], 
+  descripcion: "Técnica y control del instrumento." },
+  { nombre: "Percusión Moderna", 
+  nivel: "básico", duracion_horas: 30, tipo_instrumento_id: 
+  tipos_instrumento.insertedIds[4], 
+  profesor_id: profesores.insertedIds[6], 
+  descripcion: "Ritmos contemporáneos y coordinación." },
+
+  // Cali
+  { nombre: "Piano Infantil", nivel: "básico", duracion_horas: 25, 
+  tipo_instrumento_id: 
+  tipos_instrumento.insertedIds[1], profesor_id: profesores.insertedIds[0], 
+  descripcion: "Introducción al piano para niños." },
+  { nombre: "Violín Intermedio", nivel: "intermedio", duracion_horas: 45, 
+  tipo_instrumento_id: 
+  tipos_instrumento.insertedIds[2], profesor_id: profesores.insertedIds[9], 
+  descripcion: "Lectura y técnica para desarrollo orquestal." },
+  { nombre: "Teoría Avanzada", 
+  nivel: "avanzado", duracion_horas: 60, tipo_instrumento_id: 
+  tipos_instrumento.insertedIds[1], 
+  profesor_id: profesores.insertedIds[4], 
+  descripcion: "Armonía avanzada y contrapunto." },
+  { nombre: "Canto Coral", 
+  nivel: "básico", duracion_horas: 35, tipo_instrumento_id: 
+  tipos_instrumento.insertedIds[5], 
+  profesor_id: profesores.insertedIds[8], 
+  descripcion: "Técnicas grupales y repertorio coral." },
+  { nombre: "Guitarra Avanzada", nivel: "avanzado", duracion_horas: 65, 
+  tipo_instrumento_id: 
+  tipos_instrumento.insertedIds[0],
+  profesor_id: profesores.insertedIds[1], 
+  escripcion: "Técnica solista y repertorio avanzado." }
+]);
+\end{verbatim}
+
+\subsubsection{Inserción de Datos en inscripciones}
+En esta sección se realiza la inserción de los registros de inscripciones en la colección inscripciones.
+Cada documento representa el proceso mediante el cual un estudiante se matricula en un curso específico, asociando la información de la coleccion sede\_curso, la fecha de inscripción, el costo correspondiente, la forma de pago y el estado.
+
+Para registrar estos datos se utiliza el método insertMany(), que permite insertar múltiples inscripciones de manera simultánea, agilizando el proceso de insertar.
+Cada campo cumple una función específica:
+
+Gracias a esta estructura, la colección inscripciones permite  mantener un control organizado de los estudiantes matriculados, sus cursos asignados, y la información administrativa relacionada con cada proceso de inscripción.
+Estos datos podrian servir como base  validar cupos disponibles y gestionar la relación entre cursos, profesores y alumnos.
+
+
+\begin{verbatim}
+// ====================== INSCRIPCIONES (30) ======================
+const inscripciones = db.inscripciones.insertMany([
+  // 1-15: each student into first 15 sede_curso entries
+  { estudiante_id: 
+  estudiantes.insertedIds[0], sede_curso_id: 
+  sede_curso.insertedIds[0], 
+  fecha_inscripcion: new Date("2025-01-05"), 
+  costo: 400000, forma_pago: "tarjeta", estado: "activa" },
+  { estudiante_id: estudiantes.insertedIds[1], 
+  sede_curso_id: sede_curso.insertedIds[1], 
+  fecha_inscripcion: new Date("2025-01-06"), 
+  costo: 450000, forma_pago: "efectivo", estado: "activa" },
+  { estudiante_id: estudiantes.insertedIds[2], 
+  sede_curso_id: sede_curso.insertedIds[2], 
+  fecha_inscripcion: new Date("2025-01-07"), 
+  costo: 500000, forma_pago: "transferencia", estado: "activa" },
+  { estudiante_id: estudiantes.insertedIds[3], 
+  sede_curso_id: sede_curso.insertedIds[3], 
+  fecha_inscripcion: new Date("2025-01-08"), 
+  costo: 550000, forma_pago: "tarjeta", estado: "activa" },
+  { estudiante_id: estudiantes.insertedIds[4], 
+  sede_curso_id: sede_curso.insertedIds[4], 
+  fecha_inscripcion: new Date("2025-01-09"), 
+  costo: 300000, forma_pago: "efectivo", estado: "activa" },
+  { estudiante_id: estudiantes.insertedIds[5], 
+  sede_curso_id: sede_curso.insertedIds[5], 
+  fecha_inscripcion: new Date("2025-01-10"), 
+  costo: 400000, forma_pago: "tarjeta", estado: "activa" },
+  { estudiante_id: estudiantes.insertedIds[6], 
+  sede_curso_id: sede_curso.insertedIds[6], 
+  fecha_inscripcion: new Date("2025-01-11"), 
+  costo: 370000, forma_pago: "transferencia", estado: "activa" },
+  { estudiante_id: estudiantes.insertedIds[7], 
+  sede_curso_id: sede_curso.insertedIds[7], 
+  fecha_inscripcion: new Date("2025-01-12"), 
+  costo: 500000, forma_pago: "efectivo", estado: "activa" },
+  { estudiante_id: estudiantes.insertedIds[8], 
+  sede_curso_id: sede_curso.insertedIds[8], 
+  fecha_inscripcion: new Date("2025-01-13"), 
+  costo: 230000, forma_pago: "tarjeta", estado: "activa" },
+  { estudiante_id: estudiantes.insertedIds[9], 
+  sede_curso_id: sede_curso.insertedIds[9], 
+  fecha_inscripcion: new Date("2025-01-14"), 
+  costo: 310000, forma_pago: "efectivo", estado: "activa" },
+  { estudiante_id: estudiantes.insertedIds[10], 
+  sede_curso_id: sede_curso.insertedIds[10], 
+  fecha_inscripcion: new Date("2025-01-15"), 
+  costo: 410000, forma_pago: "tarjeta", estado: "activa" },
+  { estudiante_id: estudiantes.insertedIds[11], 
+  sede_curso_id: sede_curso.insertedIds[11], 
+  fecha_inscripcion: new Date("2025-01-16"), 
+  costo: 350000, forma_pago: "transferencia", estado: "activa" },
+  { estudiante_id: estudiantes.insertedIds[12], 
+  sede_curso_id: sede_curso.insertedIds[12], 
+  fecha_inscripcion: new Date("2025-01-17"), 
+  costo: 360000, forma_pago: "efectivo", estado: "activa" },
+  { estudiante_id: estudiantes.insertedIds[13], 
+  sede_curso_id: sede_curso.insertedIds[13], 
+  fecha_inscripcion: new Date("2025-01-18"), 
+  costo: 270000, forma_pago: "tarjeta", estado: "activa" },
+  { estudiante_id: estudiantes.insertedIds[14], 
+  sede_curso_id: sede_curso.insertedIds[14], 
+  fecha_inscripcion: new Date("2025-01-19"), 
+  costo: 320000, forma_pago: "efectivo", estado: "activa" },
+  // 16-30: duplicates / other combinations to reach 30
+  { estudiante_id: estudiantes.insertedIds[0], 
+  sede_curso_id: sede_curso.insertedIds[1], 
+  fecha_inscripcion: new Date("2025-02-05"), 
+  costo: 450000, forma_pago: "efectivo", estado: "activa" },
+  { estudiante_id: estudiantes.insertedIds[1], 
+  sede_curso_id: sede_curso.insertedIds[2], 
+  fecha_inscripcion: new Date("2025-02-06"), 
+  costo: 500000, forma_pago: "tarjeta", estado: "activa" },
+  { estudiante_id: estudiantes.insertedIds[2], 
+  sede_curso_id: sede_curso.insertedIds[3], 
+  fecha_inscripcion: new Date("2025-02-07"), 
+  costo: 550000, forma_pago: "transferencia", estado: "finalizada" },
+  { estudiante_id: estudiantes.insertedIds[3], 
+  sede_curso_id: sede_curso.insertedIds[4], 
+  fecha_inscripcion: new Date("2025-02-08"), 
+  costo: 300000, forma_pago: "tarjeta", estado: "activa" },
+  { estudiante_id: estudiantes.insertedIds[4], 
+  sede_curso_id: sede_curso.insertedIds[5], 
+  fecha_inscripcion: new Date("2025-02-09"), 
+  costo: 400000, forma_pago: "efectivo", estado: "anulada" },
+  { estudiante_id: estudiantes.insertedIds[5], 
+  sede_curso_id: sede_curso.insertedIds[6], 
+  fecha_inscripcion: new Date("2025-02-10"), 
+  costo: 370000, forma_pago: "tarjeta", estado: "activa" },
+  { estudiante_id: estudiantes.insertedIds[6], 
+  sede_curso_id: sede_curso.insertedIds[7], 
+  fecha_inscripcion: new Date("2025-02-11"), 
+  costo: 500000, forma_pago: "transferencia", estado: "activa" },
+  { estudiante_id: estudiantes.insertedIds[7], 
+  sede_curso_id: sede_curso.insertedIds[8], 
+  fecha_inscripcion: new Date("2025-02-12"), 
+  costo: 230000, forma_pago: "efectivo", estado: "activa" },
+  { estudiante_id: estudiantes.insertedIds[8], 
+  sede_curso_id: sede_curso.insertedIds[9], 
+  fecha_inscripcion: new Date("2025-02-13"), 
+  costo: 310000, forma_pago: "tarjeta", estado: "activa" },
+  { estudiante_id: estudiantes.insertedIds[9], 
+  sede_curso_id: sede_curso.insertedIds[10], 
+  fecha_inscripcion: new Date("2025-02-14"), 
+  costo: 410000, forma_pago: "efectivo", estado: "activa" },
+  { estudiante_id: estudiantes.insertedIds[10], 
+  sede_curso_id: sede_curso.insertedIds[11], 
+  fecha_inscripcion: new Date("2025-02-15"), 
+  costo: 350000, forma_pago: "transferencia", estado: "activa" },
+  { estudiante_id: estudiantes.insertedIds[11], 
+  sede_curso_id: sede_curso.insertedIds[12], 
+  fecha_inscripcion: new Date("2025-02-16"), 
+  costo: 360000, forma_pago: "tarjeta", estado: "activa" },
+  { estudiante_id: estudiantes.insertedIds[12], 
+  sede_curso_id: sede_curso.insertedIds[13], 
+  fecha_inscripcion: new Date("2025-02-17"), 
+  costo: 270000, forma_pago: "efectivo", estado: "activa" },
+  { estudiante_id: estudiantes.insertedIds[13],
+  sede_curso_id: sede_curso.insertedIds[14], 
+  fecha_inscripcion: new Date("2025-02-18"), 
+  costo: 320000, forma_pago: "tarjeta", estado: "activa" },
+  { estudiante_id: estudiantes.insertedIds[14], 
+  sede_curso_id: sede_curso.insertedIds[0], 
+  fecha_inscripcion: new Date("2025-02-19"),
+  costo: 400000, forma_pago: "transferencia", estado: "activa" }
+]);
+\end{verbatim}
+
+\subsubsection{Inserción de Datos en SEDE\_CURSO}
+El siguiente fragmento de código inserta varios registros en la colección sede\_curso de la base de datos Campus Music.
+Cada documento representa una relacion entre las sedes y los cursos, incluye el id de cursos y sedes, el horario, costo, los cupos totales y los cupos disponibles.
+
+Para realizar la inserción se utiliza el método insertMany(), que permite agregar varios documentos al mismo tiempo.
+El resultado se guarda en la constante sede\_curso la cual permite guardar el id de cada insercion de SEDE\_CUROS registradA
+ya que queresmos usarlas mas adelante para poder llenar los campos de otras coleciones que piden el id de SEDE\_CURSO.
+
+
+\begin{verbatim}
+// ====================== SEDE_CURSO ======================
+const sede_curso = db.sede_curso.insertMany([
+  // Bogotá (5)
+  { sede_id: sedes.insertedIds[0], 
+  curso_id: cursos.insertedIds[0], 
+  horario: "Lun-Mie 08:00-10:00", 
+  costo: 400000, cupos_totales: 20, cupos_disponibles: 15, activo: true },
+  { sede_id: sedes.insertedIds[0], curso_id: 
+  cursos.insertedIds[1], horario: "Mar-Jue 10:00-12:00", 
+  costo: 450000, cupos_totales: 18, cupos_disponibles: 12, activo: true },
+  { sede_id: sedes.insertedIds[0], curso_id: 
+  cursos.insertedIds[2], horario: "Vie 17:00-20:00", 
+  costo: 520000, cupos_totales: 10, cupos_disponibles: 4, activo: true },
+  { sede_id: sedes.insertedIds[0], curso_id: 
+  cursos.insertedIds[3], horario: "Sab 09:00-12:00", 
+  costo: 250000, cupos_totales: 25, cupos_disponibles: 18, activo: true },
+  { sede_id: sedes.insertedIds[0], 
+  curso_id: cursos.insertedIds[4], horario: "Mie-Vie 17:00-19:00", 
+  costo: 300000, cupos_totales: 15, cupos_disponibles: 6, activo: true },
+
+  // Medellín (5)
+  { sede_id: sedes.insertedIds[1], 
+  curso_id: cursos.insertedIds[5], horario: "Lun-Mie 17:00-19:00", 
+  costo: 400000, cupos_totales: 18, cupos_disponibles: 9, activo: true },
+  { sede_id: sedes.insertedIds[1], 
+  curso_id: cursos.insertedIds[6], horario: "Mar-Jue 18:00-20:00", 
+  costo: 370000, cupos_totales: 16, cupos_disponibles: 5, activo: true },
+  { sede_id: sedes.insertedIds[1], 
+  curso_id: cursos.insertedIds[7], horario: "Vie 16:00-19:00", 
+  costo: 500000, cupos_totales: 10, cupos_disponibles: 3, activo: true },
+  { sede_id: sedes.insertedIds[1], 
+  curso_id: cursos.insertedIds[8], horario: "Sab 10:00-12:00", 
+  costo: 230000, cupos_totales: 20, cupos_disponibles: 16, activo: true },
+  { sede_id: sedes.insertedIds[1], 
+  curso_id: cursos.insertedIds[9], horario: "Mar-Vie 18:00-20:00", 
+  costo: 310000, cupos_totales: 14, cupos_disponibles: 7, activo: true },
+
+  // Cali (5)
+  { sede_id: sedes.insertedIds[2], 
+  curso_id: cursos.insertedIds[10], horario: "Lun-Mie 18:00-20:00", 
+  costo: 410000, cupos_totales: 16, cupos_disponibles: 10, activo: true },
+  { sede_id: sedes.insertedIds[2], 
+  curso_id: cursos.insertedIds[11], horario: "Mar-Jue 17:00-19:00", 
+  costo: 350000, cupos_totales: 20, cupos_disponibles: 14, activo: true },
+  { sede_id: sedes.insertedIds[2], 
+  curso_id: cursos.insertedIds[12], horario: "Vie 15:00-17:00", 
+  costo: 360000, cupos_totales: 12, cupos_disponibles: 6, activo: true },
+  { sede_id: sedes.insertedIds[2], 
+  curso_id: cursos.insertedIds[13], horario: "Sab 10:00-13:00", 
+  costo: 270000, cupos_totales: 18, cupos_disponibles: 11, activo: true },
+  { sede_id: sedes.insertedIds[2], 
+  curso_id: cursos.insertedIds[14], horario: "Dom 09:00-12:00", 
+  costo: 320000, cupos_totales: 15, cupos_disponibles: 9, activo: true }
+]);
+\end{verbatim}
+
+\subsubsection{Inserción de Datos en usuarios}
+El siguiente fragmento de código inserta varios registros en la colección usuarios de la base de datos Campus Music.
+Cada documento representa los usuarios qe tenemos registrados en la base de datos, incluye el nombre, correo, contraseña, el rol y en que fehca fue creado.
+
+Para realizar la inserción se utiliza el método insertMany(), que permite agregar varios documentos al mismo tiempo.
+El resultado se guarda en la constante usuarios la cual permite guardar el id de cada insercion de usuarios
+ya que queresmos usarlas mas adelante para poder llenar los campos de otras coleciones que piden el id de los usuarios.
+
+
+\begin{verbatim}
+// ====================== USUARIOS ======================
+// empleados, admin y algunos estudiantes como usuarios
+const usuarios = db.usuarios.insertMany([
+  { nombre: "Admin Principal", correo: "admin@campusmusic.com", 
+  password: "hash_admin", rol: "administrador", 
+  creado_en: new Date(), activo: true },
+  { nombre: "Laura Gómez", correo: "laura.gomez@campusmusic.com", 
+  password: "hash_emp_bog", rol: "empleado", sede_id: sedes.insertedIds[0], 
+  creado_en: new Date(), activo: true },
+  { nombre: "Carlos Ramírez", correo: "carlos.ramirez@campusmusic.com", 
+  password: "hash_emp_med", rol: "empleado", sede_id: sedes.insertedIds[1], 
+  creado_en: new Date(), activo: true },
+  { nombre: "Camila Torres", correo: "camila.torres@gmail.com", 
+  password: "hash_est_1", 
+  rol: "estudiante", estudiante_id: estudiantes.insertedIds[0], 
+  creado_en: new Date(), activo: true },
+  { nombre: "Andrés López", correo: "andres.lopez@gmail.com", 
+  password: "hash_est_2", 
+  rol: "estudiante", estudiante_id: estudiantes.insertedIds[1], 
+  creado_en: new Date(), activo: true }
+]);
+\end{verbatim}
+
+\subsubsection{Inserción de Datos en reservas\_instrumentos}
+El siguiente fragmento de código inserta varios registros en la colección reservas de la base de datos Campus Music.
+Cada documento representa las reservas de instrumentos realizadas por los estudiantes , incluye la fehca de reserva, la fecha de devolucion, y las referencias de las colecciones instrumentos y estudiantes.
+
+Para realizar la inserción se utiliza el método insertMany(), que permite agregar varios documentos al mismo tiempo.
+El resultado se guarda en la constante reserva la cual permite guardar el id de cada reserva realizada
+ya que queresmos usarlas mas adelante para poder llenar los campos de otras coleciones que piden el id de reservas.
+
+
+\begin{verbatim}
+// ====================== RESERVAS (10) ======================
+const reservas = db.reservas_instrumentos.insertMany([
+  { instrumento_id: instrumentos.insertedIds[0], estudiante_id: 
+  estudiantes.insertedIds[0], fecha_reserva: new Date("2025-03-01"), 
+  fecha_devolucion: new Date("2025-03-08"), 
+  observaciones: "Práctica semanal", estado: "finalizada" },
+  { instrumento_id: instrumentos.insertedIds[1], 
+  estudiante_id: estudiantes.insertedIds[1], 
+  fecha_reserva: new Date("2025-03-02"), 
+  fecha_devolucion: new Date("2025-03-09"), 
+  observaciones: "Ensayo banda", estado: "finalizada" },
+  { instrumento_id: instrumentos.insertedIds[2], 
+  estudiante_id: estudiantes.insertedIds[2], 
+  fecha_reserva: new Date("2025-03-03"), 
+  fecha_devolucion: null, observaciones: "Prestado temporal", estado: "activa" },
+  { instrumento_id: instrumentos.insertedIds[3], 
+  estudiante_id: estudiantes.insertedIds[3], 
+  fecha_reserva: new Date("2025-03-04"), 
+  fecha_devolucion: null, observaciones: null, estado: "activa" },
+  { instrumento_id: instrumentos.insertedIds[4], 
+  estudiante_id: estudiantes.insertedIds[4], 
+  fecha_reserva: new Date("2025-03-05"), 
+  fecha_devolucion: null, 
+  observaciones: "Necesita afinación", estado: "activa" },
+  { instrumento_id: instrumentos.insertedIds[5], 
+  estudiante_id: estudiantes.insertedIds[5], 
+  fecha_reserva: new Date("2025-03-06"), 
+  fecha_devolucion: new Date("2025-03-13"), 
+  observaciones: null, estado: "finalizada" },
+  { instrumento_id: instrumentos.insertedIds[6], 
+  estudiante_id: estudiantes.insertedIds[6], 
+  fecha_reserva: new Date("2025-03-07"), 
+  fecha_devolucion: null, 
+  observaciones: "Proyecto final", estado: "activa" },
+  { instrumento_id: instrumentos.insertedIds[7], 
+  estudiante_id: estudiantes.insertedIds[7], 
+  fecha_reserva: new Date("2025-03-08"), 
+  fecha_devolucion: new Date("2025-03-15"), 
+  observaciones: null, estado: "finalizada" },
+  { instrumento_id: instrumentos.insertedIds[8], 
+  estudiante_id: estudiantes.insertedIds[8], 
+  fecha_reserva: new Date("2025-03-09"), 
+  fecha_devolucion: null, 
+  observaciones: "Ensayo solista", estado: "activa" },
+  { instrumento_id: instrumentos.insertedIds[9], 
+  estudiante_id: estudiantes.insertedIds[9], 
+  fecha_reserva: new Date("2025-03-10"), 
+  fecha_devolucion: null, observaciones: null, estado: "activa" }
+]);
+\end{verbatim}
+
+\subsubsection{Agregaciones}
+
+En MongoDB, una agregación  sirve para procesar y analizar datos dentro de una colección, permitiendo realizar operaciones complejas como filtrado, agrupación, conteo, cálculos o transformaciones.
+
+A continuación, se documentan las agregaciones implementadas en nuestra base de datos.
+
+\href{https://drive.google.com/file/d/1E5S1MzHp6BcWbhFocKo_YvDnVc2MZ95o/view?usp=sharing}{Código completo de las agregaciones}
+
+\subsubsection{Primera agregacion}
+
+\begin{verbatim}
+// ¿Cuántos estudiantes se inscribieron por sede en el último mes?
+
+db.inscripciones.aggregate([
+  {
+    $match: {
+      fecha_inscripcion: {
+        $gte: new Date(new Date().setMonth(new Date().getMonth() - 1))
+      }
+    }
+  },
+  {
+    $lookup: {
+      from: "sede_curso",
+      localField: "sede_curso_id",
+      foreignField: "_id",
+      as: "sede_curso"
+    }
+  },
+  { $unwind: "$sede_curso" },
+  {
+    $group: {
+      _id: "$sede_curso.sede_id",
+      total_estudiantes: { $sum: 1 }
+    }
+  },
+  {
+    $lookup: {
+      from: "sedes",
+      localField: "_id",
+      foreignField: "_id",
+      as: "sede"
+    }
+  },
+  { $unwind: "$sede" },
+  {
+    $project: {
+      _id: 0,
+      sede: "$sede.ciudad",
+      total_estudiantes: 1
+    }
+  }
+]);
+\end{verbatim}
+
+Esta agregación tiene como objetivo determinar cuántos estudiantes se inscribieron en cada sede durante el último mes. En primer lugar, se aplica la etapa match para filtrar únicamente las inscripciones cuya fecha sea del último mes. Luego, mediante lookup, se vincula la colección inscripciones con sede\_curso, lo que permite obtener los datos de la sede y el curso asociados a cada registro. A continuación, con unwind, se descompone el arreglo resultante para que cada documento tenga la información completa de una sola sede y curso. Posteriormente, se utiliza group para agrupar los registros por sede y calcular el número total de estudiantes inscritos en cada una. Después, con un nuevo lookup, se relaciona esta información con la colección sedes para obtener los datos específicos de cada sede, como su ciudad. Mediante otro unwind, se organiza la información para facilitar su proyección. Finalmente, la etapa project muestra únicamente los campos relevantes la ciudad de la sede y el total de estudiantes
+
+\subsubsection{Segunda agregacion}
+
+\begin{verbatim}
+// ¿Cuáles son los cursos más demandados en cada sede?
+
+db.inscripciones.aggregate([
+  {
+    $lookup: {
+      from: "sede_curso",
+      localField: "sede_curso_id",
+      foreignField: "_id",
+      as: "sede_curso"
+    }
+  },
+  { $unwind: "$sede_curso" },
+  {
+    $lookup: {
+      from: "cursos",
+      localField: "sede_curso.curso_id",
+      foreignField: "_id",
+      as: "curso"
+    }
+  },
+  { $unwind: "$curso" },
+  {
+    $group: {
+      _id: {
+        sede: "$sede_curso.sede_id",
+        curso: "$curso.nombre"
+      },
+      total_inscripciones: { $sum: 1 }
+    }
+  },
+  { $sort: { "_id.sede": 1, total_inscripciones: -1 } },
+  {
+    $group: {
+      _id: "$_id.sede",
+      curso_mas_demandado: { $first: "$_id.curso" },
+      inscripciones: { $first: "$total_inscripciones" }
+    }
+  },
+  {
+    $lookup: {
+      from: "sedes",
+      localField: "_id",
+      foreignField: "_id",
+      as: "sede"
+    }
+  },
+  { $unwind: "$sede" },
+  {
+    $project: {
+      _id: 0,
+      sede: "$sede.ciudad",
+      curso_mas_demandado: 1,
+      inscripciones: 1
+    }
+  }
+]);
+\end{verbatim}
+
+Esta agregación tiene como propósito identificar cuáles son los cursos más demandados en cada sede. En primer lugar, se utiliza lookup para unir la colección inscripciones con sede\_curso, lo que permite obtener los datos del curso y la sede relacionados con cada inscripción. Luego, mediante unwind, se descompone el arreglo resultante para trabajar con cada registro de manera individual. A continuación, se realiza otro lookup que enlaza la información con la colección cursos, obteniendo así el nombre del curso correspondiente a cada inscripción, seguido de otro unwind para aplanar la estructura de datos. Posteriormente, se aplica group para agrupar las inscripciones según la sede y el curso, calculando con sum el total de inscripciones de cada curso por sede. Después, con sort, se ordenan los resultados primero por sede y luego por el número de inscripciones en orden descendente, de manera que el curso más popular quede en primer lugar. En la siguiente etapa, group se utiliza nuevamente para conservar únicamente el curso con mayor número de inscripciones por sede. Luego, se ejecuta otro lookup para unir los datos con la colección sedes y así obtener la ciudad correspondiente a cada una. Con unwind, se organiza la información, y finalmente, la etapa project selecciona los campos que se mostrarán en el resultado: la ciudad de la sede, el nombre del curso más demandado y el número total de inscripciones. 
+
+\subsubsection{Tercera agregacion}
+
+\begin{verbatim}
+//  ¿Cuál es el ingreso total generado por inscripciones en cada sede?
+
+db.inscripciones.aggregate([
+  {
+    $lookup: {
+      from: "sede_curso",
+      localField: "sede_curso_id",
+      foreignField: "_id",
+      as: "sede_curso"
+    }
+  },
+  { $unwind: "$sede_curso" },
+  {
+    $group: {
+      _id: "$sede_curso.sede_id",
+      ingreso_total: { $sum: "$costo" }
+    }
+  },
+  {
+    $lookup: {
+      from: "sedes",
+      localField: "_id",
+      foreignField: "_id",
+      as: "sede"
+    }
+  },
+  { $unwind: "$sede" },
+  {
+    $project: {
+      _id: 0,
+      sede: "$sede.ciudad",
+      ingreso_total: 1
+    }
+  }
+]);
+\end{verbatim}
+
+Esta agregación tiene como finalidad calcular el ingreso total generado por las inscripciones en cada sede. En primer lugar, se utiliza lookup para unir la colección inscripciones con sede\_curso, lo que permite relacionar cada inscripción con la sede y el curso correspondientes. Luego, mediante unwind, se descompone el arreglo resultante para que cada documento contenga los datos completos de una sola inscripción y su respectiva sede. Posteriormente, se aplica group para agrupar las inscripciones por sede y calcular el ingreso total utilizando sum sobre el campo costo, que representa el valor pagado por cada inscripción. A continuación, se realiza otro lookup para enlazar esta información con la colección sedes, con el fin de obtener el nombre o la ciudad correspondiente a cada sede. Con unwind, se organiza nuevamente la información para que cada registro quede individualizado. Finalmente, en la etapa project, se seleccionan los campos que se mostrarán en el resultado: la ciudad de la sede y el ingreso total obtenido. 
+
+\subsubsection{Cuarta agregacion}
+
+\begin{verbatim}
+//  ¿Qué profesor tiene más estudiantes asignados?
+
+db.inscripciones.aggregate([
+  {
+    $lookup: {
+      from: "sede_curso",
+      localField: "sede_curso_id",
+      foreignField: "_id",
+      as: "sede_curso"
+    }
+  },
+  { $unwind: "$sede_curso" },
+  {
+    $lookup: {
+      from: "cursos",
+      localField: "sede_curso.curso_id",
+      foreignField: "_id",
+      as: "curso"
+    }
+  },
+  { $unwind: "$curso" },
+  {
+    $group: {
+      _id: "$curso.profesor_id",
+      total_estudiantes: { $sum: 1 }
+    }
+  },
+  { $sort: { total_estudiantes: -1 } },
+  { $limit: 1 },
+  {
+    $lookup: {
+      from: "profesores",
+      localField: "_id",
+      foreignField: "_id",
+      as: "profesor"
+    }
+  },
+  { $unwind: "$profesor" },
+  {
+    $project: {
+      _id: 0,
+      profesor: "$profesor.nombre",
+      especialidad: "$profesor.especialidad",
+      total_estudiantes: 1
+    }
+  }
+]);
+\end{verbatim}
+
+Esta agregación tiene como objetivo identificar qué profesor tiene la mayor cantidad de estudiantes asignados. En primer lugar se utiliza lookup para unir la colección inscripciones con sede\_curso, lo que permite relacionar cada inscripción con el curso y la sede correspondientes. Luego, mediante unwind, se descompone el arreglo obtenido para trabajar cada registro de forma individual. A continuación, se realiza otro lookup para enlazar la información con la colección cursos, con el fin de acceder a los datos del curso y, en particular, al identificador del profesor responsable. Nuevamente, con unwind se organiza la información para facilitar su análisis. Posteriormente, se aplica group para agrupar las inscripciones según el profesor y calcular el total de estudiantes asignados a cada uno utilizando sum. Después, con sort, se ordenan los resultados de forma descendente según el número de estudiantes, y con limit, se selecciona únicamente el profesor con el valor más alto, es decir, el que tiene más estudiantes. En el siguiente paso, se ejecuta un nuevo lookup para unir los datos obtenidos con la colección profesores, lo que permite recuperar el nombre y la especialidad del docente correspondiente Luego mediante unwind, se descompone el resultado para dejar un documento por profesor. Finalmente, con project, se muestran únicamente los campos relevantes: el nombre del profesor, su especialidad y el total de estudiantes asignados. 
+
+\subsubsection{Quinta agregacion}
+
+\begin{verbatim}
+//  ¿Qué instrumento es el más reservado?
+
+db.reservas_instrumentos.aggregate([
+  {
+    $group: {
+      _id: "$instrumento_id",
+      total_reservas: { $sum: 1 }
+    }
+  },
+  { $sort: { total_reservas: -1 } },
+  { $limit: 1 },
+  {
+    $lookup: {
+      from: "instrumentos",
+      localField: "_id",
+      foreignField: "_id",
+      as: "instrumento"
+    }
+  },
+  { $unwind: "$instrumento" },
+  {
+    $project: {
+      _id: 0,
+      instrumento: { $concat: ["$instrumento.marca", " ", "$instrumento.modelo"] },
+      estado: "$instrumento.estado",
+      total_reservas: 1
+    }
+  }
+]);
+\end{verbatim}
+
+Esta agregación tiene como propósito determinar qué instrumento es el más reservado. En primer lugar, se utiliza group para agrupar todos los registros de la colección reservas/\_instrumentos según el identificador del instrumento, contando el número total de reservas realizadas para cada uno mediante sum. Luego, con sort, se ordenan los resultados en orden descendente, de modo que los instrumentos con más reservas aparezcan primero. Posteriormente, se aplica limit para conservar únicamente el instrumento con el mayor número de reservas, es decir, el más solicitado. A continuación, mediante lookup, se realiza una unión con la colección instrumentos, lo que permite acceder a la información completa del instrumento correspondiente, como su marca, modelo y estado. Con unwind, se descompone el arreglo resultante para trabajar con un solo documento por instrumento. Finalmente, la etapa project selecciona los campos que se mostrarán en el resultado: el nombre del instrumento (combinando marca y modelo), su estado actual y el total de reservas. El resultado final muestra de forma clara y resumida cuál es el instrumento más reservado, junto con sus características y la cantidad total de veces que ha sido solicitado.
+
+\subsubsection{Sexta agregación}
+
+\begin{verbatim}
+//  Listar los cursos actualmente en ejecución en cada sede
+
+db.sede_curso.aggregate([
+  { $match: { cupos_disponibles: { $gt: 0 } } },
+  {
+    $lookup: {
+      from: "cursos",
+      localField: "curso_id",
+      foreignField: "_id",
+      as: "curso"
+    }
+  },
+  { $unwind: "$curso" },
+  {
+    $lookup: {
+      from: "sedes",
+      localField: "sede_id",
+      foreignField: "_id",
+      as: "sede"
+    }
+  },
+  { $unwind: "$sede" },
+  {
+    $project: {
+      _id: 0,
+      sede: "$sede.ciudad",
+      curso: "$curso.nombre",
+      nivel: "$curso.nivel",
+      cupos_disponibles: 1,
+      horario: 1
+    }
+  }
+]);
+\end{verbatim}
+
+Esta agregación tiene como propósito listar los cursos que se encuentran actualmente en ejecución en cada sede, mostrando información relevante sobre su disponibilidad y características. En primer lugar, se aplica match para filtrar los documentos de la colección sede\_curso, seleccionando únicamente aquellos cursos que aún tienen cupos disponibles mayores que cero, es decir, los que siguen activos y pueden recibir estudiantes. Luego, mediante lookup, se realiza una unión con la colección cursos para obtener los datos completos de cada curso, como su nombre y nivel. Con unwind, se descompone el arreglo resultante para trabajar con la información de cada curso de manera individual. A continuación, se ejecuta otro lookup para enlazar la información con la colección sedes, lo que permite conocer la sede o ciudad donde se dicta cada curso, seguido nuevamente de unwind para estructurar los datos de forma ordenada. Finalmente, en la etapa project, se seleccionan los campos que se mostrarán en el resultado: la ciudad de la sede, el nombre del curso, su nivel, el número de cupos disponibles y el horario correspondiente.
+
+\subsubsection{Séptima agregación}
+
+\begin{verbatim}
+//  Historial de cursos de un estudiante
+
+db.inscripciones.aggregate([
+  { $match: { estudiante_id: ObjectId("ID_DEL_ESTUDIANTE_AQUI") } },
+  {
+    $lookup: {
+      from: "sede_curso",
+      localField: "sede_curso_id",
+      foreignField: "_id",
+      as: "sede_curso"
+    }
+  },
+  { $unwind: "$sede_curso" },
+  {
+    $lookup: {
+      from: "cursos",
+      localField: "sede_curso.curso_id",
+      foreignField: "_id",
+      as: "curso"
+    }
+  },
+  { $unwind: "$curso" },
+  {
+    $lookup: {
+      from: "profesores",
+      localField: "curso.profesor_id",
+      foreignField: "_id",
+      as: "profesor"
+    }
+  },
+  { $unwind: "$profesor" },
+  {
+    $lookup: {
+      from: "sedes",
+      localField: "sede_curso.sede_id",
+      foreignField: "_id",
+      as: "sede"
+    }
+  },
+  { $unwind: "$sede" },
+  {
+    $project: {
+      _id: 0,
+      fecha: "$fecha_inscripcion",
+      sede: "$sede.ciudad",
+      curso: "$curso.nombre",
+      profesor: "$profesor.nombre",
+      nivel: "$curso.nivel",
+      costo: "$costo"
+    }
+  },
+  { $sort: { fecha: -1 } }
+]);
+\end{verbatim}
+
+Esta agregación tiene como finalidad generar el historial de cursos de un estudiante específico, mostrando la información completa sobre las inscripciones que ha realizado. En primer lugar, se aplica match para filtrar los registros de la colección inscripciones y obtener únicamente aquellos que correspondan al estudiante cuyo identificador se especifica. Luego, mediante lookup, se realiza una unión con la colección sede\_curso para vincular cada inscripción con el curso y la sede donde fue realizada. Con unwind, se descompone el arreglo obtenido para trabajar con los datos de cada inscripción de forma individual. A continuación, se ejecuta otro lookup con la colección cursos para obtener el nombre y nivel del curso al que el estudiante se inscribió, seguido de un nuevo unwind que organiza los resultados. Posteriormente, se hace una unión con la colección profesores mediante otro lookup, lo que permite añadir la información del docente responsable de cada curso, y nuevamente se usa unwind para dejar un solo registro por profesor. Después, se realiza un último lookup con la colección sedes para obtener la ciudad o ubicación donde el estudiante tomó cada curso, complementado también con unwind para estructurar correctamente los datos. Finalmente, la etapa project selecciona los campos que se mostrarán en el resultado, incluyendo la fecha de inscripción, la ciudad de la sede, el nombre del curso, el profesor encargado, el nivel y el costo del curso. Para concluir, se utiliza sort para ordenar los registros del historial en orden descendente según la fecha, mostrando primero las inscripciones más recientes.
+
+\subsubsection{Octava agregación}
+
+\begin{verbatim}
+//  Detectar cursos que excedieron el cupo permitido
+
+db.inscripciones.aggregate([
+  {
+    $lookup: {
+      from: "sede_curso",
+      localField: "sede_curso_id",
+      foreignField: "_id",
+      as: "sede_curso"
+    }
+  },
+  {
+    $unwind: "$sede_curso"
+  },
+  {
+    $group: {
+      _id: "$sede_curso._id",
+      inscripciones_count: {
+        $sum: 1
+      },
+      cupos_totales: {
+        $first: "$sede_curso.cupos_totales"
+      }
+    }
+  },
+  {
+    $match: {
+      $expr: {
+        $gt: [
+          "$inscripciones_count",
+          "$cupos_totales"
+        ]
+      }
+    }
+  },
+  {
+    $lookup: {
+      from: "cursos",
+      localField: "_id",
+      foreignField: "_id",
+      as: "curso"
+    }
+  },
+  {
+    $project: {
+      _id: 0,
+      sede_curso_id: "$_id",
+      inscripciones_count: 1,
+      cupos_totales: 1
+    }
+  }
+]);
+\end{verbatim}
+
+Esta agregación tiene como objetivo detectar los cursos que han superado el número de cupos permitidos, es decir, aquellos en los que la cantidad de estudiantes inscritos excede la capacidad establecida. En primer lugar, se utiliza lookup para unir la colección inscripciones con sede\_curso, lo que permite obtener la información completa de cada curso y su sede asociada. Luego, mediante unwind, se descompone el arreglo resultante para analizar cada registro de inscripción de forma individual. A continuación, se aplica group para agrupar los datos por curso y calcular dos valores importantes: el número total de inscripciones realizadas (inscripciones\_count) y el número total de cupos disponibles (cupos\_totales), usando las operaciones sum y first respectivamente. Posteriormente, con match, se filtran aquellos cursos en los que la cantidad de inscripciones es mayor que el número de cupos permitidos, utilizando la expresión expr y el operador gt para realizar la comparación entre ambos valores. Después, se ejecuta otro lookup para enlazar esta información con la colección cursos, con el propósito de identificar el curso específico que excedió su capacidad. Finalmente, la etapa project selecciona los campos que se mostrarán en el resultado: el identificador del curso-sede, el número de inscripciones registradas y el total de cupos asignados.
+
+\subsubsection{Creación de roles}
+
+La creación de roles en MongoDB es el proceso mediante el cual se definen conjuntos personalizados de permisos que determinan las acciones que un usuario puede realizar dentro de la base de datos. Cada rol agrupa privilegios específicos, los cuales se aplican a recursos concretos como bases de datos, colecciones o incluso comandos administrativos. Esto permite implementar un control de acceso más preciso y seguro, garantizando que cada usuario tenga únicamente los permisos necesarios para cumplir con sus funciones. Además de los roles predeterminados que ofrece MongoDB, como read, readWrite o dbAdmin, los administradores pueden crear roles personalizados para adaptarse a las necesidades particulares de una aplicación o entorno. Estos roles pueden luego asignarse a uno o varios usuarios mediante comandos como createUser o grantRolesToUser, facilitando la gestión de permisos de forma centralizada y escalable dentro del sistema.
+
+\href{https://drive.google.com/file/d/1FRXHnR1rNXXYKzrw6hijY7TYPcqq4uHi/view?usp=sharing}{Código completo de los roles}
+
+\subsubsection{Roles en la Base de Datos}
+
+En nuestra base de datos en MongoDB, se definieron tres roles principales: \textbf{Administrador}, \textbf{Empleado de sede} y \textbf{Estudiante}.
+
+\textbf{Administrador:}
+
+Tiene permisos de lectura y escritura total en usuarios, sedes, cursos e instrumentos.  
+Puede crear usuarios, sedes, cursos e instrumentos.
+
+\textbf{Empleado de sede:}
+
+Puede consultar información de estudiantes, profesores y cursos pertenecientes solo a su sede.  
+Tiene permisos para registrar inscripciones y reservas.
+
+\textbf{Estudiante:}
+
+Puede consultar su propia información, ver los cursos disponibles, revisar su historial de inscripciones y realizar reservas de instrumentos.
+
+A continuación explicaremos el código utilizado para la creación de roles en MongoDB, así como un ejemplo de usuario creado.
+
+\subsubsection{Rol Administrador}
+
+\begin{verbatim}
+db.createRole({
+  role: "Administrador",
+  privileges: [
+    {
+      resource: { db: "campus_music", collection: "estudiantes" },
+      actions: ["find", "insert", "update"]
+    },
+    {
+      resource: { db: "campus_music", collection: "usuarios" },
+      actions: ["find", "insert", "update"]
+    },
+    {
+      resource: { db: "campus_music", collection: "sedes" },
+      actions: ["find", "insert", "update"]
+    },
+    {
+      resource: { db: "campus_music", collection: "instrumentos" },
+      actions: ["find", "insert", "update"]
+    },
+    {
+      resource: { db: "campus_music", collection: "profesores" },
+      actions: ["find", "insert", "update"]
+    }
+    
+  ],
+  roles: []
+});
+\end{verbatim}
+
+El antrior codigo crea el rol Administrador el cual permite gestionar toda la información de la base de datos de manera completa, incluyendo estudiantes, usuarios, sedes, instrumentos y profesores. En MongoDB creamos un rol personalizado que otorga permisos de lectura y escritura (find, insert y update) sobre las colecciones mencionadas. Esto significa que cualquier usuario asignado a este rol puede consultar, agregar y modificar datos en estas colecciones.
+
+\begin{verbatim}
+db.createUser({
+  user: "WilliamAdmin",
+  pwd: "kfk49",
+  roles: [ { role: "Administrador", db: "campus_music" } ]
+});
+\end{verbatim}
+
+Este código crea un usuario llamado "WilliamAdmin" con la contraseña "kfk49". 
+Al usuario se le asigna el rol "Administrador" previamente definido en la base de datos "campus\_music", 
+lo que le otorga los permisos correspondientes dentro de esa base de datos.
+
+\subsubsection{Rol Empleado Sede}
+
+\begin{verbatim}
+db.createRole({
+  role: "empleado_de_sede",
+  privileges: [
+    {
+      resource: { db: "campus_music", collection: "estudiantes" },
+      actions: ["find"]
+    },
+    {
+      resource: { db: "campus_music", collection: "profesores"},
+      actions: ["find"]
+    },
+    {
+      resource: { db: "campus_music", collection: "cursos" },
+      actions: ["find"]
+    },
+    {
+      resource: { db: "campus_music", collection: "inscripciones" },
+      actions: ["insert"]
+    },
+    {
+      resource: { db: "campus_music", collection: "reservas_instrumentos" },
+      actions: ["insert"]
+    }
+    
+  ],
+  roles: []
+});
+\end{verbatim}
+
+El anterior codigo crea el rol Empleado de Sede que permite a los trabajadores  acceder a cierta información y realizar algunas acciones dentro de la base de datos. Con este rol, los empleados pueden consultar los datos de los estudiantes, los profesores y los cursos. Además, tienen permiso para registrar nuevas inscripciones de estudiantes y hacer reservas de instrumentos cuando sea necesario. Sin embargo, este rol no les permite modificar ni eliminar la información existente.
+
+\begin{verbatim}
+db.createUser({
+  user: "WilliamEmpleado",
+  pwd: "49gjghjr",
+  roles: [ { role: "empleado_de_sede", db: "campus_music" } ]
+});
+\end{verbatim}
+
+Este código crea un usuario llamado "WilliamEmpleado" con la contraseña "49gjghjr". 
+Al usuario se le asigna el rol "empleado\_de\_sede" previamente definido en la base de datos "campus\_music", 
+lo que le otorga los permisos correspondientes dentro de esa base de datos.
+
+\subsubsection{Rol Estudiante}
+
+\begin{verbatim}
+db.createRole({
+  role: "Estudiante",
+  privileges: [
+    {
+      resource: { db: "campus_music", collection: "estudiantes" },
+      actions: ["find"]
+    },
+    {
+      resource: { db: "campus_music", collection: "cursos" },
+      actions: ["find"]
+    },
+    {
+      resource: { db: "campus_music", collection: "inscripciones" },
+      actions: ["find"]
+    },
+    {
+      resource: { db: "campus_music", collection: "reservas_instrumentos" },
+      actions: ["find"]
+    },
+    {
+      resource: { db: "campus_music", collection: "instrumentos" },
+      actions: ["find"]
+    }
+    
+  ],
+  roles: []
+});
+\end{verbatim}
+
+El rol Estudiante permite a los alumnos acceder a cierta información dentro de la base de datos, pero no les permite agregar ni modificar datos. Con este rol, los estudiantes pueden consultar su propia información, ver los cursos disponibles, revisar las inscripciones que han realizado, consultar las reservas de instrumentos que tengan registradas y también conocer los instrumentos disponibles para rentar. De esta forma, los estudiantes solo tienen acceso de lectura a la información que les corresponde.
+
+
+\begin{verbatim}
+db.createUser({
+  user: "WilliamEstudiante",
+  pwd: "jgo5409t",
+  roles: [ { role: "Estudiante", db: "campus_music" } ]
+});
+\end{verbatim}
+
+Este código crea un usuario llamado "WilliamEstudiante" con la contraseña "jgo5409t". 
+Al usuario se le asigna el rol "Estudiante" previamente definido en la base de datos "campus\_music", 
+lo que le otorga los permisos correspondientes dentro de esa base de datos.
+
+\subsubsection{Transacciones en MongoDB }
+
+Las transacciones en MongoDB permiten ejecutar varias operaciones de lectura o escritura como una sola unidad atómica, garantizando que todas se completen correctamente o ninguna se aplique.
+Esto asegura la integridad y consistencia de los datos cuando se modifican múltiples colecciones relacionadas.
+
+En el proyecto Campus Music, las transacciones se usan para operaciones dependientes, como registrar una inscripción y actualizar los cupos disponibles de un curso al mismo tiempo.
+Si una de las operaciones falla, la transacción se revierte completamente, evitando errores o datos inconsistentes.
+
+\href{https://drive.google.com/file/d/1mcDakZmuoXpHZQKh0kaE_v_cHMKe8m4C/view?usp=sharing}{Código completo de las transacciones}
+
+\begin{verbatim}
+use("campus_music");
+\end{verbatim}
+
+Este comando selecciona la base de datos campus\_music como contexto activo dentro de MongoDB.
+Todas las operaciones que se ejecuten posteriormente (creación de colecciones, inserciones, consultas o transacciones) se aplicarán sobre esta base de datos.
+
+Si la base de datos no existe, MongoDB la crea automáticamente al momento de realizar la primera operación de escritura.
+
+\begin{verbatim}
+session = db.getMongo().startSession();
+session.startTransaction();
+\end{verbatim}
+
+Aquí se inicia una sesión y se abre una transacción.
+MongoDB permite agrupar varias operaciones (insertar, actualizar, eliminar) en una sola transacción, asegurando que todas se ejecuten correctamente o que ninguna lo haga si ocurre un error.
+Esto mantiene la atomicidad de las operaciones.
+
+\begin{verbatim}
+const campusMusic = session.getDatabase("campus_music");
+const inscripciones = campusMusic.inscripciones;
+const sedeCurso = campusMusic.sede_curso;
+const estudiantes = campusMusic.estudiantes;
+const cursos = campusMusic.cursos;
+const sedes = campusMusic.sedes;
+\end{verbatim}
+
+En esta sección se definen las colecciones que participarán en la transacción:
+
+- estudiantes: almacena la información de los alumnos.
+
+- cursos: contiene los cursos ofertados por la institución.
+
+- sede\_curso: gestiona la relación entre sedes y cursos, junto con los cupos y horarios.
+
+- inscripciones: registra las inscripciones de los estudiantes en los cursos.
+
+- sedes: almacena los datos de cada sede académica.
+
+De esta forma, cada variable apunta a una colección específica dentro de la base de datos seleccionada.
+
+\begin{verbatim}
+const estudiante = estudiantes.findOne({ nombre: "Camila Torres" });
+const curso = cursos.findOne({ nombre: "Guitarra Intermedia" });
+const sCurso = sedeCurso.findOne({ curso_id: curso._id });
+
+if (!estudiante || !sCurso || !curso) {
+    throw new Error("No se encontró estudiante o curso");
+}
+\end{verbatim}
+
+En este bloque se buscan los documentos correspondientes al estudiante y al curso deseados.
+Se valida que ambos existan antes de continuar, así como la relación entre el curso y su sede (sede\_curso).
+
+Si alguno de estos registros no existe, se lanza un error y la transacción se aborta.
+
+Esto evita insertar una inscripción con referencias inexistentes, garantizando integridad referencial entre las colecciones.
+
+\begin{verbatim}
+inscripciones.insertOne({
+    estudiante_id: estudiante._id,
+    sede_curso_id: sCurso._id,
+    fecha_inscripcion: new Date(),
+    costo: sCurso.costo,
+    activo: true
+});
+\end{verbatim}
+
+En este paso se crea el documento de inscripción dentro de la colección inscripciones.
+El documento incluye:
+
+estudiante\_id → referencia al estudiante inscrito.
+sede\_curso\_id → identifica el curso y la sede en la que se imparte.
+fecha\_inscripcion → registra la fecha exacta del proceso.
+costo → toma automáticamente el costo definido en la tabla sede\_curso.
+activo → indica si la inscripción está vigente.
+Este paso representa la acción principal del proceso: registrar la nueva inscripción.
+
+\begin{verbatim}
+sedeCurso.updateOne(
+    { _id: sCurso._id },
+    { $inc: { cupos_disponibles: -1 } }
+);
+\end{verbatim}
+
+Luego de realizar la inscripción, se actualiza el número de cupos disponibles en la colección sede\_curso, reduciendo en 1 la cantidad.
+
+Esta acción evita que se inscriban más estudiantes de los cupos permitidos.
+
+Al hacerse dentro de la misma transacción, se garantiza que ambos cambios (inscripción + actualización de cupo) sean atómicos y consistentes.
+
+\begin{verbatim}
+session.commitTransaction();
+print("Transacción completada correctamente");
+\end{verbatim}
+
+Si todas las operaciones fueron exitosas, se confirma la transacción con commitTransaction().
+Esto aplica permanentemente todos los cambios en la base de datos.
+
+Si ocurre un error durante cualquiera de las operaciones, se ejecuta el bloque catch:
+
+\begin{verbatim}
+catch (e) {
+    print("Error en la transacción: " + e);
+    session.abortTransaction();
+}
+\end{verbatim}
+
+Con esto, la transacción se revierte completamente, dejando la base de datos en el estado anterior al inicio.
+Esto garantiza consistencia e integridad de los datos, evitando resultados parciales o registros incompletos.
+
+\begin{verbatim}
+finally {
+    session.endSession();
+}
+\end{verbatim}
+
+Finaliza la sesión abierta con endSession(), liberando los recursos utilizados.
+Es una buena práctica cerrar la sesión después de cualquier operación transaccional para evitar bloqueos o fugas de memoria.
+
+Este script demuestra el uso de transacciones en MongoDB para controlar procesos que afectan múltiples colecciones de manera coordinada.
+En este caso, se asegura que:
+
+La inscripción se inserta correctamente.
+
+El cupo disponible se actualiza en el mismo momento.
+
+Si algo falla, ningún cambio se aplica (principio de atomicidad).
+
+El resultado es un sistema más seguro, confiable y coherente, donde los registros reflejan siempre el estado real de la base de datos.
+
+\subsubsection{Conclusión }
+
+El desarrollo del proyecto Campus Music permitió consolidar el proceso completo de diseño, normalización y construcción de una base de datos orientada a documentos utilizando MongoDB.
+
+A lo largo del trabajo se aplicaron los principios fundamentales del modelado de datos, comenzando con la elaboración del modelo conceptual, donde se identificaron las entidades principales del sistema, sus atributos y relaciones. Este modelo fue la base para estructurar el modelo lógico, garantizando una representación clara, coherente y libre de redundancias.
+
+Posteriormente, mediante la aplicación de las formas normales (1FN, 2FN y 3FN), se aseguraron las propiedades de atomicidad, integridad y consistencia de los datos. Este proceso permitió eliminar dependencias parciales y transitivas, obteniendo una estructura sólida y optimizada para su posterior implementación.
+
+En la fase de modelo físico, se tradujo la estructura lógica al entorno de MongoDB, utilizando validaciones con jsonSchema, creación de índices, y definición de claves foráneas mediante referencias (ObjectId). Además, se implementaron transacciones y agregaciones, lo que permitió mantener la integridad entre colecciones y realizar consultas analíticas de forma eficiente.
+
+El resultado final es una base de datos robusta, escalable y consistente, capaz de gestionar de forma eficiente los procesos de inscripción, administración de cursos, sedes, profesores, estudiantes e instrumentos musicales dentro del sistema Campus Music.
+
+En conclusión, este proyecto no solo evidenció la importancia de una correcta planificación y normalización en el diseño de bases de datos, sino también la aplicabilidad práctica de estos conceptos en un entorno NoSQL moderno, garantizando una estructura flexible y alineada con las necesidades reales de la institución.
 
 \end{document}
-

@@ -23,7 +23,7 @@
 
 </div>
 
-[Documentacion en latex](https://drive.google.com/file/d/1pAuPpGHO_wtCNF2rnSt3JQ40molGVB5E/view?usp=sharing)
+[Documentacion en latex](https://drive.google.com/file/d/1pJr8kH9aCZ5s2TkRWHHzWrlaW0yQ13t0/view?usp=sharing)
 
 
 ## Tabla de Contenido
