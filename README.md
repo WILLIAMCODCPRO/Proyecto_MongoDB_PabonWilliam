@@ -1,24 +1,28 @@
 
 
-**JUAN ESTEBAN VELANDIA BELTRAN**
+<div align="center">
 
-**RENE VILLAZON BASTIDAS**
+# **CAMPUSLANDS**
 
-**WILLIAM SANTIAGO PABON ARDILA**
+### **Proyecto: Campus Music**
 
-**S2**
+---
 
-**PEDRO FELIPE GÓMEZ BONILLA**
+**JUAN ESTEBAN VELANDIA BELTRAN**  
+**RENE VILLAZON BASTIDAS**  
+**WILLIAM SANTIAGO PABON ARDILA**  
 
-**CAMPUSLANDS**
 
-**NODE.JS**
+### **Trainer**  
+**PEDRO FELIPE GÓMEZ BONILLA**  
 
-**BUCARAMANGA**
+---
 
-**2025**
+**S2 — MONGO.DB**  
+**BUCARAMANGA — 2025**
 
-Tabla de Contenidos
+</div>
+
 
 ## Tabla de Contenido
 
