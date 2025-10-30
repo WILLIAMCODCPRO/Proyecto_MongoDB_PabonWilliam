@@ -2176,6 +2176,68 @@ El indice `({ profesor_id: 1 })` es simple ya que un profesor puede estar en dif
 
 El indice `({ sede_id: 1, curso_id: 1 })` al ser una relacion entre sede y curso y que aunque pueden haber muchas sedes y muchos cursos unicamente debe de quedar un solo registro y se define con el nombre `u_sede_curso`
 
+## Indice curso_id  
+El indice `({ curso_id: 1 })` es simple ya que un curso puede estar disponible en múltiples sedes. Se filtran de manera ascendente y se define con el nombre `i_sedecurso_curso`.
+
+## Indice sede_id  
+El indice `({ sede_id: 1 })` es simple ya que una sede puede ofrecer múltiples cursos. Se filtran de manera ascendente y se define con el nombre `i_sedecurso_sede`.
+
+---
+
+#  Índices para inscripciones descripcion tecnica
+
+## Indice estudiante_id  
+El indice `({ estudiante_id: 1 })` es simple ya que un estudiante puede tener múltiples inscripciones a diferentes cursos. Se filtran de manera ascendente y se define con el nombre `i_insc_estudiante`.
+
+## Indice sede_curso_id  
+El indice `({ sede_curso_id: 1 })` es simple ya que un curso puede tener múltiples inscripciones de diferentes estudiantes. Se filtran de manera ascendente y se define con el nombre `i_insc_sedecurso`.
+
+## Indice estudiante_id, sede_curso_id  
+El indice `({ estudiante_id: 1, sede_curso_id: 1 })` es compuesta unica ya que un estudiante no puede inscribirse más de una vez al mismo curso en la misma sede. Se filtran de manera ascendente y se define con el nombre `u_insc_est_sedecurso`.
+
+## Indice fecha_inscripcion  
+El indice `({ fecha_inscripcion: -1 })` es simple y se ordena de manera descendente para mostrar primero las inscripciones más recientes. Se define con el nombre `i_insc_fecha`.
+
+---
+
+#  Índices para instrumentos descripcion tecnica
+
+## Indice codigo_unico  
+El indice `({ codigo_unico: 1 })` es unica simple ya que el objetivo es evitar que se repita el mismo código de instrumento dentro del sistema, garantizando que cada uno sea identificable de forma única. Se filtran de manera ascendente y se define con el nombre `u_instr_codigo`.
+
+## Indice sede_id  
+El indice `({ sede_id: 1 })` es simple ya que varios instrumentos pueden pertenecer a la misma sede. Se filtran de manera ascendente y se define con el nombre `i_instr_sede`.
+
+## Indice estado  
+El indice `({ estado: 1 })` es simple ya que permite filtrar rápidamente los instrumentos según su estado (disponible, reservado o en mantenimiento). Se filtran de manera ascendente y se define con el nombre `i_instr_estado`.
+
+---
+
+#  Índices para reservas_instrumentos descripcion tecnica
+
+## Indice instrumento_id  
+El indice `({ instrumento_id: 1 })` es simple ya que un instrumento puede tener múltiples reservas a lo largo del tiempo. Se filtran de manera ascendente y se define con el nombre `i_res_instr`.
+
+## Indice estudiante_id  
+El indice `({ estudiante_id: 1 })` es simple ya que un estudiante puede realizar múltiples reservas de distintos instrumentos. Se filtran de manera ascendente y se define con el nombre `i_res_est`.
+
+## Indice fecha_reserva  
+El indice `({ fecha_reserva: -1 })` es simple y se ordena de manera descendente para mostrar primero las reservas más recientes. Se define con el nombre `i_res_fecha`.
+
+---
+
+#  Índices para categorias_instrumento descripcion tecnica
+
+## Indice nombre  
+El indice `({ nombre: 1 })` es unica simple ya que el objetivo es evitar que se repita el nombre de una categoría, garantizando que cada una tenga una denominación única. Se filtran de manera ascendente y se define con el nombre `u_cat_nombre`.
+
+---
+
+#  Índices para tipos_instrumento descripcion tecnica
+
+## Indice nombre_tipo, categoria_id  
+El indice `({ nombre_tipo: 1, categoria_id: 1 })` es compuesta unica ya que permite evitar que se repita un mismo tipo de instrumento dentro de una misma categoría. Por ejemplo, puede existir una categoría “Cuerda” con un tipo “Guitarra”, pero no puede repetirse dentro de la misma categoría. Se filtran de manera ascendente y se define con el nombre `u_tipo_categoria`.
+
 
 
 # Inserción de Datos
