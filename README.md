@@ -48,10 +48,34 @@
   - [Tercera Forma Normal (3FN)](#tercera-forma-normal-3fn)
     - [Descripción](#descripción-4)
 
-- [Construcción del Modelo Físico](#construcción-del-modelo-físico)
-  - [Descripción](#descripción-5)
-  - [Código](#código)
-  - [Descripción Técnica](#descripción-técnica-2)
+- [Modelo Físico - Campus Music (MongoDB)](#modelo-físico---campus-music-mongodb)
+  - [Colección: USUARIOS](#colección-usuarios)
+  - [Colección: PROFESORES](#colección-profesores)
+  - [Colección: ESTUDIANTES](#colección-estudiantes)
+  - [Colección: SEDES](#colección-sedes)
+  - [Colección: CURSOS](#colección-cursos)
+  - [Colección: SEDE_CURSO](#colección-sede_curso)
+  - [Colección: INSCRIPCIONES](#colección-inscripciones)
+  - [Colección: INSTRUMENTOS](#colección-instrumentos)
+  - [Colección: RESERVAS_INSTRUMENTOS](#colección-reservas_instrumentos)
+  - [Colección: CATEGORIAS_INSTRUMENTO](#colección-categorias_instrumento)
+  - [Colección: TIPOS_INSTRUMENTO](#colección-tipos_instrumento)
+
+- [Índices](#indices)
+  - [Índices para usuarios](#índices-para-usuarios-descripcion-tecnica)
+  - [Índices para profesores](#índices-para-profesores-descripcion-tecnica)
+  - [Índices para estudiantes](#índices-para-estudiantes-descripcion-tecnica)
+  - [Índices para sedes](#índices-para-sedes-descripcion-tecnica)
+  - [Índices para cursos](#índices-para-cursos-descripcion-tecnica)
+  - [Índices para sede_curso](#índices-para-sede_curso-descripcion-tecnica)
+  - [Índices para inscripciones](#índices-para-inscripciones-descripcion-tecnica)
+  - [Índices para instrumentos](#índices-para-instrumentos-descripcion-tecnica)
+  - [Índices para reservas_instrumentos](#índices-para-reservas_instrumentos-descripcion-tecnica)
+  - [Índices para categorias_instrumento](#índices-para-categorias_instrumento-descripcion-tecnica)
+  - [Índices para tipos_instrumento](#índices-para-tipos_instrumento-descripcion-tecnica)
+
+- [Inserción de Datos](#inserción-de-datos)
+
   - [Inserción de Datos](#inserción-de-datos)
   - [Inserción de Datos en sedes](#inserción-de-datos-en-sedes)
   - [Inserción de Datos en Categorias](#inserción-de-datos-en-categorias)
@@ -91,6 +115,7 @@
 - [Conclusiones](#conclusiones)
   - [Conclusión del proceso](#conclusión-del-proceso)
   - [Conclusión General](#conclusión-general)
+  
 
 #
 
